@@ -1,6 +1,7 @@
 """Evaluate both frozen Pilot arms and their historical baselines together."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -19,11 +20,21 @@ from .pilot_train import PILOT, PROTOCOL
 
 
 BASELINES = ("asymhfl_erm", "asymhfl_pew_ber")
+BASELINE_MANIFEST = (
+    PILOT.parents[2] / "deliverables/cle_v2_moderate_axis2_dose_formal_seed0_20261025/ARTIFACT_MANIFEST.csv"
+)
 
 
-def extract_baseline(source, target):
-    config = read_json(PILOT.parent / "gate0.json")
-    digest = verify(source, config["baseline_recovery_archives_sha256"][source.name])
+def extract_baseline(arm, source, target):
+    expected_name = f"cle_v2_moderate_{arm}_formal_recovery_outputs.tar.gz"
+    if source.name != expected_name:
+        raise ValueError(f"Expected {expected_name}, got {source.name}")
+    with BASELINE_MANIFEST.open(newline="", encoding="utf-8") as stream:
+        record, = [row for row in csv.DictReader(stream)
+                   if row["arm"] == arm and row["file"] == expected_name]
+    if source.stat().st_size != int(record["bytes"]):
+        raise ValueError(f"Baseline archive size mismatch: {source}")
+    digest = verify(source, record["sha256"])
     target.mkdir(parents=True, exist_ok=False)
     with tarfile.open(source, "r:gz") as archive:
         for i in range(4):
@@ -89,7 +100,7 @@ def evaluate(package, runs, baseline_archives, output, device):
     checkpoints = {arm: root / "checkpoints" for arm, root in zip(pilot["arms"], runs, strict=True)}
     for arm, archive in zip(BASELINES, baseline_archives, strict=True):
         checkpoints[arm] = output / arm / "checkpoints"
-        frozen[arm] = extract_baseline(archive, checkpoints[arm])
+        frozen[arm] = extract_baseline(arm, archive, checkpoints[arm])
     # On disk before the first sealed file is loaded.
     write_json(output / "JOINT_FREEZE.json", frozen)
     cfg0 = read_json(PILOT.parent / "gate0.json")

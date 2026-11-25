@@ -4,7 +4,7 @@ Updated: 2026-11-25
 
 ## 2026-11-25 TF-SACI Gate 1-Pilot（仅 exp/tf-saci）
 
-作者批准固定 `phi_tex`、lambda 0.5 的两臂探索性实验，eta=1.0 和 0.5，原 AsymHFL-val map2 seed 0 的 40×64 预算。原 Gate 1 开发集 HOLD 不变。17 项单测、两臂小批 GPU smoke、原 ERM 的 8 条首批次配对均通过。两臂拟按独立 OpenI V100 任务执行，两个第 40 轮模型冻结后才做统一 sealed 评价。实现、回传、结果边界见 `experiments/tf_saci/GATE1_PILOT_2026_11_25_ZH.md`。主分支和 V0.11 不改。
+SSA-PoE 的 OpenI `6daf5dc` 回传已验收。40 轮齐全，第 20/30/40 轮四端权重均通过哈希和加载核验，160 条私有首 batch 的图像及标签哈希分别与两条冻结基线一致。训练 6,982.79 秒，峰值 CUDA 张量分配 3,774.86 MiB。CE-anchor 本机目录为空，等其回传验收后锁定两臂第 40 轮，再做统一 sealed 评价。验收、旧 PEW+BER 摘要勘误及补评入口见 `experiments/tf_saci/GATE1_PILOT_RESULTS_2026_11_25_ZH.md`。原 Pilot 方案见 `experiments/tf_saci/GATE1_PILOT_2026_11_25_ZH.md`，独立开发集仍为 `HOLD_DEV_PROVENANCE`。
 
 ## 2026-11-24 TF-SACI Gate 1 开发集来源审计（仅 exp/tf-saci）
 

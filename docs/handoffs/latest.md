@@ -1,10 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-11-25
+Updated: 2026-11-29
 
-## 2026-11-25 TF-SACI Gate 1-Pilot（仅 exp/tf-saci）
+## 2026-11-29 TF-SACI Gate 1-Pilot 统一评价完成（仅 exp/tf-saci）
 
-SSA-PoE 的 OpenI `6daf5dc` 回传已验收。40 轮齐全，第 20/30/40 轮四端权重均通过哈希和加载核验，160 条私有首 batch 的图像及标签哈希分别与两条冻结基线一致。训练 6,982.79 秒，峰值 CUDA 张量分配 3,774.86 MiB。CE-anchor 本机目录为空，等其回传验收后锁定两臂第 40 轮，再做统一 sealed 评价。验收、旧 PEW+BER 摘要勘误及补评入口见 `experiments/tf_saci/GATE1_PILOT_RESULTS_2026_11_25_ZH.md`。原 Pilot 方案见 `experiments/tf_saci/GATE1_PILOT_2026_11_25_ZH.md`，独立开发集仍为 `HOLD_DEV_PROVENANCE`。
+OpenI `6daf5dc` 两臂 40 轮验收、20/30/40 轮权重和 160 条首 batch 配对通过。四臂第 40 轮权重先冻结，再完成统一 sealed 评价和复算。PoE 的 DSA/Clean/Mixed 为 `0.132736 / 49.850 / 44.109`，CE-anchor 为 `0.150941 / 50.950 / 44.807`。两臂均通过 Clean、Mixed 目标，均超过 DSA 上限 `0.090024`。两臂 DSA 各有 4/4 客户端低于 ERM、高于 PEW+BER。CE-anchor 提高汇总效用，同时相对 PoE 增加 DSA `0.018205`。完整指标、成本和产物见 `experiments/tf_saci/GATE1_PILOT_RESULTS_2026_11_25_ZH.md`。
+
+证据限于固定 map2、训练 seed 0 的探索性 Pilot。原 Gate 1 开发集仍为 `HOLD_DEV_PROVENANCE`。阶段结果已归档，下一决策是是否另立独立开发与确认协议。CC-Mix、PS-PID 关闭，原 Pilot 方案和 V0.11 保留。
 
 ## 2026-11-24 TF-SACI Gate 1 开发集来源审计（仅 exp/tf-saci）
 

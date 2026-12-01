@@ -1,6 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-11-29
+Updated: 2026-12-01
+
+## 2026-12-01 CLE-HFL 重构 Stage 1 准备完成（仅 exp/tf-saci）
+
+moderate Map2 原训练合同保持。内部 Dev 从 10,000 候选中固定抽 1,000 源（每类 100），与当前训练源隔离，已知历史暴露 844 张。原独立开发集 `HOLD_DEV_PROVENANCE` 保留。四组既有 40 轮权重通过复用核验。Vanilla MixStyle 与类别均衡供体 CC-Mix 两臂通过四架构 CPU 配对 smoke，六臂 Dev 入口通过工程 smoke。BER 与特征扰动的 fit-only 诊断已归档。
+
+Stage 2 待批准新增两条 40 轮 GPU 任务，四条历史臂直接复用。冻结协议、回传、启动和评价见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE1_ZH.md`。本轮未启动 GPU 训练，SSA 历史 Pilot 判定保留，PS-PID 暂缓。
 
 ## 2026-11-29 TF-SACI Gate 1-Pilot 统一评价完成（仅 exp/tf-saci）
 

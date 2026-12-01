@@ -1,6 +1,11 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-11-29
+Updated: 2026-12-01
+
+## 2026-12-01 CLE-HFL 重构 Stage 1（exp/tf-saci）
+
+- 前置资产审计见 `docs/research/status/CLE_HFL_RECONSTRUCTION_PRE_AUDIT_ZH.md`。本次的内部 Dev、四组终点复用、两臂 CPU smoke、fit-only 诊断与 Stage 2 启动条件见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE1_ZH.md`。
+- 冻结配置为 `experiments/tf_saci/cc_mix_stage1.json`，训练入口为 `scripts/openi_tf_saci_cc_mix_entry.py`，统一 Dev 入口为 `experiments/tf_saci/cc_mix_evaluate.py`。
 
 ## 2026-11-29 TF-SACI Gate 1-Pilot 统一评价（exp/tf-saci）
 

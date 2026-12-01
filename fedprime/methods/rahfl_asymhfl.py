@@ -1616,6 +1616,10 @@ class AsymHFLExperiment:
                             self.isolated_training.task_loss(client_id, round_idx)
                             if self.isolated_training is not None else None
                         ),
+                        single_view_forward_fn=(
+                            self.isolated_training.private_forward(client_id, round_idx)
+                            if hasattr(self.isolated_training, "private_forward") else None
+                        ),
                         batch_trace_fn=(
                             self._build_local_batch_trace_fn(
                                 round_idx=round_idx,

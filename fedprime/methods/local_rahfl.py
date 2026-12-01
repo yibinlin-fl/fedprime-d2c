@@ -35,6 +35,7 @@ def train_local_augmix_dcl_epoch(
     communication_loss_fn=None,
     batch_trace_fn=None,
     task_loss_fn=None,
+    single_view_forward_fn=None,
 ) -> float:
     add_vendor_paths()
     from loss import DCLLoss, SupConLoss
@@ -54,6 +55,8 @@ def train_local_augmix_dcl_epoch(
             images, labels, identity = batch
             if isinstance(images, (tuple, list)):
                 raise ValueError("Per-sample task loss supports a single standard view only")
+        if single_view_forward_fn is not None and isinstance(images, (tuple, list)):
+            raise ValueError("A private forward intervention requires a single standard view")
         if batch_trace_fn is not None:
             batch_trace_fn(batch_idx=batch_idx, images=images, labels=labels)
 
@@ -62,7 +65,10 @@ def train_local_augmix_dcl_epoch(
         if not isinstance(images, (tuple, list)):
             images = images.to(device, non_blocking=True)
             clean_images = images
-            logits = forward_logits(model, images)
+            logits = (
+                forward_logits(model, images) if single_view_forward_fn is None
+                else single_view_forward_fn(model, images, labels, batch_idx)
+            )
             clean_logits = logits
             if task_loss_fn is not None:
                 loss = task_loss_fn(logits, labels, identity, batch_idx, images)

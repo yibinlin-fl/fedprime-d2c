@@ -143,12 +143,13 @@ def audit_reuse(workspace, train_input, output):
     })
 
 
-def resolve_recovery(source, target, arm):
+def resolve_recovery(source, target, arm, *, extra_required=()):
     if source.is_dir():
         return source
     prefix = f"outputs/{arm}/"
     members_required = {"TRAINING_COMPLETE.json", "config.resolved.json", "metrics.csv",
                         "local_batch_trace.jsonl", "cc_mix_trace.jsonl"}
+    members_required.update(extra_required)
     members_required |= {f"checkpoints/{sub}client_{c}.pt"
                          for sub in ("", "round_020/", "round_030/") for c in range(4)}
     with tarfile.open(source, "r:gz") as archive:

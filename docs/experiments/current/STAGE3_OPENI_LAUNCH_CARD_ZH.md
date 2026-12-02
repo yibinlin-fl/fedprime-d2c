@@ -1,0 +1,75 @@
+# CLE-HFL Stage 3 OpenI 启动卡
+
+日期 2026-12-03（北京时间）。运行两条 40 轮探索性训练任务，并在本机完成统一 Dev 评价。两臂由同一个入口启动。
+
+## 代码和数据
+
+- 代码分支 `exp/tf-saci`，固定训练源码提交 `c9edf53cfd01c126cb6d022ad00a0c8fefb95865`。代码和说明已本地验收。启动前须获得作者授权，推送并核验两边 OpenI 项目实际可见的同一版本。
+- 训练包复用 Stage 3 已核验的原 SSA Gate 1 training-only 文件。已有私有 OpenI 数据集若包含该精确文件与版本，且两账户均可挂载，可以复用。需要新建时建议英文名 `CLE_TF_SACI_Stage3_Map2_S0_20261203`，中文名 `CLE-HFL 第三阶段训练数据`，可见性选私有。
+- 上传文件 `C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz`，`376349019` 字节。
+- 包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
+- 里面的 `TRAINING_INPUT.json` SHA-256 `f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1`。
+- Stage 2 的 `tf_saci_cc_mix_stage2_training_only.tar.gz` 缺少这次的四端冻结 SSA cache。任务卡所选数据集应只挂载上述确切的 training-only 文件，通过包名、清单和 SHA-256 三项校验。内部 Dev 留在本机。
+
+## 任务卡字段
+
+| 字段 | A6 Naive | A7 Aligned |
+| --- | --- | --- |
+| 任务名 | `tf-saci-stage3-naive-s0` | `tf-saci-stage3-aligned-s0` |
+| 任务类型 | 训练任务 | 训练任务 |
+| 项目 | 当前账户可见的 `fedprime-d2c` | 当前账户可见的 `fedprime-d2c` |
+| 代码分支及版本 | `exp/tf-saci`，`c9edf53` 的训练源码 | `exp/tf-saci`，`c9edf53` 的训练源码 |
+| 启动文件 | `scripts/openi_tf_saci_ssa_mixstyle_entry.py` | 同左 |
+| 镜像 | `ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0` | 同左 |
+| 计算资源 | 1×V100S 32GB，原 Stage 2 的同型号优先，沿用 8 CPU / 50GB 卡 | 同左 |
+| 互联网 / 可视化 / 模型挂载 | 启用 / 无 / 留空 | 同左 |
+| 数据集 | 挂载本卡已核验的私有 training-only 包 | 同一包、同一哈希 |
+| `arm` | `ssa_mixstyle_naive` | `ssa_mixstyle_aligned` |
+| `confirm_full` | `true` | `true` |
+| `skip_install` | `false` | `false` |
+| `input_sha256` | `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351` | 同左 |
+| `manifest_sha256` | `f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1` | 同左 |
+| `data_source` | 省略，入口自动定位已挂载文件 | 同左 |
+
+提交任务前确认两个项目使用同一版训练源码。两臂的设备型号、镜像和依赖版本应相同，回传评价会逐项核对。Stage 2 两条实测训练用时 2:40:42 和 2:45:06。Stage 3 可按每臂约 2–3 小时估算，给每条任务预留至少 4 小时，另计排队和传输。
+
+等价的容器入口命令如下，两条命令分别在各自 OpenI 任务上下文运行。
+
+```bash
+python scripts/openi_tf_saci_ssa_mixstyle_entry.py --arm ssa_mixstyle_naive \
+  --confirm_full true --skip_install false \
+  --input_sha256 226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351 \
+  --manifest_sha256 f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1
+
+python scripts/openi_tf_saci_ssa_mixstyle_entry.py --arm ssa_mixstyle_aligned \
+  --confirm_full true --skip_install false \
+  --input_sha256 226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351 \
+  --manifest_sha256 f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1
+```
+
+已批准且位于 V100 容器时，也可在仓库根目录用已通过校验的 training-only 解包目录启动同一训练模块。`TRAINING_INPUT` 和 `OUTPUT_ROOT` 是容器内绝对路径，输出目录须尚未存在。
+
+```bash
+python -m experiments.tf_saci.ssa_mixstyle_train --input "$TRAINING_INPUT" \
+  --output "$OUTPUT_ROOT/ssa_mixstyle_naive" --arm ssa_mixstyle_naive --mode full --device cuda --confirm-full
+python -m experiments.tf_saci.ssa_mixstyle_train --input "$TRAINING_INPUT" \
+  --output "$OUTPUT_ROOT/ssa_mixstyle_aligned" --arm ssa_mixstyle_aligned --mode full --device cuda --confirm-full
+```
+
+## 回传和评价
+
+| 臂 | 必须下载 | 本机接收目录 |
+| --- | --- | --- |
+| A6 | `tf_saci_stage3_ssa_mixstyle_naive_recovery_outputs.tar.gz`、`tf_saci_stage3_ssa_mixstyle_naive_STATUS.json`、`tf_saci_stage3_ssa_mixstyle_naive_TRAIN.log` | `C:/Users/asus/Desktop/FedPRIME-D2C/outputs/openi_downloads/tf_saci_stage3_20261203/ssa_mixstyle_naive` |
+| A7 | `tf_saci_stage3_ssa_mixstyle_aligned_recovery_outputs.tar.gz`、`tf_saci_stage3_ssa_mixstyle_aligned_STATUS.json`、`tf_saci_stage3_ssa_mixstyle_aligned_TRAIN.log` | `C:/Users/asus/Desktop/FedPRIME-D2C/outputs/openi_downloads/tf_saci_stage3_20261203/ssa_mixstyle_aligned` |
+
+第 20、30 轮会提前回传 `tf_saci_stage3_<arm>_round_020_weights.tar.gz` 和 `tf_saci_stage3_<arm>_round_030_weights.tar.gz`。最终恢复包含第 20、30、40 轮各四端权重，正常结束时只需要下载上表三件套。权重快照可用于恢复、核验和评价，继续训练还需要优化器和随机状态等信息。
+
+验收须核对 40 轮记录、完整 resolved 配置和干预回执、24 份 checkpoint 的哈希和可加载性、共同 fit 首批及 Vanilla MixStyle 轨迹、偏置配对与实际前向数。两条都锁定之后，在冻结的 1,000 源内部 Dev 评价八臂。统一输出 DSA、Clean、Corrupted、Mixed、Grid、WCCA、CFG、逐端和逐类/算子指标、成本和配对区间。
+
+- A 基础有效性：相对 ERM DSA ≤ −0.010、95% 区间上界 <0，Clean/Mixed 汇总损失各 ≤1.0 pp，逐端各 ≤3.0 pp。
+- C 替代潜力：先过 A，相对 PEW+BER 的 DSA 区间上界 ≤0，Clean/Mixed 均保持，其中一项 ≥+0.5 pp。
+- D 模块互补性：先过 A，相对 SSA-PoE DSA ≤−0.005、区间上界 <0、Mixed ≥+0.5 pp、Clean ≥−0.5 pp。
+- E 风格同步：A7 先过 A，相对 A6 DSA ≤−0.005、区间上界 <0、Clean/Mixed 各 ≥−0.5 pp。
+
+2×2 交互用 A6−A2−A4+A0，A7−A6 单列。两者以共享源图索引、2,000 次重采样与种子 `20261201` 估计区间。证据仅适用于固定 map2、单训练种子、有历史暴露的内部 Dev。执行细节和八臂评价命令见 [Stage 3 报告](../../research/status/CLE_HFL_RECONSTRUCTION_STAGE3_LAUNCH_ZH.md)。

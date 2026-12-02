@@ -1,6 +1,11 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-02
+Updated: 2026-12-03
+
+## 2026-12-03 CLE-HFL 重构 Stage 3（exp/tf-saci）
+
+- A6 Naive / A7 Aligned 的实现、原 OOF 缓存、训练包复用、配对 CPU 验收、梯度诊断和八臂评价协议见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_LAUNCH_ZH.md`。
+- 两条 OpenI 任务的固定入口、数据 SHA-256、完整任务字段与回传目录见 `docs/experiments/current/STAGE3_OPENI_LAUNCH_CARD_ZH.md`。当前等待作者批准推送和正式训练申请。
 
 ## 2026-12-02 CLE-HFL 重构 Stage 2（exp/tf-saci）
 

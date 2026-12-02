@@ -1,6 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-01
+Updated: 2026-12-02
+
+## 2026-12-02 CLE-HFL 重构 Stage 2｜内部开发集评价完成（exp/tf-saci）
+
+两条 OpenI 新臂 40 轮回传验收完成，20/30/40 轮共 24 份权重及 160 条配对首批轨迹已核验。六臂锁定第 40 轮后在 1,000 源内部 Dev 完成统一评价和复算。Vanilla 的 DSA/Clean/Mixed 为 `0.162615 / 52.225 / 45.908`，CC-Mix 为 `0.156496 / 50.700 / 44.758`。两条均通过 A；CC-Mix 相对 Vanilla 的 DSA 降低 0.006119，Clean/Mixed 下降 1.525/1.150 pp，未通过 B；两臂均未通过相对 PEW+BER 的 C。
+
+单训练种子，Dev 有 844 张已知历史暴露，独立开发/确认仍为 `HOLD_DEV_PROVENANCE`。保留原始恢复包。评价器解包副本合计 596,473,920 字节，`DEV_VERIFICATION.json` 已列逐文件可回收清单。报告见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE2_RESULTS_2026_12_02_ZH.md`。
 
 ## 2026-12-01 CLE-HFL 重构 Stage 1 准备完成（仅 exp/tf-saci）
 

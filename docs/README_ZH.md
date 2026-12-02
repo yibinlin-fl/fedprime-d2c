@@ -1,6 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-01
+Updated: 2026-12-02
+
+## 2026-12-02 CLE-HFL 重构 Stage 2（exp/tf-saci）
+
+- Vanilla MixStyle 与 CC-Mix 双臂回传均已验收，六臂内部 Dev 统一评价和复算完成。两臂通过基础门槛 A，CC-Mix 未通过专项门槛 B，两臂未通过替代门槛 C。逐端结果、成本、产物与独立性边界见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE2_RESULTS_2026_12_02_ZH.md`。
 
 ## 2026-12-01 CLE-HFL 重构 Stage 1（exp/tf-saci）
 

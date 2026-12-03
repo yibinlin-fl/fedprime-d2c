@@ -2,6 +2,12 @@
 
 Updated: 2026-12-03
 
+## 2026-12-03 CLE-HFL 重构 Stage 4A｜fit 诊断与外部工程验收完成（exp/tf-saci）
+
+同源 γ=0/.9 的四端 OOF 增益在腐坏子集均上升，干净图仍有类别信号。数据侧为 CONDITIONAL GO，先在另一匹配的 fit 分区复核。三套冻结模型的 C3 相对偏置尺度中位数均最高，在线尺度对齐暂不投 GPU。保留固定 A6 为候选。
+
+冻结 CINIC-10 ImageNet-only 外部来源候选 1,000 张，另取互斥的 20 张完成 CPU 工程 smoke。外部候选尚无推理结果，独立性认证有限，原内部 Dev 仍为 `HOLD_DEV_PROVENANCE`。报告见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_DIAGNOSIS_ZH.md`。机器证据位于主工作区 `local_runs/tf_saci_stage4a_20261203/`。新训练和正式外部确认待批准。
+
 ## 2026-12-03 CLE-HFL 重构 Stage 3｜八臂统一评价完成（exp/tf-saci）
 
 SSA-PoE + Vanilla MixStyle 已实现 A6 Naive 和 A7 Aligned，源码提交 `c9edf53`。41 项聚焦测试、四架构配对训练 smoke、16 条实际偏置复算和八臂 Dev 工程 smoke 已通过。原 Gate 1 training-only 归档的 23 个成员和 Stage 2 六臂终点均已核验，可直接复用。梯度探针仅为 fit 内固定模型机制证据。

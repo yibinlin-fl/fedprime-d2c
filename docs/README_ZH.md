@@ -2,6 +2,11 @@
 
 Updated: 2026-12-03
 
+## 2026-12-03 CLE-HFL 重构 Stage 4A（exp/tf-saci）
+
+- 四端 OOF 与冻结模型尺度诊断、C0/C3 复核、CINIC-10 外部候选冻结及后续决策见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_DIAGNOSIS_ZH.md`。
+- 配置为 `experiments/tf_saci/stage4a_protocol.json`。同目录下的 `stage4a_diagnose.py`、`stage4a_cinic.py`、`stage4a_external_evaluate.py` 分别用于 fit 诊断、流式资产构建及外部评价工程验收。
+
 ## 2026-12-03 CLE-HFL 重构 Stage 3（exp/tf-saci）
 
 - A6 Naive / A7 Aligned 的实现、原 OOF 缓存、训练包复用、配对 CPU 验收、梯度诊断和八臂评价协议见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_LAUNCH_ZH.md`。

@@ -1,0 +1,37 @@
+{
+  "stage": "cle_hfl_stage4a_fit_diagnostics_and_external_confirmation",
+  "stage3_results_sha256": "62105427ff3f96fcc6fd657cd29e7df512368503d96c730ca8e5355cbf8b154f",
+  "stage3_freeze_sha256": "73f70dad256c6a8ac232c421ea0e8bdc253ff2e0fff24c1dcbc3ec4530046894",
+  "stage3_verification_sha256": "b79561daca14d7913b4361ee240213c0e8d0d532d938f09743defeff2eb1a1a0",
+  "fit_probe_sha256": "06a473f735b46609bd23268b68c0ee145dc4af2d91cb9363e749ddef07d639f2",
+  "fit_manifest_sha256": "decd0ce68878e7ba9cdce01a0e1dcd05675920f4beeff57806406cad01fa0f4d",
+  "model_diagnostic": {
+    "arms": ["asymhfl_erm", "ssa_poe", "ssa_mixstyle_naive"],
+    "lambda": 0.5,
+    "eps": 1e-12,
+    "near_zero_centered_norm": 1e-6,
+    "large_relative_scale": 1.0,
+    "low_fit_class_support": 25,
+    "gradient_change_tolerance": 1e-7,
+    "preprocessing": "CIFAR-10 inference normalization, no random augmentation",
+    "fixed_sample": "Stage 3 preselected two batches per client; raw view and its recorded conditional MixStyle draws"
+  },
+  "external": {
+    "source": "Edinburgh DataShare DOI 10.7488/ds/2448, 2018-09-28",
+    "official_archive_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/e8e186cc-2688-48f1-aa5a-3fda1a43f8b6/content",
+    "archive_bytes": 687544992,
+    "archive_md5": "6ee4d0c996905fe93221de577967a372",
+    "license": "CC BY 4.0 (release metadata; retain attribution and upstream terms)",
+    "confirmation_split": "test",
+    "engineering_split": "valid",
+    "confirmation_per_class": 100,
+    "engineering_per_class": 2,
+    "screen_per_class_per_split": 250,
+    "selection_seed": 20261203,
+    "near_duplicate_dct_hash_max_hamming": 4,
+    "grid_severity": 3,
+    "corruption_seed": 20260909,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261201
+  }
+}

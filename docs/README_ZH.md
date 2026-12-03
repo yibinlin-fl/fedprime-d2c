@@ -5,7 +5,8 @@ Updated: 2026-12-03
 ## 2026-12-03 CLE-HFL 重构 Stage 3（exp/tf-saci）
 
 - A6 Naive / A7 Aligned 的实现、原 OOF 缓存、训练包复用、配对 CPU 验收、梯度诊断和八臂评价协议见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_LAUNCH_ZH.md`。
-- 两条 OpenI 任务的固定入口、数据 SHA-256、完整任务字段与回传目录见 `docs/experiments/current/STAGE3_OPENI_LAUNCH_CARD_ZH.md`。当前等待作者批准推送和正式训练申请。
+- 两条 OpenI 任务的固定入口、数据 SHA-256、跨账号数据集挂载及回传目录见 `docs/experiments/current/STAGE3_OPENI_LAUNCH_CARD_ZH.md`。
+- 两臂 40 轮回传与八臂内部 Dev 统一评价完成。A6 通过 A/D，A7 仅通过 A，两臂未通过 C。逐端结果、源图配对区间、交互与权重复用证据见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md`。
 
 ## 2026-12-02 CLE-HFL 重构 Stage 2（exp/tf-saci）
 

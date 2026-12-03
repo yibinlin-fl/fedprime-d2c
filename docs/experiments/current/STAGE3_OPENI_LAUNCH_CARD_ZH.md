@@ -1,29 +1,30 @@
 # CLE-HFL Stage 3 OpenI 启动卡
 
-日期 2026-12-03（北京时间）。运行两条 40 轮探索性训练任务，并在本机完成统一 Dev 评价。两臂由同一个入口启动。
+日期 2026-12-03（北京时间）。两条 40 轮探索性训练任务的回传验收和本机八臂内部 Dev 评价已完成。实际结果见 [Stage 3 结果报告](../../research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md)。两臂由同一个入口启动。
 
 ## 代码和数据
 
-- 代码分支 `exp/tf-saci`，固定训练源码提交 `c9edf53cfd01c126cb6d022ad00a0c8fefb95865`。代码和说明已本地验收。启动前须获得作者授权，推送并核验两边 OpenI 项目实际可见的同一版本。
-- 训练包复用 Stage 3 已核验的原 SSA Gate 1 training-only 文件。已有私有 OpenI 数据集若包含该精确文件与版本，且两账户均可挂载，可以复用。需要新建时建议英文名 `CLE_TF_SACI_Stage3_Map2_S0_20261203`，中文名 `CLE-HFL 第三阶段训练数据`，可见性选私有。
-- 上传文件 `C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz`，`376349019` 字节。
+- GitHub 的 `exp/tf-saci` 已正常推送并核验至 `f3065a0a23d5a96fcb536ac0c0429832409043a7`，训练源码与 `c9edf53cfd01c126cb6d022ad00a0c8fefb95865` 一致。作者已批准 A6/A7。两边 OpenI 任务卡均选择 `f3065a0`。
+- A6 首次挂载 `chujiu / SSA试验训练数据` 后，容器找不到训练包，在进入第 0 轮前退出。OpenI API 核验该条目只有 `openi_resource.version`，可见性为公开。`suying / SSA试验训练数据` 的同名历史条目包含正确文件名和 376349019 字节，API 标记为公开，远端文件 SHA-256 未由 API 提供。两条完整 ID 均为各自拥有者加 `/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。
+- 作者确认 `chujiu` 可以在「选择数据集」中跨账号搜索并挂载 `suying / SSA试验训练数据`。A6 重试与已启动的 A7 共用 `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`，目录内 `tf_saci_gate1_pilot_training_input.tar.gz` 大小为 `376349019` 字节。入口在进入训练前校验归档和 manifest 的 SHA-256。若该条目以后无法挂载，再使用下方本机原包准备同哈希的私有副本。
+- 本机文件 `C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz`。
 - 包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
 - 里面的 `TRAINING_INPUT.json` SHA-256 `f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1`。
-- Stage 2 的 `tf_saci_cc_mix_stage2_training_only.tar.gz` 缺少这次的四端冻结 SSA cache。任务卡所选数据集应只挂载上述确切的 training-only 文件，通过包名、清单和 SHA-256 三项校验。内部 Dev 留在本机。
+- `chujiu / CLE-HFL第二阶段训练数据` 对应 Stage 2 的 `tf_saci_cc_mix_stage2_training_only.tar.gz`。Stage 3 输入须包含四端冻结 SSA cache。内部 Dev 留在本机。
 
 ## 任务卡字段
 
 | 字段 | A6 Naive | A7 Aligned |
 | --- | --- | --- |
-| 任务名 | `tf-saci-stage3-naive-s0` | `tf-saci-stage3-aligned-s0` |
+| 任务名 | `tf-saci-stage3-naive-s0-r1`（首次止于输入定位） | `tf-saci-stage3-aligned-s0` |
 | 任务类型 | 训练任务 | 训练任务 |
 | 项目 | 当前账户可见的 `fedprime-d2c` | 当前账户可见的 `fedprime-d2c` |
-| 代码分支及版本 | `exp/tf-saci`，`c9edf53` 的训练源码 | `exp/tf-saci`，`c9edf53` 的训练源码 |
+| 代码分支及版本 | `exp/tf-saci`，任务卡显示 `f3065a0` | 同左 |
 | 启动文件 | `scripts/openi_tf_saci_ssa_mixstyle_entry.py` | 同左 |
 | 镜像 | `ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0` | 同左 |
 | 计算资源 | 1×V100S 32GB，原 Stage 2 的同型号优先，沿用 8 CPU / 50GB 卡 | 同左 |
 | 互联网 / 可视化 / 模型挂载 | 启用 / 无 / 留空 | 同左 |
-| 数据集 | 挂载本卡已核验的私有 training-only 包 | 同一包、同一哈希 |
+| 数据集 | `suying / SSA试验训练数据`（从 `chujiu` 跨账号挂载） | `suying / SSA试验训练数据`（已启动） |
 | `arm` | `ssa_mixstyle_naive` | `ssa_mixstyle_aligned` |
 | `confirm_full` | `true` | `true` |
 | `skip_install` | `false` | `false` |

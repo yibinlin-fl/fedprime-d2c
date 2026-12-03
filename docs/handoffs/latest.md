@@ -2,11 +2,13 @@
 
 Updated: 2026-12-03
 
-## 2026-12-03 CLE-HFL 重构 Stage 3｜本机验收与 OpenI 启动准备（exp/tf-saci）
+## 2026-12-03 CLE-HFL 重构 Stage 3｜八臂统一评价完成（exp/tf-saci）
 
 SSA-PoE + Vanilla MixStyle 已实现 A6 Naive 和 A7 Aligned，源码提交 `c9edf53`。41 项聚焦测试、四架构配对训练 smoke、16 条实际偏置复算和八臂 Dev 工程 smoke 已通过。原 Gate 1 training-only 归档的 23 个成员和 Stage 2 六臂终点均已核验，可直接复用。梯度探针仅为 fit 内固定模型机制证据。
 
-下一步由作者批准推送和两条独立 OpenI 任务。A6/A7 各 40 轮，已有六臂复用，40 轮端点齐全后统一内部 Dev，按冻结 A/C/D/E 与 2×2 交互报告。原 `HOLD_DEV_PROVENANCE` 保留。见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_LAUNCH_ZH.md`、`docs/experiments/current/STAGE3_OPENI_LAUNCH_CARD_ZH.md`。
+两臂 40 轮回传验收通过，20/30/40 共 24 份新权重及六臂 24 份历史终点通过哈希和严格加载。160 条首批轨迹、A4 Vanilla 干预轨迹及 A7 CUDA 偏置回放全匹配。八臂在冻结 1,000 源内部 Dev 统一评价并复算。A6 DSA/Clean/Mixed 为 `0.111415 / 49.725 / 44.509`，A7 为 `0.130348 / 50.675 / 45.198`。A6 通过 A/D，A7 仅通过 A，两臂均未通过 C。A7 对 A6 的 DSA 差 +0.018933，E 未通过。DSA 2×2 交互区间跨零。
+
+保留 A6 固定配方候选，暂缓 A7 和 λ 强度实验。证据仍是固定 Map2、单训练种子和具有历史暴露的内部 Dev，原 `HOLD_DEV_PROVENANCE` 保留。实验报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md`，机器证据在主工作区 `local_runs/tf_saci_stage3_20261203/`。
 
 ## 2026-12-02 CLE-HFL 重构 Stage 2｜内部开发集评价完成（exp/tf-saci）
 

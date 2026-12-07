@@ -2,6 +2,11 @@
 
 Updated: 2026-12-07
 
+## 2026-12-07 CLE-HFL 重构 Stage 4B（exp/tf-saci）
+
+- A8、A9 冻结方案、配对工程验收与 A/D/C/F/G 门槛见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_LAUNCH_ZH.md`。
+- 任务字段、已有数据集及回传目录见 `docs/experiments/current/STAGE4B_OPENI_LAUNCH_CARD_ZH.md`。本机 READY_TO_LAUNCH，推送及 GPU 训练待授权。
+
 ## 2026-12-07 CLE-HFL 重构 Stage 4A-R（exp/tf-saci）
 
 - 同一 Moderate Map2 下两训练分区的 OOF 复核、干净图类别信号与研究决策见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_REPLICATION_ZH.md`。

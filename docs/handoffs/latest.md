@@ -2,6 +2,12 @@
 
 Updated: 2026-12-07
 
+## 2026-12-07 CLE-HFL 重构 Stage 4B｜本机验收完成（exp/tf-saci）
+
+两臂完成冻结及本机验收。A8 static_prop 为 `clip(2.5 × S, 0.25, 1.25)`，A9 mean_match 的精确统一 λ 为 `0.7526940656615451`。46 项聚焦测试、配对 CPU 短跑和十臂内部 Dev 工程 smoke 已通过。原 Gate 1 training-only 归档 23 成员已验，仅复用 `suying / SSA试验训练数据`。源码提交 `8405308`，本机状态 READY_TO_LAUNCH，等待推送与云端批准。
+
+报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_LAUNCH_ZH.md`，启动卡 `docs/experiments/current/STAGE4B_OPENI_LAUNCH_CARD_ZH.md`，机器验收在主工作区 `local_runs/tf_saci_stage4b_20261207/`。仅 A8、A9 正式训练纳入计划，外部确认继续锁定。
+
 ## 2026-12-07 CLE-HFL 重构 Stage 4A-R｜OOF 跨训练分区复核完成（exp/tf-saci）
 
 仅改变 Moderate Map2 的分区 seed 0→1，原 fit 视图逐像素重现。两分区的腐坏 ΔS 均四端、五折同向上升，排除低支持类的计分结果一致；新分区的全 fit S 排序改变，干净图仍有类别统计。数据侧为 Conditional GO，固定 A6 仍是候选。候选静态 λ 和平均干预强度对照待交叉评审。

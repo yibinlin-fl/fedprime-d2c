@@ -1,0 +1,70 @@
+{
+  "protocol": "moderate_map2_stage4b_static_prop_v1",
+  "stage3_protocol_sha256": "4312a91123a991440bb6b8007e829e1b67955370a9472e8232ec811d1fb510e6",
+  "fit_statistics_provenance_sha256": "dedbd831aca480d0865257a5f4c9493a1b229be2c8673277908e366eec0a4415",
+  "data_inventory_provenance_sha256": "0572de3842ad3101c270fd08a0adf2237ce54baf7b2f9e499b71f398e4bf14fe",
+  "formula": {
+    "scale": 2.5,
+    "minimum": 0.25,
+    "maximum": 1.25,
+    "epsilon": 1e-12,
+    "fallback": 0.5
+  },
+  "fit_statistics": [
+    {
+      "prior_nll": 1.8406685158861715,
+      "fitted_nll": 1.3999516500070626,
+      "normalized_nll_gain": 0.23943304406806282
+    },
+    {
+      "prior_nll": 1.708178954270181,
+      "fitted_nll": 1.1136981267707255,
+      "normalized_nll_gain": 0.3480202270452976
+    },
+    {
+      "prior_nll": 1.9078086878880862,
+      "fitted_nll": 1.2630510436345885,
+      "normalized_nll_gain": 0.3379571800602796
+    },
+    {
+      "prior_nll": 2.1048958442316,
+      "fitted_nll": 1.517840279853169,
+      "normalized_nll_gain": 0.278900053884832
+    }
+  ],
+  "static_lambda": [
+    0.598582610170157,
+    0.8700505676132441,
+    0.844892950150699,
+    0.6972501347120801
+  ],
+  "mean_lambda": 0.7526940656615451,
+  "arms": [
+    "static_prop",
+    "mean_match"
+  ],
+  "planned_exposures": [
+    163840,
+    163840,
+    163840,
+    163840
+  ],
+  "full_backbone_forwards": {
+    "private": 10240,
+    "public": 1280,
+    "routing": 960,
+    "other": 0
+  },
+  "internal_dev": {
+    "stage3_freeze_sha256": "73f70dad256c6a8ac232c421ea0e8bdc253ff2e0fff24c1dcbc3ec4530046894",
+    "stage3_results_sha256": "62105427ff3f96fcc6fd657cd29e7df512368503d96c730ca8e5355cbf8b154f",
+    "stage3_verification_sha256": "b79561daca14d7913b4361ee240213c0e8d0d532d938f09743defeff2eb1a1a0"
+  },
+  "fg": {
+    "max_client_drop_pp": 3,
+    "dsa_min_reduction": 0.005,
+    "max_pooled_drop_pp": 0.5,
+    "dsa_upper_tolerance": 0.002,
+    "utility_min_gain_pp": 0.8
+  }
+}

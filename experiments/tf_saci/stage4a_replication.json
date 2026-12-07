@@ -1,0 +1,14 @@
+{
+  "stage": "cle_hfl_stage4a_r_fit_only",
+  "comparison_partition_seed": 1,
+  "partition_selection": "First positive partition seed, using the existing CIFAR-10 training archive. No probe or evaluation metrics used for selection.",
+  "original_data_manifest_sha256": "7255cd082055c9ca7135df1f26634765a2baf6d36d9559970e1b09ef5ee6db02",
+  "original_diagnostic_manifest_sha256": "9b60af69afe60beaaf0187ef3418fa1a030402822d39b1b874034149fdbb9bf0",
+  "cifar10_train_archive": "RAHFL-master/Dataset/cifar_10/cifar-10-python.tar.gz",
+  "partition": {"clients": 4, "classes": 10, "samples_per_client": 10000, "alpha": 1.0},
+  "fit_audit": {"audit_ratio": 0.15, "min_audit_per_class": 5, "min_fit_per_class": 2, "seed_rule": "client_id"},
+  "augmentation": {"corruption_rate": 0.5, "generation_seed": 0, "binding_map_seed": 2, "gammas": {"gamma00": 0.0, "gamma09": 0.9}},
+  "probe": {"feature": "phi_tex", "classes": 10, "folds": 5, "fold_seed": 20261123, "l2": 0.01, "clip": 3.0},
+  "support_sensitivity_min_fit_count": 25,
+  "decision_basis": "Reproduction of broadly positive corrupted S responses across clients and folds, including when scoring only classes with sufficient fit support. Report clean and overall responses and their limitations. This is a Stage 4A-R route decision, not a change to previous Gates."
+}

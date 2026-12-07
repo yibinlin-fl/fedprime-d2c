@@ -1,6 +1,11 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-03
+Updated: 2026-12-07
+
+## 2026-12-07 CLE-HFL 重构 Stage 4A-R（exp/tf-saci）
+
+- 同一 Moderate Map2 下两训练分区的 OOF 复核、干净图类别信号与研究决策见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_REPLICATION_ZH.md`。
+- 复算入口与冻结配置为 `experiments/tf_saci/stage4a_replication.py`、`experiments/tf_saci/stage4a_replication.json`。
 
 ## 2026-12-03 CLE-HFL 重构 Stage 4A（exp/tf-saci）
 

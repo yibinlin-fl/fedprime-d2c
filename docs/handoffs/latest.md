@@ -1,6 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-03
+Updated: 2026-12-07
+
+## 2026-12-07 CLE-HFL 重构 Stage 4A-R｜OOF 跨训练分区复核完成（exp/tf-saci）
+
+仅改变 Moderate Map2 的分区 seed 0→1，原 fit 视图逐像素重现。两分区的腐坏 ΔS 均四端、五折同向上升，排除低支持类的计分结果一致；新分区的全 fit S 排序改变，干净图仍有类别统计。数据侧为 Conditional GO，固定 A6 仍是候选。候选静态 λ 和平均干预强度对照待交叉评审。
+
+报告见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_REPLICATION_ZH.md`，机器文件在主工作区 `local_runs/tf_saci_stage4a_r_20261207/`。本轮未启动 OpenI/GPU 或正式外部评价。
 
 ## 2026-12-03 CLE-HFL 重构 Stage 4A｜fit 诊断与外部工程验收完成（exp/tf-saci）
 

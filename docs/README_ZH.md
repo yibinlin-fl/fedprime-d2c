@@ -5,7 +5,7 @@ Updated: 2026-12-08
 ## 2026-12-08 CLE-HFL 重构 Stage 5A 冻结协议与工程验收（exp/tf-saci）
 
 - [交叉评审后冻结的预注册](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_LAUNCH_PREP_ZH.md) 包含 Seed 1 四臂协议、WCCA 工程保护、A9 追加条件和 Seed 2 分支。
-- [Seed 0 新旧入口回放](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_SEED0_REPLAY_ZH.md) · [Seed 1 四臂 CPU 预检](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_CPU_PREFLIGHT_ZH.md) · [四臂 OpenI 启动卡](experiments/current/STAGE5A_OPENI_LAUNCH_CARD_ZH.md)。正式 GPU 任务待最终审核及作者另行批准。
+- [Seed 0 新旧入口回放](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_SEED0_REPLAY_ZH.md) · [Seed 1 四臂 CPU 预检](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_CPU_PREFLIGHT_ZH.md) · [每账号一张 OpenI 任务卡](experiments/current/STAGE5A_OPENI_LAUNCH_CARD_ZH.md)。最终审查为 GO，任务由作者手动提交。
 
 ## 2026-12-08 CLE-HFL 重构 Stage 4B 结果（exp/tf-saci）
 

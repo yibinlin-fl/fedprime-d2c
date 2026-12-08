@@ -2,11 +2,17 @@
 
 Updated: 2026-12-08
 
+## 2026-12-08 CLE-HFL 重构 Stage 5A｜资产核验与预注册草案（exp/tf-saci）
+
+交叉评审决定保留冻结 A8 作跨训练种子验证，Stage 4B 原判定照旧。Seed 1 核心 A0/A1/A6/A8，未找到可抵扣的同协议历史权重。原数据、A1 注释、OOF 及 Seed 0 端点可核验。公共样本成员锁定、Seed 1 初始化和四臂训练隔离适配待审核后实现。A9 只在 A8 第一步晋级后申请追加，Seed 2 矩阵及 WCCA 尾部保护待审，不启动训练。
+
+送审稿 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_LAUNCH_PREP_ZH.md`。CINIC-10 与历史 sealed 继续封存。
+
 ## 2026-12-08 CLE-HFL 重构 Stage 4B｜正式验收与十臂评价完成（exp/tf-saci）
 
 A8/A9 各 40 轮通过验收，两臂 24 份权重和全部私有批次曝光均核实，160 条首批与 MixStyle 轨迹匹配历史 A6。两臂实际平均 λ 均为 0.752694065661545。1,000 源内部 Dev 十臂评价和独立复算完成。A8 DSA/Clean/Mixed 为 `0.078596 / 49.550 / 44.610`，A9 为 `0.072950 / 48.450 / 43.891`。
 
-两臂分别因 C2 Clean −3.100 pp、C0 Clean/Mixed −7.100/−4.797 pp 未过基础 Gate A，均未过 C/D/G，A8 对 A9 未过 F。按冻结规则保留固定 A6，结束本轮 λ 探索。下一决策等待 GPT 与 Gemini 评审。报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md`，机器结果 `local_runs/tf_saci_stage4b_20261207/stage4b_internal_dev/`。历史 sealed、外部确认和 V0.11 状态照旧。
+两臂分别因 C2 Clean −3.100 pp、C0 Clean/Mixed −7.100/−4.797 pp 未过基础 Gate A，均未过 C/D/G，A8 对 A9 未过 F。按冻结规则保留固定 A6，结束本轮 λ 探索。报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md`，机器结果 `local_runs/tf_saci_stage4b_20261207/stage4b_internal_dev/`。历史 sealed、外部确认和 V0.11 状态照旧。
 
 ## 2026-12-07 CLE-HFL 重构 Stage 4A-R｜OOF 跨训练分区复核完成（exp/tf-saci）
 

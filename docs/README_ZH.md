@@ -2,6 +2,10 @@
 
 Updated: 2026-12-08
 
+## 2026-12-08 CLE-HFL 重构 Stage 5A 预注册草案（exp/tf-saci）
+
+- Seed 1 四臂只读资产审计、跨种子晋级与 WCCA 保护、A9 追加条件和 Seed 2 分支见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_LAUNCH_PREP_ZH.md`。待 GPT 与 Gemini 审阅，本阶段未启动训练。
+
 ## 2026-12-08 CLE-HFL 重构 Stage 4B 结果（exp/tf-saci）
 
 - A8/A9 两臂正式训练验收与冻结内部 Dev 十臂评价、独立复算均完成。两臂未过升级门槛，按预注册规则保留固定 A6。逐端效用、配对区间、门槛与资产见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md`。

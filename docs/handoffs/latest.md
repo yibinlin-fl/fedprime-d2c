@@ -1,12 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-07
+Updated: 2026-12-08
 
-## 2026-12-07 CLE-HFL 重构 Stage 4B｜本机验收完成（exp/tf-saci）
+## 2026-12-08 CLE-HFL 重构 Stage 4B｜正式验收与十臂评价完成（exp/tf-saci）
 
-两臂完成冻结及本机验收。A8 static_prop 为 `clip(2.5 × S, 0.25, 1.25)`，A9 mean_match 的精确统一 λ 为 `0.7526940656615451`。46 项聚焦测试、配对 CPU 短跑和十臂内部 Dev 工程 smoke 已通过。原 Gate 1 training-only 归档 23 成员已验，仅复用 `suying / SSA试验训练数据`。源码提交 `8405308`，本机状态 READY_TO_LAUNCH，等待推送与云端批准。
+A8/A9 各 40 轮通过验收，两臂 24 份权重和全部私有批次曝光均核实，160 条首批与 MixStyle 轨迹匹配历史 A6。两臂实际平均 λ 均为 0.752694065661545。1,000 源内部 Dev 十臂评价和独立复算完成。A8 DSA/Clean/Mixed 为 `0.078596 / 49.550 / 44.610`，A9 为 `0.072950 / 48.450 / 43.891`。
 
-报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_LAUNCH_ZH.md`，启动卡 `docs/experiments/current/STAGE4B_OPENI_LAUNCH_CARD_ZH.md`，机器验收在主工作区 `local_runs/tf_saci_stage4b_20261207/`。仅 A8、A9 正式训练纳入计划，外部确认继续锁定。
+两臂分别因 C2 Clean −3.100 pp、C0 Clean/Mixed −7.100/−4.797 pp 未过基础 Gate A，均未过 C/D/G，A8 对 A9 未过 F。按冻结规则保留固定 A6，结束本轮 λ 探索。下一决策等待 GPT 与 Gemini 评审。报告 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md`，机器结果 `local_runs/tf_saci_stage4b_20261207/stage4b_internal_dev/`。历史 sealed、外部确认和 V0.11 状态照旧。
 
 ## 2026-12-07 CLE-HFL 重构 Stage 4A-R｜OOF 跨训练分区复核完成（exp/tf-saci）
 

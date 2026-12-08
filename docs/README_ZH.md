@@ -1,11 +1,15 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-07
+Updated: 2026-12-08
+
+## 2026-12-08 CLE-HFL 重构 Stage 4B 结果（exp/tf-saci）
+
+- A8/A9 两臂正式训练验收与冻结内部 Dev 十臂评价、独立复算均完成。两臂未过升级门槛，按预注册规则保留固定 A6。逐端效用、配对区间、门槛与资产见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md`。
 
 ## 2026-12-07 CLE-HFL 重构 Stage 4B（exp/tf-saci）
 
 - A8、A9 冻结方案、配对工程验收与 A/D/C/F/G 门槛见 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_LAUNCH_ZH.md`。
-- 任务字段、已有数据集及回传目录见 `docs/experiments/current/STAGE4B_OPENI_LAUNCH_CARD_ZH.md`。本机 READY_TO_LAUNCH，推送及 GPU 训练待授权。
+- 历史任务字段、已有数据集及回传目录见 `docs/experiments/current/STAGE4B_OPENI_LAUNCH_CARD_ZH.md`。
 
 ## 2026-12-07 CLE-HFL 重构 Stage 4A-R（exp/tf-saci）
 

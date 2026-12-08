@@ -1,0 +1,70 @@
+{
+  "protocol": "moderate_map2_stage5a_engineering_lock_v1",
+  "author_approval_required": true,
+  "training_input_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+  "initialization_manifest_sha256": "167ba62102101951b1f9a89692e4d307aedf373b6dc1122e989d0259b5338885",
+  "initialization_tensor_sha256": {
+    "0": "7abec25bdb450527c3fb75471bcef277b579f28706567f91481f5983d3b4048b",
+    "1": "491f80405ae02e1dcf4cd4cb6511cf0cba7c2486f85d2c7b430d5559b06cf943",
+    "2": "e49fbe0a629b4dcef8d5b0a06401e5708b7a9cbd14343a31f5098ecb036fedd2",
+    "3": "8b762890a5aaa0be41a348e9ba70333342637f3b116d421b4bcf32cf060c31d9"
+  },
+  "sidecar_sha256": {
+    "tf_saci_stage5a_seed1_initialization.tar.gz": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+    "tf_saci_stage5a_a1_frozen_learned_pew.tar.gz": "1ffec55ed44fb699121884b02f1a8f53463335d7564fa8083505f4f986124557"
+  },
+  "sources": {
+    "experiments/tf_saci/ssa_mixstyle_train.py": "f57de438e60bb142585d6b9dbd8aefe81e3fe4ff838a5ba8d4df53f5ba7190b0",
+    "experiments/tf_saci/ssa_mixstyle_data.py": "b05edb54d08ac8e17b1af60c94d723f5c60c333f02d73a287173bee8790832ed",
+    "experiments/tf_saci/ssa.py": "5dd2771c0922ad2e3ab17ac6d39a61e144413d62ad751bb435380653fd2aca4e",
+    "experiments/tf_saci/cc_mix.py": "04f16c96486f39d6e354b9721838f0bbe711dfeea0375a69ef82a169b126d007",
+    "experiments/tf_saci/cc_mix_train.py": "205b4b3371682ce266fa278c2e0af26d90220b778264c03d22840be1cbdd5f09",
+    "experiments/tf_saci/pilot_train.py": "357cf122256b2249e66afff1907f85ca00ad25a6edc61764663fb312b40ab612",
+    "experiments/tf_saci/pilot_data.py": "e7957bfbd4b6fd854cd662d3a5e501ea40bf6db32e135bd9d7231261b6aa15bf",
+    "fedprime/methods/local_rahfl.py": "a361de187e61d2fc8217553106d044491af0201a4a9f33e1e09352440730e11b",
+    "fedprime/methods/rahfl_asymhfl.py": "bef1cca38a369dceff1ad05498f1d59ad64ad000ebc7f2fe577907100324d1e4",
+    "scripts/run_cle_v2_moderate.py": "2bf20d54946841e0e5e0f5f4f23910a76b585fb37a9c0e16212739fad82552e3",
+    "scripts/openi_tf_saci_ssa_mixstyle_entry.py": "02d3cf12f67c56e5eb8544894ebcc2ac0b1c44a927fe574a5151322251a83aba",
+    "experiments/tf_saci/stage4b_policy.py": "3ec8dfa650c0f1cf3abf8bb545933da79a1aee61348c2c370de2d9c01c579cac",
+    "experiments/tf_saci/stage4b_train.py": "12568e6290a905de82cb6039052069c473d5be024caedaa4a41121cf4a954757",
+    "experiments/tf_saci/STAGE4B_FREEZE.json": "5d7d2c8a29c43db796e83ea16bd2571e2b951fe2d04ed3bf7b7a9ac5d5949291",
+    "experiments/tf_saci/gate1_pilot.json": "10d342040a2baa9d3d224ed754757485bbf63af0844a12177e3c6cb1b5e9dbdb",
+    "experiments/tf_saci/cc_mix_stage1.json": "d0731ffeea39537f253f981e1442ba1dd3306f52671dc89e2cb27aa5ae470895",
+    "experiments/tf_saci/ssa_mixstyle_stage3.json": "4312a91123a991440bb6b8007e829e1b67955370a9472e8232ec811d1fb510e6",
+    "scripts/openi_tf_saci_stage4b_entry.py": "0f6c645d481bcafa1a6fe422154b7d55742327df503057a8cf8b6be63ce93049",
+    "fedprime/data/strict_fit_audit.py": "041a4f5b7385bcb272cbf2cc683f3699f55fe72bdd8ce8e4d17782bbbe1a4539",
+    "fedprime/data/loaders.py": "f0094d569c536c1b81f0a2da22a557098339cd36fbbe0f4e436b586cc668fb20",
+    "fedprime/models/factory.py": "5e71c0d2ad63624f917851a4c51f54f2174c390a97beff26e89c7c3ded219797",
+    "requirements.txt": "952e172db74ff3fc66cd4c971cff32180803303323cb0dc86868bdd45aeca8d3",
+    "experiments/tf_saci/stage5a_train.py": "7895500f8f042f08b612fecedee0d9b5b15c3c34d2628d4227b587f7f47550ef",
+    "experiments/tf_saci/stage5a_preflight.py": "1aa9680aab4a1fd1ab0c49f9f4810e36ba44fb66057c45a7515eddcc68e47e9d",
+    "experiments/tf_saci/stage5a_decision.py": "c112de8a39480edb66294957b6fa3e5e55121feb61a81b3358f190a98fc6cff0",
+    "experiments/tf_saci/STAGE5A_PROTOCOL.json": "d5286e9ee7f714fcc9ba2df6312adb89d5c8710e6971dc6206f8287d8b345f84",
+    "scripts/openi_tf_saci_stage5a_entry.py": "31d786ec0a8ad647ae4c3e7e0242739d8261e28a4c9cb6f4c7df760814c23ff5",
+    "scripts/run_cle_v2_factorial.py": "fed6ad8b4bad0f3d9c7f779dd334e227e524371123f5a65369091a24af13d0d8",
+    "fedprime/data/fedease.py": "13b765f61d65244c55292384db29bc3b97c29a272f27382680c9589488a0349c",
+    "fedprime/methods/fedease.py": "4370baf942686b7c5122beff66d0be6e6350d41dee305582d683a34666ef9840",
+    "fedprime/methods/local_fedease.py": "ac4faf116791f8a0e90748d2ba91877fe26582371789b5cfe67c4e5037a0f56d",
+    "fedprime/methods/balanced_environment_risk.py": "b948ea2d54c2b2f0233dde5183ce1a15b5523dba6bc2a4dd46665f54370a7c11",
+    "fedprime/communication/public_logits.py": "aed5f0917fb832c7b1fcdfc4af08f9d31210086033718bc930174c0e8c15e6e8",
+    "fedprime/utils/env.py": "0c5b4d3d6e0263a2387ee11fbd3f4f70351a8ae5d217d1088859424935675249",
+    "RAHFL-master/Dataset/utils.py": "540e800120636b01ccd28e6ff5e206c973933365732102d5f5d6f9b5e32c5624",
+    "RAHFL-master/Dataset/cifar.py": "2af1cbb09277d497b9a4ebe1a9353f7bc7b34b236da2630b93363ef4b49a3bd0",
+    "RAHFL-master/Dataset/dataaug.py": "f5539ed7e0d7a209885312451f78e041724d71ae1e06c54cab1cf64fa35fda24",
+    "RAHFL-master/Dataset/init_dataset.py": "2fd3cd2996996fbbd0c38ac071f53259dbf98d6eaa282a6357e7b32a216b1555"
+  },
+  "full_cpu_plan": {
+    "private_first_records": 160,
+    "private_examples": 655360,
+    "mix_records": 10240,
+    "seed0_mix_unchanged": true,
+    "seed1_seed2_mix_streams_differ": true,
+    "local_first_trace_sha256": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+    "mix_trace_sha256": "b0fc33459d8887aced6bf58236031db7b382d64347cad7f99ca446d4a45428ab",
+    "identity_digests": {
+      "rows_sha256": "878a2664121ba80d379e935b4132349478cc3fd2b9f92e602ef96c005e60c980",
+      "first_rows_sha256": "c2b97c7ec9224915e074262c78b6b6eb1151475ffbea80c410dc659bb771d3f9",
+      "first_row_source_label_sha256": "01184727e83ad2ced8fd6db493143775a77fafed46dd183e422bbc7be104b6d9"
+    }
+  }
+}

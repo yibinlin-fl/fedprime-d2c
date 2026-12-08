@@ -1,0 +1,20 @@
+{
+  "protocol": "moderate_map2_stage5a_v1",
+  "training_seed": 1,
+  "partition_seed": 0,
+  "binding_seed": 2,
+  "public_membership_seed": 0,
+  "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+  "pew_manifest_sha256": "d68f7973d528c62fbe7ad3b2e477d6a6efaac9c48cf2ba0a02988eed92e8e8ce",
+  "pew_sha256": [
+    "047627d6b597066ac52df7e342abc97d5121116107a6be2dc656123f9154b9c5",
+    "8aaba4b395c270444907ca4205d3e5a164417240e2a5798b9b68bad3a5189f24",
+    "8c7816648e01be980cdd725ff47eb6bc5b4863ef69e8c019c064f76c8a071744",
+    "e19c83d0eb5cefd75fab94cea6ec85b2647383435eab7b244b0f460329d3b902"
+  ],
+  "mixstyle_rng": {"seed_zero": ["20261201", "client", "round_index"], "positive_seed": ["20261201", "training_seed", "client", "round_index"]},
+  "core_arms": ["erm", "pew_ber", "naive", "static_prop"],
+  "conditional_arm": "mean_match",
+  "wcca": {"stop_point_pp": -3, "protection_pp": -2, "neutral_pp": 0, "noninferiority_lower_pp": -2},
+  "strong_replacement_dsa": -0.005
+}

@@ -2,11 +2,11 @@
 
 Updated: 2026-12-08
 
-## 2026-12-08 CLE-HFL 重构 Stage 5A｜资产核验与预注册草案（exp/tf-saci）
+## 2026-12-08 CLE-HFL 重构 Stage 5A｜工程回放与启动送审（exp/tf-saci）
 
-交叉评审决定保留冻结 A8 作跨训练种子验证，Stage 4B 原判定照旧。Seed 1 核心 A0/A1/A6/A8，未找到可抵扣的同协议历史权重。原数据、A1 注释、OOF 及 Seed 0 端点可核验。公共样本成员锁定、Seed 1 初始化和四臂训练隔离适配待审核后实现。A9 只在 A8 第一步晋级后申请追加，Seed 2 矩阵及 WCCA 尾部保护待审，不启动训练。
+Stage 5A 的 Seed 0 A0/A1 等价回放和 Seed 1 A0/A1/A6/A8 四臂 CPU 预检通过。正式源码冻结在 `9d15794b12c92065750b370f966fc5646b464b96`。四臂使用统一的 Seed 1 初始化、固定 5,000 张公共成员、原私有分区、A1 冻结 learned PEW 及原 OOF。Stage 4B 的历史 Gate 原样保留。A9 待 Seed 1 的 A8 ADVANCE 后单独申请。CINIC-10 与历史 sealed 继续封存。
 
-送审稿 `docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_LAUNCH_PREP_ZH.md`。CINIC-10 与历史 sealed 继续封存。
+正式 GPU 任务等待 GPT、Gemini 最终启动审查及作者批准。 [冻结预注册](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_LAUNCH_PREP_ZH.md) · [Seed 0 回放](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_SEED0_REPLAY_ZH.md) · [Seed 1 CPU 预检](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_CPU_PREFLIGHT_ZH.md) · [启动卡](../experiments/current/STAGE5A_OPENI_LAUNCH_CARD_ZH.md)
 
 ## 2026-12-08 CLE-HFL 重构 Stage 4B｜正式验收与十臂评价完成（exp/tf-saci）
 

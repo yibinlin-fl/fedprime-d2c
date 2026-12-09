@@ -1,6 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-08
+Updated: 2026-12-09
+
+## 2026-12-09 CLE-HFL Stage 5A｜补充验收通过，Seed 1 四臂评价完成（exp/tf-saci）
+
+按联合评审补充合同，四臂均通过终点验收。A6/A8 云端 Float64 随机轨迹换行规范化后精确匹配，与 CPU 计划的 Float32 有效系数及补数均位级一致。原 OpenI Failed 和文本 SHA-256 失败记录保留。 [补充工程验收](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RECOVERY_ACCEPTANCE_ZH.md)
+
+Seed 1 内部 Dev 四臂与源图配对区间复算完成。A8 对 A1 的 ΔDSA 为 −0.010678、Clean/Mixed +6.025/+4.917 pp，WCCA 对 A6 通过工程保护。A6 和 A8 均触发相对 A0 的 Gate A 效用保护，科学判定均为 STOP，后续矩阵 HOLD。等待 GPT、Gemini 与作者复核。机器结果在主工作区 `local_runs/tf_saci_stage5a_20261208/stage5a_recovery_dev_20261209/`。CINIC-10、历史 sealed 继续封存，维持 `HOLD_DEV_PROVENANCE`。 [Seed 1 科研结果](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RESULTS_ZH.md)
 
 ## 2026-12-08 CLE-HFL 重构 Stage 5A｜工程回放与启动送审（exp/tf-saci）
 

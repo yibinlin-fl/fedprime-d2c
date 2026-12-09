@@ -1,6 +1,11 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-08
+Updated: 2026-12-09
+
+## 2026-12-09 CLE-HFL Stage 5A Seed 1 补充验收及内部 Dev 结果（exp/tf-saci）
+
+- [原权重补充工程验收](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RECOVERY_ACCEPTANCE_ZH.md)。四臂终点通过单独签发的补充验收，原始 OpenI 失败记录保留。
+- [Seed 1 四臂结果](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RESULTS_ZH.md)。A6 和 A8 均触发相对 ERM 的 Gate A 效用保护，科学判定为 STOP，后续矩阵 HOLD。
 
 ## 2026-12-08 CLE-HFL 重构 Stage 5A 冻结协议与工程验收（exp/tf-saci）
 

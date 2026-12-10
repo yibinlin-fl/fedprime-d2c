@@ -1,0 +1,139 @@
+# CLE-HFL 科研当前状态
+
+更新于 2026-12-11，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+
+## 1. 研究目标与两章主线
+
+CLE-HFL 研究异构联邦学习中的客户端局部捷径及其对跨端知识迁移的影响。CLE 场景让类别与图像损坏在各端按不同映射绑定。模型能够通过损坏模式获得局部预测收益，同时可能把损坏所关联的类别误认为图像的真实类别。
+
+DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子时，模型对该错误类别的概率相对其他同源算子视图的变化。计算排除真类与该算子绑定类一致的样本。DSA 越低表示这项定向响应越弱，指标和分类效用需联合判断。使用同源、同严重度的设计以减少内容和强度混杂。 [DSA 识别与限制](docs/research/status/CLE_DSA_IDENTIFICATION_THEORY_2026_09_11_ZH.md)
+
+- 第三章研究本地捷径抑制。在固定 HFL 协议下，比较如何降低损坏定向响应以及对 Clean、Mixed、逐端和尾部效用的代价。
+- 第四章研究鲁棒知识迁移。audit 教师资格、逐端路由和公共数据蒸馏属于跨端迁移层。Phase 2B 固定 AsymHFL-val，第三章的干预实验不用于推断新的迁移机制已经有效。
+- 论文 V0.11 的现用方法仍是 PEW+BER。PEW+BER 和 A8 都保留历史保底地位，以及各自已有的科学结论和实验身份。
+
+## 2. 当前阶段与唯一优先任务
+
+Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。作者授权进入 Phase 2B，两条正式 GPU 任务用于检验下述前瞻假设。
+
+**跨客户端残差可以减少单端 SSA 所混入的正常类别信息，并在相同局部训练协议下改善定向去偏与分类效用的权衡。**
+
+唯一严格训练配对比较为 M2 对 M1。历史 A0 以 M0 身份作为探索性参考，M1 对 A2 用于历史性能和异常诊断。M2 对 A8 和 PEW+BER 提供历史量级参照。下一步只执行冻结两臂、正式回收验收和内部 Dev 终点评价。
+
+**当前 OpenI 启动阻塞。** 本机已有冻结 Phase 2A 资产和 Phase 2B 入口，实查远端 `exp/tf-saci` 为 Stage 5A 的 `752278c6b9b17011b8261198562608ae501f5286`，该版本缺少 Phase 2B 入口。本轮授权本地提交且禁止推送。当前未确认 OpenI 存在可用的本地源码送达方式。GPU 任务 ID、排队、首轮证据、实际 GPU 消耗及评价结果尚未产生。[本轮启动卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
+
+## 3. 方法机制与历史指标
+
+| 方法 | 机制 |
+| --- | --- |
+| A0 / M0 | AsymHFL-val、私有 CE。历史 A0 以 M0 身份复用。 |
+| A1 PEW+BER | learned PEW 生成伪环境组标签。BER 按类别和有效环境组重分配经验风险质量，再按当前批次有效权重计算分类损失。 |
+| A2 SSA-PoE | 单端折外线性探针从 20 维低层纹理统计产生偏置。训练用 `CE(z + .5·b,y)`，推理读取主模型原始 logits。 |
+| A3 SSA-PoE + CE-anchor | 单端 SSA 和 PoE，另用 CE anchor 保护分类效用。 |
+| A6 Naive | 原单端 SSA-PoE 与 MixStyle，固定 λ=.5。 |
+| A7 Aligned | 对 A6 使用的 SSA 偏置做 MixStyle 供体及混合系数同步插值。 |
+| A8 Static-Prop | 单端 SSA-PoE 与 MixStyle，使用 `λₖ=clip(2.5Sₖ,.25,1.25)` 的固定四端向量。 |
+| A9 Mean-Match | 同 A8 的 MixStyle，四端统一用 A8 曝光加权平均 λ。 |
+| M1 | 使用共享标准化坐标、共同类别支持图与统一后处理的单端 SSA 偏置，固定 PoE。 |
+| M2 | 同支持图、投影和尺度控制，边分数扣除真实同行等权平均 margin，固定 PoE。 |
+
+### 已完成的内部 Dev 历史结果
+
+| Training Seed | 方法 | DSA | Clean % | Mixed % |
+| --- | --- | ---: | ---: | ---: |
+| 0 | A0 ERM | .183887 | 48.925 | 42.808 |
+| 0 | PEW+BER | .092757 | 45.600 | 41.529 |
+| 0 | A2 SSA-PoE | .133188 | 49.525 | 43.762 |
+| 0 | A6 Naive | .111415 | 49.725 | 44.509 |
+| 0 | A8 Static-Prop | .078596 | 49.550 | 44.610 |
+| 1 | A0 ERM | .167600 | 53.575 | 46.718 |
+| 1 | PEW+BER | .093045 | 44.375 | 40.419 |
+| 1 | A6 Naive | .100327 | 51.200 | 46.014 |
+| 1 | A8 Static-Prop | .082368 | 50.400 | 45.336 |
+
+表中 M0/A0、A2、A8、PEW+BER 的 Seed 0 结果都是历史结果。M1、M2 尚无正式结果。PEW-only 及曾误名 BER-only 的条目须按训练配置解读，历史 A1 消融命名不能证明 learned PEW 未开启。 [Stage 3](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md) · [Stage 4B](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md) · [Stage 5A](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RESULTS_ZH.md)
+
+### 历史判定与边界
+
+| 阶段 | 已记录判定与解释 |
+| --- | --- |
+| 旧 strict AsymHFL-val | 12 轮 Seed 0/1/2 在固定历史 CLE 场景通过原耐久与稳定性筛选。历史配置和指标口径由当时协议定义。 |
+| Gate 0 | 同源损坏图的 OOF BA 由 25.97% 升至 56.14%，Clean 仍可预测类别。该结果只支持统计探针可提取类和损坏混合信号。 |
+| Gate 1 | 两个固定参数 SSA Pilot 未达到预注册联合重构目标。开发候选 10,000 张中至少 8,363 张有历史暴露，其余 1,637 张独立性未证实。 |
+| Stage 2 | 保留 Vanilla MixStyle 和 CC-Mix 的正式对照数据，CC-Mix 未晋级。 |
+| Stage 3 | A6 略优于单端 SSA，Gate A/D 通过、C 失败。A7 相对 A6 的 DSA 增加 .018933，Gate E 失败。 |
+| Stage 4A/4A-R | 两训练分区复核支持数据侧信号的可重复性。弱绑定与 Clean 同时含类别信息，数据代理阶段为 Conditional GO。 |
+| Stage 4B | A8、A9 均未通过 Gate A，且 A8 未通过相对 A9 的 Gate F。后续跨训练种子验证获条件授权，所有原判定保留。 |
+| Stage 5A | 原 A6/A8 云端文本轨迹验收技术 HOLD，实际有效 FP32 系数及补数位级匹配后补充工程验收通过，原失败记录保留。Seed 1 科学 A6 STOP、A8 STOP，后续矩阵 HOLD。 |
+| Phase 1 | 真实同行差分降低 Clean 类别泄漏，定向响应可测，真实同行相对单端或置换同行的排序优势未建立，科学 HOLD。 |
+| Phase 2A | 源图分组、图投影、身份、缓存、数值和训练接入 CPU 工程 PASS。 |
+| Phase 2B | 联合评审启动授权 GO。当前正式实验与科学判定待完成。 |
+
+历时结果遵循各阶段冻结取样和评价协议。原有 Gate、历史结果和回执不可溯及改写。 [Phase 1](docs/research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [失败机制诊断](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md)
+
+## 4. Phase 1 和 Phase 2A 的证据
+
+- Phase 1 复现两分区、四端两种 γ 的 16 份原 OOF。共享坐标单端 B1 到真实同行 T1 的 Clean BA 在两个分区均大幅下降（35.18%→12.35%，38.52%→11.83%）。Bound/Unbound AUROC 也由 .660→.5145 和 .698→.5026。
+- 定向错误类的同源差值仍可测。有效同行和共同支持随标签偏斜而变。真实同行相对单端或置换同行的排序优势未建立。最大团裁剪会丢弃部分真实任务类别。
+- Phase 2A 20 张实际训练折图全部连通。真实 fit 覆盖由 29,468 / 33,995 增至 33,980 / 33,995。C0 狗 3 行、C2 鸟 12 行两臂共同走纯 CE。
+- M1 与 M2 按端匹配 A2 的 OOF 偏置 RMS。四端 Clean BA 从 28.16%、39.20%、32.55%、24.86% 降至 6.86%、19.85%、9.20%、5.41%。
+- C3 的 fit/shot_noise 同源 win 从 95.45% 降到 59.09%（22 对）。C0 最终 M2 的同源 win 点估计低于 50%。定向信号弱化的局部风险需要主模型结果验证。
+- 15 项 Phase 2A CPU 测试通过。合成测试支持损失接入、缓存脱梯度、错误样本拒绝和配额计数，正式 GPU 优化与公平比较仍缺运行证据。
+
+[Phase 1 研究报告](docs/research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md)
+
+## 5. 已知失效机制与待验证假设
+
+- 低层统计兼具自然类别和损坏线索。损坏 γ 对照可识别绑定响应变化，两个 S 值的比值无法识别自然语义占比。
+- SSA 的 PoE 偏置改变训练梯度。偏置范数相同仍会有几何、截断和分类边界差异。梯度增大或事后加回偏置改善效用不构成训练时语义擦除的因果证据。
+- Stage 5A Seed 1 内部 Dev 的 C3 frost 出现相对 ERM 的 DSA 反弹。gaussian_noise 需要区分回吐部分改善与超过 ERM。现有日志支持检查教师资格和路由变化，逐教师蒸馏机制证据不足。
+- 同行可能共享真实类信息或同向损坏绑定，标签偏斜也影响图边和同行集合。最小二乘恢复间接类坐标无法补出真实缺失的直接同行证据。
+- 仍需验证主模型去偏、分类效用保护，以及 C0/C3 和已恢复类别的局部风险。Phase 2B 只筛查一套固定配方和一个训练种子。
+- 内部 Dev 有历史暴露，保持 `HOLD_DEV_PROVENANCE`。源图区间仅描述固定模型的评价样本波动。CINIC-10 与历史 sealed 继续封存。
+- 当前为集中模拟。未来联邦化需定义每折统计量、可靠类别与探针参数交换，另行评估隐私与信任。
+
+## 6. 冻结算法与训练协议
+
+- 特征 `phi_tex` 20 维，历史 L2=.01 多项线性探针及折内先验处理。源图分组五折，四端只用同一个外层训练折的样本数、均值、平方偏差和建立共享特征坐标。
+- 本端训练折类计数 ≥20 的类别构成节点。同一类别对至少两个真实同行各自可靠时成边。图连通是前置条件。
+- 固定边 c→c′，M1 的边分数 `D¹=sₖ,c−sₖ,c′`。M2 使用 `D²=D¹−meanⱼ(sⱼ,c−sⱼ,c′)`。两臂均投影 `u=(BᵀB)⁺BᵀD` 且 `sum(u)=0`。
+- 对可靠列中心化，其他列置零。真类不可靠则整行置零。方向保持的行限幅为 `b=u×min(a,3/max|u|)`，缩放系数按端匹配历史 A2 的 RMS。
+- 私有损失 `CE(z+.5·stopgrad(b),y)`。以行、源图和任务标签三重匹配读缓存。两臂的偏置证据是唯一预设干预变化。训练状态可以进一步影响教师资格、路由及蒸馏输入。
+- Moderate CLE-v2 Map2，Partition Seed 0，Training Seed 0，Binding Seed 2，γ=.9，α=1，ρ=.5。四端 ResNet10、ResNet12、ShuffleNet、MobileNetV2。
+- 40 轮，每端每轮 64 私有批次×64 张。固定 CIFAR-100 5,000 公共成员，每轮 4×128。原 AsymHFL-val、初始化、Adam 与 Seed 0 随机流。
+- 两臂各用相同镜像和库的 V100S 32 GB。每臂上限 6 GPU 小时，总上限 12 GPU 小时。保留 20、30、40 轮四端检查点。
+- 必须实测每臂 655,360 私有曝光（每端 163,840）、10,240 私有反向及 `private/public/routing/other = 10240/1280/960/0` 主模型前向。
+- 比较第 40 轮模型，冻结 1,000 张内部 Dev 源，2,000 次共享源图配对 Bootstrap。评价 DSA、Clean、Balanced Corrupted、Mixed、Grid、WCCA、CFG，以及逐端、逐类、逐算子和碰撞分层。C3 单列 frost 与 shot_noise。
+
+[正式协议](experiments/tf_saci/cross_client_phase2b_protocol.json) · [训练机制](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2A_IMPLEMENTATION_ZH.md) · [草案原件](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_PROTOCOL_DRAFT.md)
+
+## 7. 筛查、止损与历史 M0 使用
+
+M2−M1 均使用未舍入差值。效用差使用百分点。
+
+| 条件 | 门槛 |
+| --- | --- |
+| 去偏增强 | ΔDSA ≤−.005，95% 上界 <0，汇总 Clean/Mixed 各 ≥−.5 pp |
+| 效用增强 | ΔDSA 95% 上界 ≤+.002，汇总 Clean/Mixed 各 ≥+.8 pp，Mixed 95% 下界 >0 |
+| 逐端保护 | 每端 Clean/Mixed 各 ≥−3 pp |
+| 局部风险红旗 | 任一客户端 ΔDSA >+.020 |
+| 历史 M2−M0 Gate A | ΔDSA ≤−.010，95% 上界 <0，汇总 Clean/Mixed 各 ≥−1 pp，每端各 ≥−3 pp |
+
+判定顺序如下。
+
+1. 技术 HOLD。任何资产、配对、预算、数值、实际计数或恢复包实质问题。
+2. STOP。严格比较违反任一逐端 −3 pp 或汇总 −.5 pp 效用线，或 DSA 区间下界 >+.002，或触发历史 Gate A 止损。历史止损沿用历史效用护栏或 DSA 区间下界 >−.010。
+3. 诊断 HOLD。汇总满足至少一条路径且任一端触发局部 DSA 红旗。
+4. 筛查 PASS。技术通过，至少一条路径成立，逐端效用保护通过，无红旗，历史探索性 Gate A 数值达标。
+5. 科学 HOLD。其他情况。路径二 Clean 只要求点估计提升。
+
+M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共批次顺序、实际私有曝光和反向、完整运行环境、加载后初始化张量哈希未留存。历史比较参与本轮算力取舍，不能当作严格复验。M1 与 A2 的算法实现不同，性能差异不能直接归因于环境。筛查 PASS 仅供联合评审决定是否授权复验。
+
+## 8. 版本、制品与权限
+
+- 分支 `exp/tf-saci`。Phase 1 `d8f3c61`，Phase 2A 图投影 `319fd1b`，缓存和工程验收 `28ef53b`。本轮后续版本由当前分支 Git 历史与源码锁追踪。
+- 旧训练包复用 OpenI 私有数据集 **suying / SSA试验训练数据**，资源 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
+- Phase 2A 资产位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/`。缓存回执 SHA-256 `18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3`，各端指纹见原回执和资产清单。
+- Phase 2B 新资产和检查回执放在主工作区 `local_runs/tf_saci_cross_client_phase2b_20261211/`。原始回收按臂放在 `outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m1/`、`m2/`。
+- 任务仅包含 M1、M2，平台硬时限 6 小时每臂。封存数据、算法、超参数、主分支、历史资产与 V0.11 保留。禁止 A0 重训、A9、Seed 2、MixStyle、Static-Prop、Anchor、JS 和 λ 搜索。
+- GPT 与 Gemini 接受 Phase 2A 工程 PASS，作者批准上述预算和历史复用方式。本轮按用户要求局部提交，保持无推送。任何结果均须停在联合评审，额外实验另行授权。

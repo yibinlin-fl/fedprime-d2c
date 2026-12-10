@@ -24,7 +24,10 @@ TOLERANCE = 1e-10
 
 def sha(path: Path, expected: str | None = None) -> str:
     with path.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+        digest = h.hexdigest()
     if expected is not None and expected != digest:
         raise ValueError(f"Fingerprint changed: {path}")
     return digest

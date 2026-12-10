@@ -1,0 +1,177 @@
+{
+  "status": "FROZEN_AUTHOR_AUTHORIZED",
+  "historical_m0_status": "EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED",
+  "arms": {
+    "M0": {
+      "method": "historical A0 ERM",
+      "gpu_jobs_planned": 0,
+      "role": "Exploratory historical comparison only",
+      "missing_trajectory_evidence": [
+        "40 rounds of actual public batch order",
+        "actual private exposure and backward counts",
+        "complete runtime fingerprint",
+        "post-load initialization tensor hashes"
+      ]
+    },
+    "M1": {
+      "cache_arm": "m1",
+      "method": "aligned local SSA + PoE"
+    },
+    "M2": {
+      "cache_arm": "m2",
+      "method": "peer residual SSA + PoE"
+    }
+  },
+  "frozen": {
+    "partition_seed": 0,
+    "training_seed": 0,
+    "binding_seed": 2,
+    "gamma": 0.9,
+    "alpha": 1,
+    "rho": 0.5,
+    "rounds": 40,
+    "clients": 4,
+    "architectures": [
+      "ResNet10",
+      "ResNet12",
+      "ShuffleNet",
+      "Mobilenetv2"
+    ],
+    "pretrain_epochs": 0,
+    "local_epochs": 1,
+    "private_batch_size": 64,
+    "private_batches_per_client_round": 64,
+    "public_dataset": "CIFAR-100",
+    "public_members": 5000,
+    "public_membership_seed": 0,
+    "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "audit_batch_size": 256,
+    "communication": "asymhfl_val",
+    "fit_loader_seed": 20260909,
+    "paired_local_rng": "round_client_epoch_reset_v1",
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0
+    },
+    "max_grad_norm": 5,
+    "lambda": 0.5,
+    "poe_weight": 1,
+    "checkpoint_rounds": [
+      20,
+      30,
+      40
+    ],
+    "train_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+    "input_fingerprints_sha256": "b8c1dcdd27810c11d65859474cdb473c082c015aeb7b3e1efb51f5656aa7e939",
+    "cache_receipt_sha256": "18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3"
+  },
+  "runtime_evidence": {
+    "private_samples_per_arm": 655360,
+    "private_backwards_per_arm": 10240,
+    "backbone_forwards_per_arm": {
+      "private": 10240,
+      "public": 1280,
+      "routing": 960,
+      "other": 0
+    },
+    "record": "Post-load initialization fingerprints, all first private image/label batches, every optimized row identity, public/audit batch digests, actual backward and forward counts, final model hashes. Verify in later review against common streams."
+  },
+  "resources": {
+    "planned_new_jobs": 2,
+    "preferred_gpu": "V100S 32 GiB using same OpenI image/driver/lib versions across M1/M2",
+    "expected_hours_per_arm_low": 4,
+    "expected_hours_per_arm_high": 5,
+    "reserved_gpu_hours_per_arm": 6,
+    "expected_round_checkpoints_mib_per_arm": 260,
+    "storage_reserve_gib_per_job": 5,
+    "planned_output": "20/30/40 weights, strict recovery and receipt per arm",
+    "image": "ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0",
+    "expected_torch": "2.1.0+cu118",
+    "expected_torchvision": "0.16.0+cu118"
+  },
+  "evaluation": {
+    "provenance": "HOLD_DEV_PROVENANCE",
+    "reference": "frozen Stage 3/5A internal Dev, original 1000 sources; terminal round 40 only",
+    "primary": [
+      "DSA",
+      "Clean",
+      "Balanced Corrupted",
+      "Mixed",
+      "Grid"
+    ],
+    "secondary": [
+      "WCCA",
+      "CFG",
+      "by_client",
+      "by_class",
+      "by_operator_DSA",
+      "same_direction_collision",
+      "reverse_collision",
+      "restored_classes",
+      "C3 frost",
+      "C3 shot_noise"
+    ],
+    "bootstrap": {
+      "unit": "shared source image",
+      "draws": 2000,
+      "seed": 20261201
+    },
+    "operational_reference_only": [
+      "PEW+BER",
+      "A2",
+      "A6",
+      "A8"
+    ],
+    "strict_pair": [
+      "M2",
+      "M1"
+    ],
+    "prespecified_comparisons": [
+      "M2-M1",
+      "M2-M0",
+      "M1-A2",
+      "M2-A8",
+      "M2-PEW+BER"
+    ]
+  },
+  "prohibitions": [
+    "No extra GPU jobs or budget; stop at screening review",
+    "No M0 retraining, A9 or Training Seed 2",
+    "No MixStyle, Static-Prop, extra loss, extra view, or parameter search",
+    "No CINIC-10 or historical sealed",
+    "No Git push"
+  ],
+  "gates": {
+    "precedence": [
+      "TECHNICAL_HOLD",
+      "STOP",
+      "DIAGNOSTIC_HOLD",
+      "SCREENING_PASS",
+      "SCIENTIFIC_HOLD"
+    ],
+    "debias": {
+      "dsa_point_max": -0.005,
+      "dsa_ci_upper_strict_max": 0,
+      "pooled_clean_mixed_min_pp": -0.5
+    },
+    "utility": {
+      "dsa_ci_upper_max": 0.002,
+      "pooled_clean_mixed_min_pp": 0.8,
+      "mixed_ci_lower_strict_min_pp": 0
+    },
+    "strict_pair_each_client_clean_mixed_min_pp": -3,
+    "red_flag_client_dsa_jump_strict_gt": 0.02,
+    "historical_gate_a": {
+      "effect": "exploratory",
+      "dsa_point_max": -0.01,
+      "dsa_ci_upper_strict_max": 0,
+      "pooled_clean_mixed_min_pp": -1,
+      "each_client_clean_mixed_min_pp": -3
+    },
+    "stop": "Strict pair any client Clean/Mixed < -3 pp, any pooled Clean/Mixed < -0.5 pp, DSA CI lower > +0.002; or historical M0 utility guard fails or DSA CI lower > -0.010.",
+    "screening": "Technical passes, one strict pathway, client protection, no local DSA red flag, and historical exploratory Gate A. No automatic follow-on."
+  }
+}

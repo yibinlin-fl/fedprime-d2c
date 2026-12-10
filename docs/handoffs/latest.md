@@ -1,6 +1,10 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-10
+Updated: 2026-12-11
+
+## CLE-HFL｜Phase 2B 已冻结（exp/tf-saci）
+
+作者授权 M1/M2 各 40 轮、最多各 6 GPU 小时，随后指定由作者提交。M0 仅作历史探索性复用，M2−M1 是唯一严格主比较。本地输入、两臂四端首批和偏置侧车核验通过，待云端运行验收。远端仍为 Stage 5A 的 `752278c`，缺少本轮入口，保持无推送、未创建任务。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [Phase 2B 启动卡](../experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
 
 ## CLE-HFL｜Phase 2A 实现及 CPU 工程验收完成（exp/tf-saci）
 

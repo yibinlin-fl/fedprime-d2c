@@ -2,6 +2,12 @@
 
 Updated: 2026-12-10
 
+## 2026-12-10 CLE-HFL｜跨端探针差分 Phase 1 完成（exp/tf-saci）
+
+两分区各四端 fit 的 16 份原 SSA OOF 精确复现。P1 真实同行差分在两分区明显减少 Clean 类别泄漏，Bound/Unbound AUROC 同时接近 0.5。错类同源定向仍可见，相对单端和置换同行的排序优势未建立，且共同支持随分区明显变化。Phase 1 科学判定 HOLD，等待联合评审。
+
+保持 A6 STOP、A8 STOP 及原矩阵 HOLD，PEW+BER 与 A8 作为历史保底候选保存。机器结果位于主工作区 `local_runs/tf_saci_cross_client_p1_20261210/`。 [Phase 1 研究报告](../research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md)
+
 ## 2026-12-10 CLE-HFL Stage 5A｜失败机制复盘第一阶段完成（exp/tf-saci）
 
 维持 A6 STOP、A8 STOP、后续矩阵 HOLD，关闭 Static-Prop 晋级分支。原 OOF 缓存显示干净图也有类别预测性，损坏子集响应随绑定增强；逐类效用关联随训练种子变化。Seed 1 C3 的 frost DSA 超过 ERM，gaussian_noise 只回吐部分改善。可复原教师资格变化，逐教师蒸馏证据缺失。Seed 0 分类效用负交互及 DSA 区间跨零的结论保留。

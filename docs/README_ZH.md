@@ -2,6 +2,10 @@
 
 Updated: 2026-12-10
 
+## 2026-12-10 CLE-HFL 跨端捷径信号可辨识性 Phase 1（exp/tf-saci）
+
+- [P1 可行性结果](research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) 核对两分区 fit 的历史 OOF，比较共同支持上的六种探针、2×2 交叉评分与定向绑定。真实同行减少 Clean 泄漏，绑定保留的证据不一致。科学判定 HOLD。
+
 ## 2026-12-10 CLE-HFL Stage 5A 失败机制复盘（exp/tf-saci）
 
 - [第一阶段离线诊断](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md) 收录 phi_tex 二十维审计、C3 算子反弹与可复原教师资格、Seed 0 逐类交互及待审诊断方案。A6 STOP、A8 STOP、后续矩阵 HOLD，Static-Prop 晋级分支关闭。

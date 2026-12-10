@@ -1,0 +1,45 @@
+{
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "scope": "P1 only. Frozen fit rows of Partition Seed 0/1, paired gamma00/gamma09, original source-fold assignments. No audit/Dev/test accesses or neural models.",
+  "historical": "Rebuild original fit phi_tex, replay original fit_oof and check historical arrays before any P1 scoring. Counts, predictions and supports exact. Float absolute error <= 1e-7 on raw/bias. Stop before P1 on discrepancy.",
+  "coordinates": "Same label-pair margins. All four clients' outer-training phi_tex pooled into one unlabelled feature scaler per seed/training-gamma/fold. Fit local multinomial models with original L2 and fold prior offset, evaluate evidence without adding the offset. B0 uses archived SSA bias rule (center over active, clip ±3) then restrict common coordinates.",
+  "support": {
+    "min_training_rows_per_class": 20,
+    "min_actual_peers_per_pair": 2,
+    "clique": "Largest local class clique where every pair has at least 2 peers with ≥20 outer-training rows for both classes. Resolve ties by largest sum of target training counts, then lexicographically. Counts use outer training only. All methods evaluated on identical clique rows/pairs. Report local-only B0/B1 when support insufficient, candidate scores undefined."
+  },
+  "methods": {
+    "B0": "Original local feature scaler plus archived SSA bias transform.",
+    "B1": "Local model in shared feature basis. Pairwise margin and project onto zero-sum clique. Equal prior evidence logits.",
+    "B2": "B1 scaled by one positive factor, ratio of RMS centered norm of T1 to B1 on matching outer training rows from target client. Refit factor in inner calibration plan; no heldout norm matching.",
+    "B3": "Subtract mean of the same actual peers with their class labels permuted within each peer's reliable class set. Fixed deterministic per-partition/training-gamma/fold/target/peer null; gamma input views share the same permutation.",
+    "T1": "Subtract arithmetic mean of actual aligned peer margins, equal weights.",
+    "T2": "Subtract median of actual aligned peer margins."
+  },
+  "pair_projection": "For each target label k, z[k] = (sum over l of d[k,l])/K on K common classes. T2 pair projections can have cycle residuals; directional pair-based and coherent multiclass metrics are both retained. Candidate constructors see only descriptors, task labels, source folds and IDs.",
+  "calibration": {
+    "inner_fraction": 0.2,
+    "seed": 20261210,
+    "rule": "Stratified by local class over outer-training rows, fit inner probes and scaler leaving calibration groups out. Inner reuses outer support coordinates/eligible peer lists; assume sufficient inner support and assert. Each target and method fits one positive inverse temperature on inner calibration rows with its inner-fit fold prior. Transfer temperature to full outer model and outer-training prior; apply it unchanged to both heldout gamma views. No holdout labels or corrupt metadata in fit.",
+    "inverse_temperature_range": [
+      0.001,
+      100
+    ]
+  },
+  "evaluation": {
+    "clean": "Raw uncalibrated balanced accuracy over supported true classes, calibrated NLL gain relative to that method-independent target-side outer-training prior restricted to the clique. Also report calibrated BA, norm, true margins and nominal support.",
+    "ordinary": "Use corrupted gamma00 heldout rows to report residual class leakage under both training gammas.",
+    "bound": "On corrupted rows with an operator mapping uniquely to local k and both true class and k supported, positive if true y=k, negative otherwise. AUROC of the raw coherent score for k against its other-class mean. Report pooled and per-client/operator. Class/operator base rates or fold score offsets may affect AUROC.",
+    "unbound": "Use raw pair margin m(k,y) on eligible wrong-class rows. Positivity, wrong-target top1, and same-source gamma09 minus gamma00 margin/positive contrast on gamma09-unbound sources whose gamma00 operator differs. Also report matched pair win and rank AUC, raw margins and norm. Primary directional readout is paired win (ties half); magnitude is secondary.",
+    "collision": "Evaluation-only. On each actual-operator Unbound pair (k,y), inspect actual pair peers. Same-direction collision if any peer maps k to actual operator; reverse collision if any peer maps y to it; record both counts, none, insufficient, and excluded common-coordinate cells. No change to candidate weights.",
+    "stratification": "Per partition/gamma-fit/gamma-input/target client/task class/severity, plus client×true class×target class×operator (counts, score/accuracy, direction and support/collision) where defined. Separate candidate-ineligible coverage and local baseline audits; missing events/missing class/insufficient peers are null, no zero imputation.",
+    "paired": "Cross-score each fitted gamma on both views of each heldout source. Report within-fitted-probe input delta, within-view training distribution delta and 2×2 difference-in-differences on matched supports; Clean is pixel-identical across views.",
+    "primary": "For gamma09 fitted, compares T1,T2 vs B1 and B3 on clean BA and calibrated NLL gain, Bound/Unbound AUROC and paired Unbound directional win; B2 controls global scale and B0 is historical reference. Analyze seeds separately, report per-client effects and coverage. Qualitative HOLD if tradeoff inconsistent/ambiguous, no automatic progression.",
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20261211,
+      "unit": "within-partition client-stratified fit-source resampling, draws shared across methods and input views",
+      "scope": "Primary gamma09 triangle, pooled across client metrics and by-client. Percentile 95% for point and paired contrasts. Report undefined classes or events; draw uses single fit-source row per source. Conditional on fitted probes."
+    }
+  }
+}

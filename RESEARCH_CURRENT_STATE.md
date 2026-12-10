@@ -20,7 +20,7 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 
 唯一严格训练配对比较为 M2 对 M1。历史 A0 以 M0 身份作为探索性参考，M1 对 A2 用于历史性能和异常诊断。M2 对 A8 和 PEW+BER 提供历史量级参照。下一步只执行冻结两臂、正式回收验收和内部 Dev 终点评价。
 
-**当前 OpenI 启动阻塞。** 本机已有冻结 Phase 2A 资产和 Phase 2B 入口，实查远端 `exp/tf-saci` 为 Stage 5A 的 `752278c6b9b17011b8261198562608ae501f5286`，该版本缺少 Phase 2B 入口。本轮授权本地提交且禁止推送。当前未确认 OpenI 存在可用的本地源码送达方式。GPU 任务 ID、排队、首轮证据、实际 GPU 消耗及评价结果尚未产生。[本轮启动卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
+**当前 OpenI 启动阻塞。** 本机已有冻结 Phase 2A 资产和 Phase 2B 入口，实查 GitHub 上游 `exp/tf-saci` 为 Stage 5A 的 `752278c6b9b17011b8261198562608ae501f5286`，该版本缺少 Phase 2B 入口。本轮授权本地提交且禁止推送。当前未确认 OpenI 存在可用的本地源码送达方式。GPU 任务 ID、排队、首轮证据、实际 GPU 消耗及评价结果尚未产生。[本轮启动卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
 
 ## 3. 方法机制与历史指标
 
@@ -134,6 +134,7 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 - 分支 `exp/tf-saci`。Phase 1 `d8f3c61`，Phase 2A 图投影 `319fd1b`，缓存和工程验收 `28ef53b`。本轮后续版本由当前分支 Git 历史与源码锁追踪。
 - 旧训练包复用 OpenI 私有数据集 **suying / SSA试验训练数据**，资源 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
 - Phase 2A 资产位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/`。缓存回执 SHA-256 `18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3`，各端指纹见原回执和资产清单。
+- Phase 2B 网页由作者操作。为两账号分卡，`suying` 跑 M1，`chujiu` 跑 M2。共用新建私有侧车，拟用中文名 **CLE-HFL Phase2B 冻结偏置**，英文名 `cle-hfl-phase2b-frozen-bias`，拟登记在 `suying` 名下。实际资源 ID 和跨账号可挂载状态以网页为准。 [完整填卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
 - Phase 2B 新资产和检查回执放在主工作区 `local_runs/tf_saci_cross_client_phase2b_20261211/`。原始回收按臂放在 `outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m1/`、`m2/`。
 - 任务仅包含 M1、M2，平台硬时限 6 小时每臂。封存数据、算法、超参数、主分支、历史资产与 V0.11 保留。禁止 A0 重训、A9、Seed 2、MixStyle、Static-Prop、Anchor、JS 和 λ 搜索。
 - GPT 与 Gemini 接受 Phase 2A 工程 PASS，作者批准上述预算和历史复用方式。本轮按用户要求局部提交，保持无推送。任何结果均须停在联合评审，额外实验另行授权。

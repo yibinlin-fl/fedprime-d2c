@@ -9,7 +9,22 @@
 | 原训练、公共数据及原初始化 | 搜索并复用 **suying / SSA试验训练数据**，`suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125` | `C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz` | 376,349,019 |
 | 两臂共用八份已冻结偏置和源码锁 | 拟登记私有 **CLE-HFL Phase2B 冻结偏置**，英文名 `cle-hfl-phase2b-frozen-bias`。实际资源 ID 由上传账号登记，尚未创建 | `C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_cross_client_phase2b_20261211/tf_saci_phase2b_frozen_bias.tar.gz` | 4,946,715 |
 
-两张卡挂载同一个原训练数据集和同一个偏置侧车。若使用不同账号，第二个账号须能看到并挂载相同两个资源。初始模型在原训练包内，网页“模型”一栏留空。
+本轮仅新上传 4,946,715 字节的 `tf_saci_phase2b_frozen_bias.tar.gz`。在 `suying` 登录后进入「数据集 → 创建数据集」，按下表填写。保留文件后缀，直接上传压缩包。
+
+| 网页字段 | 填写内容 |
+| --- | --- |
+| 数据集英文名称 | `cle-hfl-phase2b-frozen-bias` |
+| 数据集中文名称 | `CLE-HFL Phase2B 冻结偏置` |
+| 拥有者 | `suying` |
+| 可见性 | 私有 |
+| 分类 | 选图像对应项 |
+| 研究方向／应用领域 | 选图像分类对应项，如菜单只提供大类则选计算机视觉 |
+| 授权许可 | 留空（该字段在作者提供的创建页截图中为选填） |
+| 简介 | CLE-HFL Phase2B 的 M1、M2 共用。包含八份冻结折外偏置缓存、Phase 2A 回执及冻结源码指纹。 |
+
+平台实际资源 ID 用创建后的详情页实值记录，预期为 `suying/cle-hfl-phase2b-frozen-bias`。上传完成后检查原文件名和 4,946,715 字节。授权 `chujiu` 使用私有侧车，并以该账号在任务的「我协作的／所有」中验证可勾选，跨账号权限当前尚未实查。
+
+两张卡同时挂载原数据集 **suying / SSA试验训练数据** 和新侧车。原数据集英文名为 `CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`，按原条目复用。历史同名的 **chujiu / SSA试验训练数据** 曾缺正确训练包。初始模型在原训练包内，网页“模型”一栏留空。
 
 ## 2. 网页填写
 
@@ -18,16 +33,22 @@
 | 任务类型 | 训练任务 | 训练任务 |
 | 任务名称 | `tf-saci-phase2b-m1-s0` | `tf-saci-phase2b-m2-s0` |
 | 任务描述 | Phase 2B M1 对齐单端 SSA + PoE，Map2 Seed 0，40轮 | Phase 2B M2 跨端均值残差、图投影 + PoE，Map2 Seed 0，40轮 |
-| 账号与项目 | 两张卡可在 `suying/fedprime-d2c` 提交，前提是项目可见冻结源码及两个私有数据资源 | 同 M1 |
+| 登录账号 | `suying` | `chujiu` |
+| 项目 | `suying/fedprime-d2c` | `chujiu/fedprime-d2c` |
 | 代码分支 | `exp/tf-saci` 的 Phase 2B 冻结源码 | 同 M1 |
 | 启动文件 | `scripts/openi_tf_saci_phase2b_entry.py` | 同 M1 |
-| 资源规格 | 1×V100S 32 GB，CPU 8 核、内存 50 GB | 同型号 |
+| 智算中心 | 启智混合智算集群，选实际提供 V100S 的资源 | 同 M1 |
+| 资源规格 | 1×V100S 32 GB，CPU 8 核、内存 50 GB，1 个节点 | 同 M1 |
 | 镜像 | `ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0` | 同 M1 |
 | 时限 | 单卡最多 6 小时 | 单卡最多 6 小时 |
-| 可视化 | 关闭 | 关闭 |
+| Internet | 是 | 是 |
+| 可视化 | TensorBoard 不勾选 | TensorBoard 不勾选 |
+| 模型 | 留空 | 留空 |
 | 数据集 | 选择第 1 节两份资源 | 选择同样两份资源 |
 
-填写参数名时使用下列原名，网页会传给启动文件。两张卡仅 `arm` 不同。
+两个项目分别核对分支与实际训练源码。GitHub 上游同步后，OpenI 已导入的项目仍需逐个确认已更新。仍显示 `752278c` 或缺少本轮入口时，先停在填卡阶段。
+
+填写运行参数时使用下列原名，网页会传给启动文件。两张卡的运行参数仅 `arm` 不同。复用旧卡时清除原参数后重新填这五行，网页参数名不带 `--`。
 
 | 参数名 | M1 值 | M2 值 |
 | --- | --- | --- |

@@ -1,6 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-09
+Updated: 2026-12-10
+
+## 2026-12-10 CLE-HFL Stage 5A 失败机制复盘（exp/tf-saci）
+
+- [第一阶段离线诊断](research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md) 收录 phi_tex 二十维审计、C3 算子反弹与可复原教师资格、Seed 0 逐类交互及待审诊断方案。A6 STOP、A8 STOP、后续矩阵 HOLD，Static-Prop 晋级分支关闭。
 
 ## 2026-12-09 CLE-HFL Stage 5A Seed 1 补充验收及内部 Dev 结果（exp/tf-saci）
 

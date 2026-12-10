@@ -1,6 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-09
+Updated: 2026-12-10
+
+## 2026-12-10 CLE-HFL Stage 5A｜失败机制复盘第一阶段完成（exp/tf-saci）
+
+维持 A6 STOP、A8 STOP、后续矩阵 HOLD，关闭 Static-Prop 晋级分支。原 OOF 缓存显示干净图也有类别预测性，损坏子集响应随绑定增强；逐类效用关联随训练种子变化。Seed 1 C3 的 frost DSA 超过 ERM，gaussian_noise 只回吐部分改善。可复原教师资格变化，逐教师蒸馏证据缺失。Seed 0 分类效用负交互及 DSA 区间跨零的结论保留。
+
+只读复算完成，下一步仅待评审。机器表在主工作区 `local_runs/tf_saci_stage5a_20261208/stage5a_failure_diagnosis_20261210/`，外部候选及历史 sealed 继续封存。 [失败机制报告](../research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md)
 
 ## 2026-12-09 CLE-HFL Stage 5A｜补充验收通过，Seed 1 四臂评价完成（exp/tf-saci）
 

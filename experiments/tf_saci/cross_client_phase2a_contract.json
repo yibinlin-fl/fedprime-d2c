@@ -1,0 +1,33 @@
+{
+  "contract": "cle_hfl_cross_client_phase2a_v1",
+  "partition_seed": 0,
+  "gamma": 0.9,
+  "features": "phi_tex",
+  "outer_source_grouped_folds": 5,
+  "probe_l2": 0.01,
+  "min_class_training_rows": 20,
+  "min_peers_per_edge": 2,
+  "arms": {
+    "m1": "local pair differences, shared graph, projected",
+    "m2": "local minus equal mean peers, shared graph, projected"
+  },
+  "poe": {
+    "strength": 0.5,
+    "weight": 1,
+    "public_bias": false,
+    "inference_bias": false
+  },
+  "bias": {
+    "dimensions": 10,
+    "abs_cap": 3,
+    "unsupported_class_value": 0,
+    "unsupported_truth": "whole row zero",
+    "rms_reference": "archived A2 per-client stored bias",
+    "rms_denominator": "all fit rows times all ten classes, including CE fallback",
+    "transform": "center over reliable coordinates; zero mask and unsupported true rows; nonnegative client-arm scalar with direction-preserving row cap; monotone bisection to archived A2 RMS",
+    "infeasible": "stop without releasing caches",
+    "rms_abs_tolerance": 1e-10,
+    "zero_sum_abs_tolerance": 1e-10
+  },
+  "raw_receipt_sha256": "f164d8b1ec172ae94bec668e3a611a093bedebf2927517e6fe734cb388e29315"
+}

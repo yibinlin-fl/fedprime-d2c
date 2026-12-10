@@ -2,11 +2,11 @@
 
 Updated: 2026-12-10
 
-## CLE-HFL｜Phase 2A 共同支持图与投影通过（exp/tf-saci）
+## CLE-HFL｜Phase 2A 实现及 CPU 工程验收完成（exp/tf-saci）
 
-已完成收到的 4.1–4.5。Seed 0 γ=.9 的 20 张外层折图均连通，33,995 行各留出一次，原始同行差分和零和投影通过约束最小二乘复核。Phase 1 与历史 STOP/HOLD 判定保留。
+M1/M2 八份 Γ=.9、Partition Seed 0 缓存冻结，匹配历史 A2 RMS、±3、零和和 15 行纯 CE 回退。真实 fit 图验收、梯度与 15 项 CPU 测试通过。M2 的信号回归显示更低 Clean 泄漏及局部绑定指标减弱，训练价值待验证。Phase 1 HOLD 与历史 A6/A8 STOP 保留。
 
-收到的规约在 4.5 最后一条截断，Phase 2A 整体待补齐 M1/M2 后处理、训练接入和 Phase 2B 验收条件。原始复算产物位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/`。 [核心验收报告](../research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_PHASE2A_PROJECTION_ACCEPTANCE_ZH.md)
+等待联合评审 M0 复用与 Phase 2B 门槛。原 A0 配置和 160 条私有首批匹配，40 轮真实公共顺序、反向与曝光证据不齐，训练 HOLD。机器凭证为主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/`。 [工程验收](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 2B 草案](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_PROTOCOL_DRAFT.md)
 
 ## 2026-12-10 CLE-HFL｜跨端探针差分 Phase 1 完成（exp/tf-saci）
 

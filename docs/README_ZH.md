@@ -2,6 +2,10 @@
 
 Updated: 2026-12-10
 
+## CLE-HFL 跨端捷径信号 Phase 2A（exp/tf-saci）
+
+- [共同支持图与投影验收](research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_PHASE2A_PROJECTION_ACCEPTANCE_ZH.md) 记录 Seed 0 五折、四端的真实 fit 核验。Phase 2A 仅完成已明确的 4.1–4.5，后续合同待补齐。
+
 ## 2026-12-10 CLE-HFL 跨端捷径信号可辨识性 Phase 1（exp/tf-saci）
 
 - [P1 可行性结果](research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) 核对两分区 fit 的历史 OOF，比较共同支持上的六种探针、2×2 交叉评分与定向绑定。真实同行减少 Clean 泄漏，绑定保留的证据不一致。科学判定 HOLD。

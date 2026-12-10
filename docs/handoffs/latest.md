@@ -2,6 +2,12 @@
 
 Updated: 2026-12-10
 
+## CLE-HFL｜Phase 2A 共同支持图与投影通过（exp/tf-saci）
+
+已完成收到的 4.1–4.5。Seed 0 γ=.9 的 20 张外层折图均连通，33,995 行各留出一次，原始同行差分和零和投影通过约束最小二乘复核。Phase 1 与历史 STOP/HOLD 判定保留。
+
+收到的规约在 4.5 最后一条截断，Phase 2A 整体待补齐 M1/M2 后处理、训练接入和 Phase 2B 验收条件。原始复算产物位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/`。 [核心验收报告](../research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_PHASE2A_PROJECTION_ACCEPTANCE_ZH.md)
+
 ## 2026-12-10 CLE-HFL｜跨端探针差分 Phase 1 完成（exp/tf-saci）
 
 两分区各四端 fit 的 16 份原 SSA OOF 精确复现。P1 真实同行差分在两分区明显减少 Clean 类别泄漏，Bound/Unbound AUROC 同时接近 0.5。错类同源定向仍可见，相对单端和置换同行的排序优势未建立，且共同支持随分区明显变化。Phase 1 科学判定 HOLD，等待联合评审。

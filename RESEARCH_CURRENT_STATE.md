@@ -18,9 +18,11 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 
 **跨客户端残差可以减少单端 SSA 所混入的正常类别信息，并在相同局部训练协议下改善定向去偏与分类效用的权衡。**
 
-唯一严格训练配对比较为 M2 对 M1。历史 A0 以 M0 身份作为探索性参考，M1 对 A2 用于历史性能和异常诊断。M2 对 A8 和 PEW+BER 提供历史量级参照。下一步只执行冻结两臂、正式回收验收和内部 Dev 终点评价。
+唯一严格训练配对比较为 M2 对 M1。历史 A0 以 M0 身份作为探索性参考，M1 对 A2 用于历史性能和异常诊断。M2 对 A8 和 PEW+BER 提供历史量级参照。两臂、正式回收验收和内部 Dev 终点评价已完成。
 
-**当前等待作者在 OpenI 同步项目并提交。** 本地启动检查通过。作者授权将含 `edd1240` 训练源码和 `51995b0` 填卡文档的 `exp/tf-saci` 正常同步到 GitHub。两个 OpenI 项目在提交前分别确认所选版本包含 `scripts/openi_tf_saci_phase2b_entry.py`，并核对数据集挂载权限。正式任务 ID、运行轨迹及评价结果待产生。 [本轮启动卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
+**Phase 2B 筛查 PASS，等待联合评审。** 两臂各 40 轮，通过工程验收，M2−M1 的 DSA −.006807（95% 源图区间 [−.008667, −.004869]），Clean +2.000 pp，Mixed +1.978 pp。去偏、效用双路径、逐端护栏和历史探索性 Gate A 均通过，无客户端 DSA 红旗。WCCA −3.750 pp，CFG +8.150 pp；C1 DSA +.014949，C3 frost −.156134 而 shot_noise +.031966。详见综合报告，保留 `HOLD_DEV_PROVENANCE`。 [Phase 2B 正式结果](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)
+
+本地原 FP32 评价完整落盘。异常重启后，以原预测字节进行 CPU 分块复算，所有冻结判定一致。Windows 记录非正常关机与图形内核 LiveKernelEvent 193，具体故障原因未确认。本轮任务停在联合评审，由作者、GPT 与 Gemini 决定是否复验。
 
 ## 3. 方法机制与历史指标
 
@@ -67,7 +69,7 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 | Stage 5A | 原 A6/A8 云端文本轨迹验收技术 HOLD，实际有效 FP32 系数及补数位级匹配后补充工程验收通过，原失败记录保留。Seed 1 科学 A6 STOP、A8 STOP，后续矩阵 HOLD。 |
 | Phase 1 | 真实同行差分降低 Clean 类别泄漏，定向响应可测，真实同行相对单端或置换同行的排序优势未建立，科学 HOLD。 |
 | Phase 2A | 源图分组、图投影、身份、缓存、数值和训练接入 CPU 工程 PASS。 |
-| Phase 2B | 联合评审启动授权 GO。当前正式实验与科学判定待完成。 |
+| Phase 2B | M1/M2 工程验收通过。冻结双路径及历史探索性 Gate A 通过，科学判定 SCREENING_PASS，等待联合评审。 |
 
 历时结果遵循各阶段冻结取样和评价协议。原有 Gate、历史结果和回执不可溯及改写。 [Phase 1](docs/research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [失败机制诊断](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md)
 
@@ -134,8 +136,8 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 - 分支 `exp/tf-saci`。Phase 1 `d8f3c61`，Phase 2A 图投影 `319fd1b`，缓存和工程验收 `28ef53b`。本轮后续版本由当前分支 Git 历史与源码锁追踪。
 - 旧训练包复用 OpenI 私有数据集 **suying / SSA试验训练数据**，资源 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
 - Phase 2A 资产位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/`。缓存回执 SHA-256 `18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3`，各端指纹见原回执和资产清单。
-- Phase 2B 网页由作者操作。为两账号分卡，`suying` 跑 M1，`chujiu` 跑 M2。共用新建私有侧车，拟用中文名 **CLE-HFL Phase2B 冻结偏置**，英文名 `cle-hfl-phase2b-frozen-bias`，拟登记在 `suying` 名下。实际资源 ID 和跨账号可挂载状态以网页为准。 [完整填卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
-- Phase 2B 新资产和检查回执放在主工作区 `local_runs/tf_saci_cross_client_phase2b_20261211/`。原始回收按臂放在 `outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m1/`、`m2/`。
+- Phase 2B 网页由作者操作。为两账号分卡，`suying` 跑 M1，`chujiu` 跑 M2。两账号分别上传相同字节的私有侧车，中文名 **CLE-HFL-Phase2B-冻结偏置**，英文名 `cle-hfl-phase2b-frozen-bias`。每张卡挂本账号唯一一份偏置包和 `suying` 名下的原训练数据。实际资源 ID 以网页为准。 [完整填卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
+- Phase 2B 新资产和检查回执放在主工作区 `local_runs/tf_saci_cross_client_phase2b_20261211/`。原始回收按臂放在 `outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m1/`、`m2/`。原评价 `internal_dev/`，CPU 复核 `internal_dev_recovered/`，复核和 Windows 排查证据见综合报告。
 - 任务仅包含 M1、M2，平台硬时限 6 小时每臂。封存数据、算法、超参数、主分支、历史资产与 V0.11 保留。禁止 A0 重训、A9、Seed 2、MixStyle、Static-Prop、Anchor、JS 和 λ 搜索。
 - 作者自 2026-12-11 起的源码推送规则。CPU 实现与评审阶段默认只做本地提交。正式 OpenI 实验获得授权且启动检查通过后，允许正常推送对应实验分支，无须重复确认。该授权限于普通推送，不包含 `main`、强制推送或改由助手提交任务。 [项目操作记忆](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md#作者的手动操作偏好)
 - GPT 与 Gemini 接受 Phase 2A 工程 PASS，作者批准上述预算和历史复用方式。作者已授权本轮正常同步 `exp/tf-saci`。任何结果均须停在联合评审，额外实验另行授权。

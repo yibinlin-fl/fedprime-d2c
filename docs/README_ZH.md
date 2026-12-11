@@ -5,7 +5,8 @@ Updated: 2026-12-11
 ## CLE-HFL Phase 2B（exp/tf-saci）
 
 - [统一科研状态](../RESEARCH_CURRENT_STATE.md) 从本阶段起原位更新。
-- [冻结两臂与 OpenI 启动卡](experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md) · [机器协议](../experiments/tf_saci/cross_client_phase2b_protocol.json)。M0 历史探索性复用获批，本地工程检查通过，远端源码待送达，正式训练和内部 Dev 结果待回收。
+- [Phase 2B 正式结果](research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)。双臂工程配对通过，分块 CPU 复核通过，冻结筛查 SCREENING_PASS，等待联合评审。
+- [冻结两臂与 OpenI 启动卡](experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md) · [机器协议](../experiments/tf_saci/cross_client_phase2b_protocol.json)。
 
 ## CLE-HFL 跨端捷径信号 Phase 2A（exp/tf-saci）
 

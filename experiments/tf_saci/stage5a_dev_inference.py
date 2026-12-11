@@ -8,6 +8,7 @@ import io
 from pathlib import Path
 from time import perf_counter, sleep
 import tarfile
+from zipfile import BadZipFile
 import sys
 
 import numpy as np
@@ -153,30 +154,73 @@ def probability_batch(torch, model, images, mean, std):
     return torch.softmax(logits, dim=1).cpu().numpy()
 
 
-def evaluate_client(torch, model, views, batch, mean, std, guard, *, probe):
+def evaluate_client(torch, model, views, batch, mean, std, guard, *, probe, resume=None):
     results = {}
     with torch.inference_mode():
         for key, view in views.items():
             limit = min(2 * batch, len(view.labels)) if probe else len(view.labels)
-            result = None
-            if not probe:
-                result = np.empty((limit, 10), dtype=np.float32) if key == "grid" else np.empty(limit, dtype=bool)
-            for start in range(0, limit, batch):
-                stop = min(start + batch, limit)
-                probs = probability_batch(torch, model, view.images[start:stop], mean, std)
-                require(np.isfinite(probs).all(), f"{key} nonfinite predictions")
-                if not probe:
-                    cells = view.row_to_source_cell[start:stop]
-                    result[cells] = probs if key == "grid" else probs.argmax(-1) == view.labels[start:stop]
-                if start % (batch * 16) == 0:
-                    guard.observe(torch)
-            if not probe:
-                results[key] = result.reshape(-1, 15, 10) if key == "grid" else result.reshape(-1, view.width)
-                print(f"  {key}: {limit} predictions", flush=True)
+            if resume is not None:
+                guard.set_phase(f"{resume[1]['arm']} C{resume[1]['client']} {key}")
+
+            def fill(result):
+                for start in range(0, limit, batch):
+                    if resume is not None or start % (batch * 16) == 0:
+                        guard.observe(torch)
+                    stop = min(start + batch, limit)
+                    probs = probability_batch(torch, model, view.images[start:stop], mean, std)
+                    require(np.isfinite(probs).all(), f"{key} nonfinite predictions")
+                    if result is not None:
+                        cells = view.row_to_source_cell[start:stop]
+                        result[cells] = probs if key == "grid" else probs.argmax(-1) == view.labels[start:stop]
+
+            if probe:
+                fill(None)
+                continue
+            shape, dtype = ((limit, 10), np.float32) if key == "grid" else ((limit,), bool)
+            if resume is None:
+                result = np.empty(shape, dtype=dtype)
+                fill(result)
+            else:
+                from fedprime.utils.eval_resume import cached_view
+                folder, identity = resume
+                result = cached_view(folder / key, {**identity, "view": key}, shape, dtype, fill)
+            results[key] = result.reshape(-1, 15, 10) if key == "grid" else result.reshape(-1, view.width)
+            print(f"  {key}: {limit} predictions", flush=True)
     return results
 
 
-def arm_models(torch, arm, receipt, views, out, batch, mean, std, guard, *, probe):
+def available_views(folder, identity, views):
+    from fedprime.utils.eval_resume import read_cached_view
+
+    results = {}
+    for key, view in views.items():
+        shape, dtype = ((len(view.labels), 10), np.float32) if key == "grid" else ((len(view.labels),), bool)
+        data = read_cached_view(folder / key, {**identity, "view":key}, shape, dtype)
+        if data is None:
+            return None
+        results[key] = data.reshape(-1, 15, 10) if key == "grid" else data.reshape(-1, view.width)
+    return results
+
+
+def save_view_rollup(destination, result):
+    from uuid import uuid4
+
+    if destination.exists():
+        try:
+            with np.load(destination, allow_pickle=False) as old:
+                if set(old.files) == set(result) and all(np.array_equal(old[k],v) for k,v in result.items()):
+                    return
+        except (ValueError, OSError, EOFError, BadZipFile):
+            pass
+    staged = destination.with_name(f"{destination.stem}.{uuid4().hex}.npz")
+    with staged.open("xb") as file:
+        np.savez_compressed(file, **result)
+    if destination.exists():
+        destination.rename(destination.with_name(f"{destination.stem}.prior.{uuid4().hex}.npz"))
+    staged.rename(destination)
+
+
+def arm_models(torch, arm, receipt, views, out, batch, mean, std, guard, *, probe, resume_identity=None):
     record = receipt["training_arms"][arm]
     files = {f"outputs/{arm}/checkpoints/client_{c}.pt": c for c in range(4)}
     remaining = set(files)
@@ -188,7 +232,7 @@ def arm_models(torch, arm, receipt, views, out, batch, mean, std, guard, *, prob
             remaining.remove(member.name)
             require(member.isfile(), member.name)
             destination = None if probe else out / arm / f"client_{client}.npz"
-            if destination is not None and destination.exists():
+            if destination is not None and destination.exists() and resume_identity is None:
                 with np.load(destination, allow_pickle=False) as prior:
                     require(set(prior.files) == {"grid","clean","corrupted"} and
                             prior["grid"].shape == (1000,15,10) and prior["grid"].dtype == np.float32
@@ -198,21 +242,38 @@ def arm_models(torch, arm, receipt, views, out, batch, mean, std, guard, *, prob
                             f"Existing client predictions are incomplete: {destination}")
                 print(f"resume {arm} C{client}: retained completed client cache", flush=True)
             else:
+                model_pin = record["checkpoints_sha256"]["40"][f"client_{client}.pt"]
+                resume = None
+                if not probe and resume_identity is not None:
+                    resume = (out / "views" / arm / f"client_{client}",
+                              {**resume_identity, "arm":arm, "client":client, "model_sha256":model_pin})
+                    existing = available_views(*resume, views)
+                    if existing is not None:
+                        save_view_rollup(destination, existing)
+                        del existing
+                        print(f"resume {arm} C{client}: retained all verified views", flush=True)
+                        if not remaining:
+                            break
+                        continue
                 print(f"{'probe' if probe else 'inference'} {arm} C{client}: loading terminal checkpoint", flush=True)
                 guard.observe(torch)
                 payload = archive.extractfile(member).read()
                 model = load_gpu_model(torch, payload, record["runtime_config"]["names"][client],
-                                       record["checkpoints_sha256"]["40"][f"client_{client}.pt"])
+                                       model_pin)
                 del payload
                 started = perf_counter()
-                result = evaluate_client(torch, model, views, batch, mean, std, guard, probe=probe)
+                result = evaluate_client(torch, model, views, batch, mean, std, guard, probe=probe, resume=resume)
                 del model
                 gc.collect()
                 torch.cuda.empty_cache()
                 guard.observe(torch)
                 if destination is not None:
-                    with destination.open("xb") as file:
-                        np.savez_compressed(file, **result)
+                    if resume_identity is None:
+                        with destination.open("xb") as file:
+                            np.savez_compressed(file, **result)
+                    else:
+                        save_view_rollup(destination, result)
+                    del result
                 print(f"{'probe' if probe else 'inference'} {arm} C{client}: {perf_counter()-started:.2f}s {guard.summary()}",
                       flush=True)
             if not remaining:

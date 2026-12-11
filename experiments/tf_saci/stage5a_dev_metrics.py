@@ -62,11 +62,20 @@ def seed0_caches(workspace, current_manifest_sha):
     return load, read_json(result), read_json(hist3 / "DEV_RESULTS.json")
 
 
-def score(prob, clean, corrupt, labels, names, binding, weights, guard):
+def score(prob, clean, corrupt, labels, names, binding, weights, guard, *, draw_block=None):
     from .stage4b_evaluate import arm_scores
     from .ssa_mixstyle_evaluate import bootstrap_scores
     from .stage5a_decision import wcca_cells
     require(prob.dtype == np.float32, "Expected FP32 prediction arrays")
+    def draws_for(c, r, g, d):
+        if draw_block is None:
+            return bootstrap_scores(weights, labels, c, r, g, d)
+        pieces = []
+        for start in range(0, len(weights), draw_block):
+            guard.observe()
+            pieces.append(bootstrap_scores(weights[start:start+draw_block], labels, c, r, g, d))
+        return {key: np.concatenate([part[key] for part in pieces]) for key in pieces[0]}
+
     stats, dsa, hit = arm_scores(prob, clean, corrupt, labels, names, binding)
     stats["mixed_by_class"] = {
         k: {"pooled": (row["pooled"] + stats["corrupt_by_class"][k]["pooled"]) / 2,
@@ -80,9 +89,12 @@ def score(prob, clean, corrupt, labels, names, binding, weights, guard):
     ]
     stats["correct_counts"] = {"clean": clean.sum(axis=1).tolist(), "corrupted": corrupt.sum(axis=(1,2)).tolist(),
                                "clean_n": len(labels), "corrupted_n": len(labels)*len(names)}
-    tail = wcca_cells(weights, labels, corrupt)
-    draws = bootstrap_scores(weights, labels, clean, corrupt, hit, dsa)
-    np.testing.assert_allclose(tail.pop("bootstrap_wcca"), draws["wcca"], atol=1e-12, rtol=0)
+    # Cell rankings are fixed by point estimates. The streamed bootstrap independently
+    # recomputes WCCA over every class/operator cell in each draw.
+    tail = wcca_cells(weights if draw_block is None else weights[:1], labels, corrupt)
+    draws = draws_for(clean, corrupt, hit, dsa)
+    crosscheck = tail.pop("bootstrap_wcca")
+    np.testing.assert_allclose(crosscheck, draws["wcca"][:len(crosscheck)], atol=1e-12, rtol=0)
     np.testing.assert_allclose(tail["point_wcca"], stats["wcca"], atol=1e-12, rtol=0)
     tail["point_wcca"] = stats["wcca"]
     for cell in tail["bottom5"]:
@@ -100,7 +112,7 @@ def score(prob, clean, corrupt, labels, names, binding, weights, guard):
     client_draws = []
     for client in range(4):
         i = slice(client, client+1)
-        client_draws.append(bootstrap_scores(weights, labels, clean[i], corrupt[i], hit[i],
+        client_draws.append(draws_for(clean[i], corrupt[i], hit[i],
                                              SimpleNamespace(source_effects=dsa.source_effects[i])))
         guard.observe()
     return stats, draws, client_draws

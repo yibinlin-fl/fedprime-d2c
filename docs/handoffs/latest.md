@@ -2,9 +2,9 @@
 
 Updated: 2026-12-11
 
-## CLE-HFL｜Phase 2B 已冻结（exp/tf-saci）
+## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 
-作者授权 M1/M2 各 40 轮、最多各 6 GPU 小时，随后指定由作者提交。M0 仅作历史探索性复用，M2−M1 是唯一严格主比较。本地输入、两臂四端首批和偏置侧车核验通过，待云端运行验收。远端仍为 Stage 5A 的 `752278c`，缺少本轮入口，保持无推送、未创建任务。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [Phase 2B 启动卡](../experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
+M1/M2 各 40 轮严格训练配对验收通过。保留的八份内部 Dev 预测经独立 CPU 分块复算，冻结双路径和历史探索性 Gate A 通过。M2−M1 DSA −.006807，Clean +2.000、Mixed +1.978 pp，WCCA −3.750、CFG +8.150 pp。重启后发现 Windows 图形内核转储记录，具体黑屏原因未确认。保持历史 STOP/HOLD 与 `HOLD_DEV_PROVENANCE`，等待联合评审。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [正式结果](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)
 
 ## CLE-HFL｜Phase 2A 实现及 CPU 工程验收完成（exp/tf-saci）
 

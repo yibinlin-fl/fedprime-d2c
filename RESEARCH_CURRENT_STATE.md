@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-11，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-12，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -18,7 +18,7 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]）、Clean +2.000 pp、Mixed +1.978 pp。保留 WCCA −3.750 pp、CFG +8.150 pp、C1 DSA +.014949、C3 狗 Clean 59%→33%、C3 frost −.156134 以及 shot_noise +.031966、snow +.138966。新只读诊断发现非狗 frost 狗概率和参考视图狗概率均下降。C3 的 C0 教师资格 17→23 轮，C1 40→40 轮。Clean 概率及逐教师贡献缺档。继续保持 `HOLD_DEV_PROVENANCE`。 [Phase 2B 正式结果](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) · [Phase 3A 冻结与只读诊断](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
 
-Phase 3A 的 Gate A、B 分别为 M2 对严格 M0、M1 的前瞻比较。额外 Gate C 对两基准设置 WCCA 和 CFG 点值底线，并增加逐类 Mixed 红旗。按技术 HOLD→STOP→诊断 HOLD→复验 PASS→科学 HOLD 判定。Seed 0 的 M0 继续仅用于探索性历史比较。当前下一步由作者在 OpenI 提交三臂，完成后才进行正式配对回收与安全本地评价。 [参数与输入原文件](docs/experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
+Phase 3A 的 Gate A、B 分别为 M2 对严格 M0、M1 的前瞻比较。额外 Gate C 对两基准设置 WCCA 和 CFG 点值底线，并增加逐类 Mixed 红旗。按技术 HOLD→STOP→诊断 HOLD→复验 PASS→科学 HOLD 判定。Seed 0 的 M0 继续仅用于探索性历史比较。当前下一步由作者以 `yundan` 提交 M0、`suying` 提交 M1、`chujiu` 提交 M2，每账号一条。完成后进行正式配对回收与安全本地评价。 [参数与输入原文件](docs/experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
 
 ## 3. 方法机制与历史指标
 
@@ -141,6 +141,7 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 
 ## 9. Phase 3A 交付与后续
 
-- 启动源码由当前实验分支的 Phase 3A 冻结提交和锁定指纹共同标识。源码锁 SHA-256 为 `d13d625c140ce45ba6b610c6421e98ec0f8c2701fa7e1bfe681eefd5d88fdd7d`。启动前验收、匹配数据身份和原诊断 JSON 保存在主工作区 `local_runs/tf_saci_cross_client_phase3a_20261211/`。
+- GitHub 冻结源码为 `22c502d2292bafed78b67510bec8e4ab3577ccd9`。源码锁 SHA-256 为 `d13d625c140ce45ba6b610c6421e98ec0f8c2701fa7e1bfe681eefd5d88fdd7d`。启动前验收、匹配数据身份和原诊断 JSON 保存在主工作区 `local_runs/tf_saci_cross_client_phase3a_20261211/`。
+- 作者确认可用于科研的 OpenI 账号为 `suying`、`chujiu`、`yundan`。优先一账号一条任务并行，按平台规定、资源权限和作者授权执行。历史记录未找到 `yundan` 的项目或挂载证据，由作者在网页核验并优先挂载原资源。若需私有副本，复用冻结压缩包原字节。
 - 单臂 V100S 32 GB，硬限 6 GPU 小时，三臂合计上限 18 小时。使用 20/30/40 轮回收，评价只使用第 40 轮及既定内部 Dev。保留历史 STOP/HOLD、PEW+BER 与 A8 保底地位。
 - 回收后依照 Phase 2B 的分视图续评、FP32、batch 64、低内存和独立 GPU/CPU 进程执行。75% 为启动前物理内存目标。只有工程及科学判定完成后提交联合评审。

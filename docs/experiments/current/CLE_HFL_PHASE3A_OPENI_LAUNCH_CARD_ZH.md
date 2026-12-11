@@ -2,13 +2,17 @@
 
 2026-12-12（北京时间）。一账号一条 40 轮任务，由作者登录提交。GitHub `exp/tf-saci` 已核验为 `22c502d2292bafed78b67510bec8e4ab3577ccd9`。每臂最多 6 小时，合计预算上限 18 GPU 小时。三臂保留原数据、初始化及偏置字节，按冻结 Gate A/B/C 复验。 [冻结协议](../../../experiments/tf_saci/cross_client_phase3a_protocol.json)
 
+## 原训练数据已确认可用
+
+2026-12-12 的网页截图确认原公开条目 **suying / SSA试验训练数据**（`suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`）仍在。「数据集文件」列出原始训练包 `tf_saci_gate1_pilot_training_input.tar.gz`（358.91 MiB）。「数据集介绍」为空只表示未填写介绍。继续复用原条目。作者确认其他账号可以先收藏它，再在任务卡「选择数据集 → 我收藏的」勾选原资源。网页证据确认文件名及显示大小，启动时仍按原 SHA-256 核验挂载文件。
+
 ## yundan 项目准备和数据集核验
 
 已查项目文档、Git 历史及本机 OpenI 回收索引，未发现此前的 `yundan` 项目、数据集或挂载记录。账号由作者确认拥有。项目存在性、资源访问权限和实际 ID 待作者网页验证。
 
 1. 用 `yundan` 登录，在「项目／我的工作区」查找 `fedprime-d2c`。若已有从 GitHub 导入的项目，用项目页提供的同步功能（如可用）。若没有项目，用外部仓库导入 `https://github.com/yibinlin-fl/fedprime-d2c.git`，项目命名 `fedprime-d2c`。若项目页没有导入或同步入口，可创建空项目，从该项目页复制实际 Git 克隆地址，再用普通 Git 推送同步冻结分支。 [OpenI 官方 Git 指南](https://openi.pcl.ac.cn/guide/index.html)
 2. 确认 OpenI 项目代码页的 `exp/tf-saci` 指向 `22c502d2292bafed78b67510bec8e4ab3577ccd9`，可看到 `scripts/openi_tf_saci_phase3a_entry.py`。Git 回退方案仅推该精确提交至 `refs/heads/exp/tf-saci`，不使用强推。若普通推送被拒绝，保留远端现状。
-3. 在计算任务的「选择数据集 → 所有／我协作的」分别查询 `suying` 的 **SSA试验训练数据**、**CLE-HFL-Stage5A-Seed1初始化**、**CLE-HFL-Phase2B-冻结偏置**。原训练资源 ID 为 `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。两份侧车的实际资源 ID 从详情页核对。在列表查不到或无法勾选的条目才用下面的私有原包副本。每种文件只挂一份。
+3. 在计算任务的「选择数据集 → 所有／我协作的」分别查询 `suying` 的 **SSA试验训练数据**、**CLE-HFL-Stage5A-Seed1初始化**、**CLE-HFL-Phase2B-冻结偏置**。原训练资源 ID 为 `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。两份侧车的实际资源 ID 从详情页核对。在列表查不到或无法勾选的条目才用下面的私有原包副本。每种文件只挂一份。对原训练数据可先在详情页点「收藏」，填卡时从「我收藏的」勾选。
 
 ### yundan 私有副本填写
 

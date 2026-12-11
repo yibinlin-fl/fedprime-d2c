@@ -131,7 +131,7 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 ## 8. 版本、制品与权限
 
 - 分支 `exp/tf-saci`。Phase 1 `d8f3c61`，Phase 2A 图投影 `319fd1b`，缓存和工程验收 `28ef53b`。本轮后续版本由当前分支 Git 历史与源码锁追踪。
-- 旧训练包复用 OpenI 私有数据集 **suying / SSA试验训练数据**，资源 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。
+- 原训练包复用 OpenI 公开数据集 **suying / SSA试验训练数据**，资源 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。包 SHA-256 `226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351`。 2026-12-12 网页「数据集文件」确认原包仍在（358.91 MiB）。作者确认其他账号可收藏原条目，并在填卡时从「我收藏的」选用。原条目仍为固定 Map2 的首选来源。
 - Phase 2A 资产位于主工作区 `local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/`。缓存回执 SHA-256 `18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3`，各端指纹见原回执和资产清单。
 - Phase 2B 网页由作者操作。为两账号分卡，`suying` 跑 M1，`chujiu` 跑 M2。两账号分别上传相同字节的私有侧车，中文名 **CLE-HFL-Phase2B-冻结偏置**，英文名 `cle-hfl-phase2b-frozen-bias`。每张卡挂本账号唯一一份偏置包和 `suying` 名下的原训练数据。实际资源 ID 以网页为准。 [完整填卡](docs/experiments/current/CLE_HFL_PHASE2B_OPENI_LAUNCH_CARD_ZH.md)
 - Phase 2B 新资产和检查回执放在主工作区 `local_runs/tf_saci_cross_client_phase2b_20261211/`。原始回收按臂放在 `outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m1/`、`m2/`。原评价 `internal_dev/`，CPU 复核 `internal_dev_recovered/`，复核和 Windows 排查证据见综合报告。

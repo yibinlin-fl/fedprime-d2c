@@ -70,7 +70,7 @@ git log --oneline '@{upstream}..HEAD'
 
 **源码推送规则（作者 2026-12-11 确认）**。CPU 实现和评审阶段默认只做本地提交。正式 OpenI 实验获得作者授权，且启动检查通过后，可以正常推送对应实验分支，无须重复确认推送。只用普通推送，遵守本轮单独指定的范围。推送后核对远端提交与启动入口，`main` 和强制推送不在此授权内。
 
-CLE-HFL 固定 Map2 的原 training-only 条目为 **suying / SSA试验训练数据**，英文名 `CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`，完整 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。历史 Stage 3/4 已复用，`chujiu` 可以从数据集选择器的「所有」查找并按拥有者核对。历史同名的 **chujiu / SSA试验训练数据** 曾缺正确包。已知正确文件为 `tf_saci_gate1_pilot_training_input.tar.gz`（376,349,019 字节）。 [历史挂载验收](../current/STAGE3_OPENI_LAUNCH_CARD_ZH.md)
+CLE-HFL 固定 Map2 的原 training-only 条目为 **suying / SSA试验训练数据**，英文名 `CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`，完整 ID `suying/CLE_TF_SACI_Gate1_Pilot_Map2_S0_20261125`。历史 Stage 3/4 已复用，`chujiu` 可以从数据集选择器的「所有」查找并按拥有者核对。历史同名的 **chujiu / SSA试验训练数据** 曾缺正确包。已知正确文件为 `tf_saci_gate1_pilot_training_input.tar.gz`（376,349,019 字节）。 2026-12-12 的文件清单截图显示原公开条目和 358.91 MiB 训练包仍在。作者确认可在使用账号下先收藏该公开原条目，再从任务卡「选择数据集 → 我收藏的」挂载。核对拥有者 `suying` 及页面完整 ID。「数据集介绍」和「数据集文件」分别承载说明与文件清单。 [历史挂载验收](../current/STAGE3_OPENI_LAUNCH_CARD_ZH.md)
 
 ## 3. 两种上传上下文：不能混淆
 

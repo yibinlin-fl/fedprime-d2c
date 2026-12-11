@@ -61,14 +61,7 @@ class Phase2Data:
             directory = self.root/"private"/f"client_{client}"
             images, labels, sources = (np.load(directory/name,mmap_mode="r",allow_pickle=False) for name in FIT_FILES)
             _validate_split(labels=labels, fit_indices=fit, audit_indices=audit, client_id=client)
-            key=f"{self.arm}/client_{client}.npz"
-            path=self.cache_root/key
-            sha(path,self.receipt["caches"][key]["sha256"])
-            with np.load(path,allow_pickle=False) as cache:
-                verify_cache(cache,arm=self.arm,client=client,sample_ids=fit,source_ids=sources[fit],
-                             labels=labels[fit],contract_sha=self.receipt["contract_sha256"],
-                             input_fingerprints_sha=self.input_fingerprints)
-                self.tables[client]={k:cache[k] for k in ("sample_ids","source_ids","labels","bias")}
+            self.load_bias(client, fit, sources, labels)
             view=RecordedView(images,labels,sources,_private_train_transform(False),True)
             self.views[client]=view
             generator=torch.Generator().manual_seed(int(split["loader_seed"])*1009+client)
@@ -82,6 +75,19 @@ class Phase2Data:
         return local,{c:TracedLoader(loader,lambda dig,cid=c: append(
             self.output/f"audit_trace_c{cid}.jsonl",dig)) for c,loader in routing.items()},counts
 
+    def load_bias(self, client, fit, sources, labels):
+        key=f"{self.arm}/client_{client}.npz"
+        path=self.cache_root/key
+        sha(path,self.receipt["caches"][key]["sha256"])
+        with np.load(path,allow_pickle=False) as cache:
+            verify_cache(cache,arm=self.arm,client=client,sample_ids=fit,source_ids=sources[fit],
+                         labels=labels[fit],contract_sha=self.receipt["contract_sha256"],
+                         input_fingerprints_sha=self.input_fingerprints)
+            self.tables[client]={k:cache[k] for k in ("sample_ids","source_ids","labels","bias")}
+
+    def objective(self, client, logits, labels, identity):
+        return private_objective(logits, labels, identity, self.tables[client])
+
     def task_loss(self, client, round_idx):
         if client in self.loss_rows:
             raise ValueError("Repeated private loss hook within a round")
@@ -92,7 +98,7 @@ class Phase2Data:
             self.backward_calls[client]+=1
 
         def loss(logits, labels, identity, batch, images):
-            objective=private_objective(logits,labels,identity,self.tables[client])
+            objective=self.objective(client, logits, labels, identity)
             self.loss_rows[client].append(identity[0].detach().cpu().tolist())
             objective.register_hook(count_backward)
             return objective

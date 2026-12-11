@@ -2,6 +2,10 @@
 
 Updated: 2026-12-11
 
+## CLE-HFL Phase 3A（exp/tf-saci）
+
+- [Seed 1 复验冻结与 Phase 2B 只读诊断](research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md) · [三臂启动参数](experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md) · [科研当前状态](../RESEARCH_CURRENT_STATE.md)。
+
 ## CLE-HFL Phase 2B（exp/tf-saci）
 
 - [统一科研状态](../RESEARCH_CURRENT_STATE.md) 从本阶段起原位更新。

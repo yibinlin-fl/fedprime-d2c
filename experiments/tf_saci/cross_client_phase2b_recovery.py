@@ -22,10 +22,10 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def accept_arm(folder, arm, pins, policy, initial, phase2a_caches):
+def accept_arm(folder, arm, pins, policy, initial, phase2a_caches, *, prefix=None, expected_config=None):
     import torch
 
-    prefix = f"tf_saci_phase2b_{arm}_s0"
+    prefix = prefix or f"tf_saci_phase2b_{arm}_s0"
     archive_path = folder / arm / f"{prefix}_recovery_outputs.tar.gz"
     logger = folder / arm / f"{prefix}_TRAIN.log"
     status_path = folder / arm / f"{prefix}_STATUS.json"
@@ -35,8 +35,8 @@ def accept_arm(folder, arm, pins, policy, initial, phase2a_caches):
     compute = status["actual_compute"]
     require(compute["backbone_forwards"] == BUDGET and compute["private_exposure_by_client"] == [163840]*4
             and compute["private_backwards_by_client"] == [2560]*4, f"{arm}: actual budget")
-    for field in ("input_sha256", "bias_archive_sha256", "source_lock_sha256"):
-        require(status[field] == pins[field], f"{arm}: {field}")
+    for field, expected in pins.items():
+        require(status[field] == expected, f"{arm}: {field}")
     require(status["loaded_bias_sha256"] == phase2a_caches, f"{arm}: cache pins")
     env = status["environment"]
     require("V100S" in env["gpu_name"] and env["torch"] == policy["resources"]["expected_torch"]
@@ -75,14 +75,17 @@ def accept_arm(folder, arm, pins, policy, initial, phase2a_caches):
     require(json.loads(payloads["LOADED_INITIALIZATION.json"]) == initial, f"{arm}: post-load initial tensors")
     require("[heartbeat] round 039 local phase" in logger.read_text(encoding="utf-8"), f"{arm}: final-round log absent")
     actual_cfg = json.loads(payloads["config.resolved.json"])
-    # Canonicalize the launcher checkout path by finding its frozen training_input subtree.
-    initial_actual = actual_cfg["checkpoints"]["load_dir"].replace("\\", "/")
-    suffix = "/training_input/initial_states"
-    require(initial_actual.endswith(suffix), f"{arm}: invalid resolved input root")
-    prefix_root = PurePosixPath(initial_actual.removesuffix(suffix))
-    cloud_train = prefix_root / "training_input"
-    expected_cfg = make_config(cloud_train, prefix_root / "results" / arm, "erm", 0, cloud_train / "initial_states", None, "cuda")
-    expected_cfg["stage5a"].update(arm=arm, local_objective="ssa_poe_cached")
+    if expected_config is not None:
+        expected_cfg = expected_config(actual_cfg, arm)
+    else:
+        # Canonicalize the launcher checkout path by finding its frozen training_input subtree.
+        initial_actual = actual_cfg["checkpoints"]["load_dir"].replace("\\", "/")
+        suffix = "/training_input/initial_states"
+        require(initial_actual.endswith(suffix), f"{arm}: invalid resolved input root")
+        prefix_root = PurePosixPath(initial_actual.removesuffix(suffix))
+        cloud_train = prefix_root / "training_input"
+        expected_cfg = make_config(cloud_train, prefix_root / "results" / arm, "erm", 0, cloud_train / "initial_states", None, "cuda")
+        expected_cfg["stage5a"].update(arm=arm, local_objective="ssa_poe_cached")
     require(actual_cfg == expected_cfg, f"{arm}: resolved configuration differs from frozen constructor")
     for key in PAIR_FILES:
         require(key in requested, f"{arm}: missing pairing trace {key}")

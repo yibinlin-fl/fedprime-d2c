@@ -87,7 +87,7 @@ def validated_inference(workspace, accepted, cache):
     return labels, names, binding, manifest, inference
 
 
-def infer(workspace, accepted, output, batch, receipt, guard):
+def infer(workspace, accepted, output, batch, receipt, guard, *, arms=ARMS):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     import torch
 
@@ -110,7 +110,7 @@ def infer(workspace, accepted, output, batch, receipt, guard):
     guard.set_phase("small GPU stability probe")
     arm_models(torch, "m1", receipt, views, output, batch, mean, std, guard, probe=True)
     inference["outputs"] = {}
-    for a in ARMS:
+    for a in arms:
         (output / a).mkdir(exist_ok=True)
         arm_models(torch, a, receipt, views, output, batch, mean, std, guard, probe=False, resume_identity=identity)
         inference["outputs"][a] = {f"client_{c}.npz": digest(output / a / f"client_{c}.npz") for c in range(4)}

@@ -2,6 +2,10 @@
 
 Updated: 2026-12-11
 
+## CLE-HFL｜Phase 3A 已冻结，作者待提交（exp/tf-saci）
+
+联合评审认可 Phase 2B SCREENING_PASS，授权 Seed 1 严格 M0/M1/M2。三臂 CPU 启动检查通过，复用原 Seed 1 权重与 Phase 2B 八份偏置。Phase 2B C3 冻结诊断与 Gate A/B/C 已记录；保留所有历史判定和 `HOLD_DEV_PROVENANCE`。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [前瞻协议](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md) · [OpenI 参数](../experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
+
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 
 M1/M2 各 40 轮严格训练配对验收通过。保留的八份内部 Dev 预测经独立 CPU 分块复算，冻结双路径和历史探索性 Gate A 通过。M2−M1 DSA −.006807，Clean +2.000、Mixed +1.978 pp，WCCA −3.750、CFG +8.150 pp。重启后发现 Windows 图形内核转储记录，具体黑屏原因未确认。保持历史 STOP/HOLD 与 `HOLD_DEV_PROVENANCE`，等待联合评审。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [正式结果](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)

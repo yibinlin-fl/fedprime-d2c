@@ -14,15 +14,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。作者授权进入 Phase 2B，两条正式 GPU 任务用于检验下述前瞻假设。
+**Phase 3A 已冻结，等待作者提交 Seed 1 三臂。** GPT 与 Gemini 联合评审认可 Phase 2B 工程 PASS 与科学 `SCREENING_PASS`，批准跨训练种子严格复验。新 M0 AsymHFL-val ERM 与 M1/M2 共用历史 Seed 1 初始化、Partition Seed 0、Binding Seed 2、Map2 γ=.9 与 40 轮配对训练预算。M1/M2 直接复用八份冻结偏置，λ=.5。CPU preflight 三臂全部通过，160 条逐轮首批、完整采样行序、初始化及首批公共和 audit 指纹吻合。
 
-**跨客户端残差可以减少单端 SSA 所混入的正常类别信息，并在相同局部训练协议下改善定向去偏与分类效用的权衡。**
+Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]）、Clean +2.000 pp、Mixed +1.978 pp。保留 WCCA −3.750 pp、CFG +8.150 pp、C1 DSA +.014949、C3 狗 Clean 59%→33%、C3 frost −.156134 以及 shot_noise +.031966、snow +.138966。新只读诊断发现非狗 frost 狗概率和参考视图狗概率均下降。C3 的 C0 教师资格 17→23 轮，C1 40→40 轮。Clean 概率及逐教师贡献缺档。继续保持 `HOLD_DEV_PROVENANCE`。 [Phase 2B 正式结果](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) · [Phase 3A 冻结与只读诊断](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
 
-唯一严格训练配对比较为 M2 对 M1。历史 A0 以 M0 身份作为探索性参考，M1 对 A2 用于历史性能和异常诊断。M2 对 A8 和 PEW+BER 提供历史量级参照。两臂、正式回收验收和内部 Dev 终点评价已完成。
-
-**Phase 2B 筛查 PASS，等待联合评审。** 两臂各 40 轮，通过工程验收，M2−M1 的 DSA −.006807（95% 源图区间 [−.008667, −.004869]），Clean +2.000 pp，Mixed +1.978 pp。去偏、效用双路径、逐端护栏和历史探索性 Gate A 均通过，无客户端 DSA 红旗。WCCA −3.750 pp，CFG +8.150 pp；C1 DSA +.014949，C3 frost −.156134 而 shot_noise +.031966。详见综合报告，保留 `HOLD_DEV_PROVENANCE`。 [Phase 2B 正式结果](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)
-
-本地原 FP32 评价完整落盘。异常重启后，以原预测字节进行 CPU 分块复算，所有冻结判定一致。Windows 记录非正常关机与图形内核 LiveKernelEvent 193，具体故障原因未确认。本轮任务停在联合评审，由作者、GPT 与 Gemini 决定是否复验。
+Phase 3A 的 Gate A、B 分别为 M2 对严格 M0、M1 的前瞻比较。额外 Gate C 对两基准设置 WCCA 和 CFG 点值底线，并增加逐类 Mixed 红旗。按技术 HOLD→STOP→诊断 HOLD→复验 PASS→科学 HOLD 判定。Seed 0 的 M0 继续仅用于探索性历史比较。当前下一步由作者在 OpenI 提交三臂，完成后才进行正式配对回收与安全本地评价。 [参数与输入原文件](docs/experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
 
 ## 3. 方法机制与历史指标
 
@@ -53,7 +49,7 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 | 1 | A6 Naive | .100327 | 51.200 | 46.014 |
 | 1 | A8 Static-Prop | .082368 | 50.400 | 45.336 |
 
-表中 M0/A0、A2、A8、PEW+BER 的 Seed 0 结果都是历史结果。M1、M2 尚无正式结果。PEW-only 及曾误名 BER-only 的条目须按训练配置解读，历史 A1 消融命名不能证明 learned PEW 未开启。 [Stage 3](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md) · [Stage 4B](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md) · [Stage 5A](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RESULTS_ZH.md)
+表中 M0/A0、A2、A8、PEW+BER 的 Seed 0 结果都是历史结果。M1/M2 的 Seed 0 正式权重与评价已验收。Phase 3A Seed 1 待作者提交。PEW-only 及曾误名 BER-only 的条目须按训练配置解读，历史 A1 消融命名不能证明 learned PEW 未开启。 [Stage 3](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE3_RESULTS_ZH.md) · [Stage 4B](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4B_RESULTS_ZH.md) · [Stage 5A](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_RESULTS_ZH.md)
 
 ### 历史判定与边界
 
@@ -69,7 +65,8 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 | Stage 5A | 原 A6/A8 云端文本轨迹验收技术 HOLD，实际有效 FP32 系数及补数位级匹配后补充工程验收通过，原失败记录保留。Seed 1 科学 A6 STOP、A8 STOP，后续矩阵 HOLD。 |
 | Phase 1 | 真实同行差分降低 Clean 类别泄漏，定向响应可测，真实同行相对单端或置换同行的排序优势未建立，科学 HOLD。 |
 | Phase 2A | 源图分组、图投影、身份、缓存、数值和训练接入 CPU 工程 PASS。 |
-| Phase 2B | M1/M2 工程验收通过。冻结双路径及历史探索性 Gate A 通过，科学判定 SCREENING_PASS，等待联合评审。 |
+| Phase 2B | M1/M2 工程验收和 SCREENING_PASS 均获联合评审认可。 |
+| Phase 3A | Seed 1 严格 M0/M1/M2 启动前 CPU 检查通过，等待作者提交。结果尚未产生。 |
 
 历时结果遵循各阶段冻结取样和评价协议。原有 Gate、历史结果和回执不可溯及改写。 [Phase 1](docs/research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [失败机制诊断](docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE5A_FAILURE_DIAGNOSIS_ZH.md)
 
@@ -80,7 +77,7 @@ Phase 2A 已经由 GPT、Gemini 和作者联合验收，CPU 工程判定 PASS。
 - Phase 2A 20 张实际训练折图全部连通。真实 fit 覆盖由 29,468 / 33,995 增至 33,980 / 33,995。C0 狗 3 行、C2 鸟 12 行两臂共同走纯 CE。
 - M1 与 M2 按端匹配 A2 的 OOF 偏置 RMS。四端 Clean BA 从 28.16%、39.20%、32.55%、24.86% 降至 6.86%、19.85%、9.20%、5.41%。
 - C3 的 fit/shot_noise 同源 win 从 95.45% 降到 59.09%（22 对）。C0 最终 M2 的同源 win 点估计低于 50%。定向信号弱化的局部风险需要主模型结果验证。
-- 15 项 Phase 2A CPU 测试通过。合成测试支持损失接入、缓存脱梯度、错误样本拒绝和配额计数，正式 GPU 优化与公平比较仍缺运行证据。
+- 15 项 Phase 2A CPU 测试通过。合成测试支持损失接入、缓存脱梯度、错误样本拒绝和配额计数，Phase 2B 后续提供了完整的 Seed 0 两臂 GPU 训练、实际计算与严格配对证据。
 
 [Phase 1 研究报告](docs/research/status/CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md)
 
@@ -141,3 +138,9 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 - 任务仅包含 M1、M2，平台硬时限 6 小时每臂。封存数据、算法、超参数、主分支、历史资产与 V0.11 保留。禁止 A0 重训、A9、Seed 2、MixStyle、Static-Prop、Anchor、JS 和 λ 搜索。
 - 作者自 2026-12-11 起的源码推送规则。CPU 实现与评审阶段默认只做本地提交。正式 OpenI 实验获得授权且启动检查通过后，允许正常推送对应实验分支，无须重复确认。该授权限于普通推送，不包含 `main`、强制推送或改由助手提交任务。 [项目操作记忆](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md#作者的手动操作偏好)
 - GPT 与 Gemini 接受 Phase 2A 工程 PASS，作者批准上述预算和历史复用方式。作者已授权本轮正常同步 `exp/tf-saci`。任何结果均须停在联合评审，额外实验另行授权。
+
+## 9. Phase 3A 交付与后续
+
+- 启动源码由当前实验分支的 Phase 3A 冻结提交和锁定指纹共同标识。源码锁 SHA-256 为 `d13d625c140ce45ba6b610c6421e98ec0f8c2701fa7e1bfe681eefd5d88fdd7d`。启动前验收、匹配数据身份和原诊断 JSON 保存在主工作区 `local_runs/tf_saci_cross_client_phase3a_20261211/`。
+- 单臂 V100S 32 GB，硬限 6 GPU 小时，三臂合计上限 18 小时。使用 20/30/40 轮回收，评价只使用第 40 轮及既定内部 Dev。保留历史 STOP/HOLD、PEW+BER 与 A8 保底地位。
+- 回收后依照 Phase 2B 的分视图续评、FP32、batch 64、低内存和独立 GPU/CPU 进程执行。75% 为启动前物理内存目标。只有工程及科学判定完成后提交联合评审。

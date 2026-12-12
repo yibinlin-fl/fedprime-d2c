@@ -50,23 +50,36 @@ def test_no_weights_in_output(tmp_path):
         assert t.getnames()==["INFERENCE_RUN.json","m2/client_0.npz"]
 
 
-def test_no_gpu_or_training_and_bridge_environment_fail_closed(tmp_path,monkeypatch):
+@pytest.mark.parametrize("pinned", [False, True])
+def test_formal_triplet_optional_bridge_pin(tmp_path,monkeypatch,pinned):
     import torch
     import sys
     testdir=tmp_path/"job"
     monkeypatch.setattr(cloud,"ROOT",testdir)
     monkeypatch.setattr(cloud,"os",SimpleNamespace(name="posix",environ={}))
-    monkeypatch.setattr(sys,"argv",["entry","--mode","formal","--weights","exports",
-                                    "--code_sha256","test","--bridge_env_sha256","invalid"])
+    argv = ["entry","--mode","formal","--weights","exports","--code_sha256",cloud.fingerprint()]
+    monkeypatch.setattr(sys,"argv",argv + (["--bridge_env_sha256","invalid"] if pinned else []))
     monkeypatch.setattr(cloud,"prepare_c2net",lambda:SimpleNamespace(output_path="out",dataset_path="data"))
-    monkeypatch.setattr(cloud,"contract",lambda *_:{})
+    monkeypatch.setattr(cloud,"check_sources",lambda *_:None)
     monkeypatch.setattr(cloud,"terminal_files",lambda *_:None)
     monkeypatch.setattr(cloud,"prepare_views",lambda *_:None)
-    monkeypatch.setattr(cloud,"environment",lambda *_:{"gpu_name":"fake"})
-    monkeypatch.setattr(cloud,"predict",lambda *_:pytest.fail("Must not reach inference"))
+    monkeypatch.setattr(cloud,"environment",lambda *_:{"gpu_name":"fake","torch":"mock"})
+    def mock_predict(work, views, pins, mode, dest):
+        assert not pinned and mode == "formal"
+        assert set(pins[mode]["models"]) == {"m0","m1","m2"}
+        return {arm:{} for arm in pins[mode]["models"]}
+    monkeypatch.setattr(cloud,"predict",mock_predict)
     sent=[]
     monkeypatch.setattr(cloud,"upload",lambda ctx,paths:sent.extend(paths))
-    with pytest.raises(ValueError,match="environment differs"):
+    if pinned:
+        with pytest.raises(ValueError,match="environment differs"):
+            cloud.main()
+        assert len(sent)==2 and all(p.suffix in (".json",".log") for p in sent)
+    else:
         cloud.main()
-    assert len(sent)==2 and all(p.suffix in (".json",".log") for p in sent)
+        assert len(sent)==3
+        with tarfile.open(sent[0]) as t:
+            receipt=cloud.json.load(t.extractfile("INFERENCE_RUN.json"))
+        assert receipt["bridge_env_sha256"] is None
+        assert len(receipt["outputs"])==3 and receipt["environment_sha256"]
     assert not torch.cuda.is_initialized()

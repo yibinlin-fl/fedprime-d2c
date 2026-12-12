@@ -1,4 +1,4 @@
-"""Inference only. Phase 2B bridge first, separately approved Phase 3A triplet second."""
+"""Inference only. Phase 3A Seed 1 uses a single cloud environment for all three arms."""
 import argparse
 from contextlib import redirect_stderr, redirect_stdout
 import gc
@@ -153,8 +153,8 @@ def main():
     parser.add_argument("--code_sha256", required=True)
     parser.add_argument("--bridge_env_sha256")
     args = parser.parse_args()
-    if os.name != "posix" or (args.mode == "formal") != bool(args.bridge_env_sha256):
-        parser.error("Linux OpenI only. Supply the accepted bridge environment hash for formal only.")
+    if os.name != "posix" or (args.mode != "formal" and args.bridge_env_sha256 is not None):
+        parser.error("Linux OpenI only. An optional bridge environment pin applies to formal mode only.")
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     ctx = prepare_c2net()
     require_upload_context(ctx)
@@ -176,11 +176,12 @@ def main():
                 env = environment(json.loads(PROTO.read_bytes())["resources"])
                 stable = {k:v for k,v in env.items() if k != "gpu_uuid"}
                 key = hashlib.sha256(json.dumps(stable,sort_keys=True).encode()).hexdigest()
-                if args.mode == "formal" and key != args.bridge_env_sha256:
+                if args.bridge_env_sha256 is not None and key != args.bridge_env_sha256:
                     raise ValueError("Cloud environment differs from bridge")
                 print(f"[dev] verified {args.mode} V100S source, Dev and terminal hashes; env={key}",flush=True)
                 outputs = predict(work, views, pins, args.mode, dest)
                 receipt = dict(mode=args.mode, weights=args.weights, code_sha256=fingerprint(),
+                               bridge_env_sha256=args.bridge_env_sha256,
                                acceptance_sha256=pins[args.mode]["acceptance_sha256"],
                                dev_manifest_sha256=pins["dev_manifest_sha256"], model_pins=pins[args.mode]["models"],
                                environment=env, environment_sha256=key, torch=env["torch"], gpu=env["gpu_name"],

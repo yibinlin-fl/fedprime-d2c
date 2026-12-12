@@ -1,5 +1,14 @@
 # FedPRIME-D2C：OpenI实验操作与跨窗口完整交接
 
+## 现行操作规则（2026-12-12，优先于下文旧流程）
+
+1. 作者默认采用 OpenI 云端训练、云端 GPU 推理、本地 CPU 统计和科研分析。只回收轻量逐源预测、日志、环境及输入/权重/输出指纹、必要验收回执。预测文件须保留重算协议指标所需的源图身份、顺序、分层与精度。不要默认下载全部权重。各阶段结束或异常退出时必须原位更新仓库根目录 [RESEARCH_CURRENT_STATE.md](../../../RESEARCH_CURRENT_STATE.md)，明确运行状态、证据目录、尚缺信息和下一步授权。
+2. 按各实验协议在云端保留必要轮次和恢复状态。先核实[启智官方指南](https://openi.pcl.ac.cn/guide/index.html)和任务页面，当前训练结果下载文件有效期仅 30 天。及时用「导出结果至数据集」或兼容入口的「导出为新模型」另存为私有资源，核验所有者、资源 ID、版本、文件字节、SHA-256、跨账号权限、实际挂载和到期时间。导出副本期限单独核实，不能把训练下载页当长期归档。若导出受限或将过期，先通知作者并安排必要备份，不静默丢失 checkpoint。
+3. 作者自行登录、导出、上传并提交，按权限和平台规则选账号。优先复用已有资源，模型路径和数据集路径不可混用。C 盘空间紧张，新增大文件、回收和临时目录优先用 `D:/ResearchProjects/FedPRIME-D2C/`。不覆盖、不擅删旧包或历史证据。异常先看轻量回执，不自动重训或重复提交。
+4. [Phase 3A 云端评价卡](../current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) 仅推理，先 Phase 2B 八模型历史桥接，再由作者确认三臂同环境评价。不得使用旧训练入口、旧网格或本机断点拼接。历史入口 `e005689` 的零训练推理及 `0ab080c` 的 Moderate 预测流程可供后续复用。保留各实验自己的协议与封存边界。
+
+## 以下为早期项目记录，按当时日期理解
+
 更新：2026-10-25（Asia/Shanghai）。仓库：`C:\Users\asus\Desktop\FedPRIME-D2C`。
 
 > 2026-10-25：moderate入口提交`d8974be`已补齐Formal单arm限制、c2net/output_path训练前
@@ -317,7 +326,7 @@ cle_v2_spurious_final_map2_trainseed<seed>_<arm>_<mode>_outputs.tar.gz
 RUN_TIMING_<arm>.json
 ```
 
-恢复包含checkpoint；轻量结果包刻意不含checkpoint，两者都下载。不同任务可能都有同名timing，
+旧任务中恢复包含 checkpoint，轻量结果包不含 checkpoint。当前优先保留云端权重，仅下载轻量结果及回执。不同任务可能都有同名timing，
 必须按任务分目录存放，不能覆盖。
 
 本轮已创建的通用接收目录：

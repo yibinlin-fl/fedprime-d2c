@@ -4,6 +4,7 @@ Updated: 2026-12-12
 
 ## CLE-HFL Phase 3A（exp/tf-saci）
 
+- [OpenI 历史桥接与云端统一推理启动卡](experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md)
 - [本地间歇可行性及跨设备桥接方案](research/status/CLE_HFL_PHASE3A_LOCAL_FEASIBILITY_2026_12_12_ZH.md)
 - [Seed 1 训练验收通过与本地评价技术 HOLD](research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
 

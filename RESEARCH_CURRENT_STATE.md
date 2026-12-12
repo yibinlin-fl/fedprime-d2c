@@ -18,9 +18,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]）、Clean +2.000 pp、Mixed +1.978 pp。保留 WCCA −3.750 pp、CFG +8.150 pp、C1 DSA +.014949、C3 狗 Clean 59%→33%、C3 frost −.156134 以及 shot_noise +.031966、snow +.138966。新只读诊断发现非狗 frost 狗概率和参考视图狗概率均下降。C3 的 C0 教师资格 17→23 轮，C1 40→40 轮。Clean 概率及逐教师贡献缺档。继续保持 `HOLD_DEV_PROVENANCE`。 [Phase 2B 正式结果](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) · [Phase 3A 冻结与只读诊断](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
 
-Phase 3A 的 Gate A、B 分别为 M2 对严格 M0、M1 的前瞻比较。额外 Gate C 对两基准设置 WCCA 和 CFG 点值底线，并增加逐类 Mixed 红旗。按技术 HOLD→STOP→诊断 HOLD→复验 PASS→科学 HOLD 判定。Seed 0 的 M0 继续仅用于探索性历史比较。作者已提交并完成三臂训练。目前等待作者、GPT、Gemini 决定是否批准本地 CPU 历史桥接。禁止自动重试或追加任务。[训练验收与评价中止](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [参数与输入原文件](docs/experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
+Phase 3A 的 Gate A、B 分别为 M2 对严格 M0、M1 的前瞻比较。额外 Gate C 对两基准设置 WCCA 和 CFG 点值底线，并增加逐类 Mixed 红旗。按技术 HOLD→STOP→诊断 HOLD→复验 PASS→科学 HOLD 判定。Seed 0 的 M0 继续仅用于探索性历史比较。作者已提交并完成三臂训练。作者已决定恢复云端推理。本轮只准备入口和输入，等待作者确认代码同步及平台私有资源后手动提交桥接卡，禁止自动重试或追加任务。[训练验收与评价中止](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [参数与输入原文件](docs/experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
 
-**本轮仅做间歇可行性检查。** RTX 3050 采到 52–58°C，内存峰值 74.3%。C0–C2 通过 18 批，C3 首批前后间隔 2.562 秒，触发长批次或概率异常联合保护，未重试。随后加入独立监控，只在模拟阻塞与 CPU 短测验证，GPU 仍未放行。单线程 CPU 四端 24 批通过，已有断点 256 项对错一致，概率、DSA 和尾部尚待完整桥接。首选申请本地 CPU 历史桥接，不上传、不自动执行。详见[间歇检查与备选方案](docs/research/status/CLE_HFL_PHASE3A_LOCAL_FEASIBILITY_2026_12_12_ZH.md)。
+**2026-12-12 操作决策。** 今后默认 OpenI 云端训练、按协议保存各轮 checkpoint、云端 GPU 推理，本地仅回收轻量预测、日志及回执，用 CPU 统计和审查。每次阶段结束或异常中止，都必须原位更新本文件，记录状态、证据、阻断点、下一步与权限。默认不下载全量权重，不再开发本地散热监控。大文件和回收优先放 D 盘，未经授权不删除历史制品。
+
+**当前优先事项为历史设备桥接。** [云端评价启动卡](docs/experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) · [操作交接](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)。先用 Phase 2B 的 M1/M2 八个终点对照 RTX 原预测，核对概率、类别、DSA、Accuracy、WCCA、CFG 和区间。通过并经作者确认后用同环境统一推理 Seed 1 三臂 12 个终点，禁止混拼端侧预测。仅准备阶段，尚未运行。原[本地可行性检查](docs/research/status/CLE_HFL_PHASE3A_LOCAL_FEASIBILITY_2026_12_12_ZH.md)保留为历史记录。
 
 ## 3. 方法机制与历史指标
 
@@ -152,4 +154,6 @@ M0 的裁决为 `EXPLORATORY_HISTORICAL_REUSE_AUTHORIZED`。完整 40 轮公共�
 - 同一预检目录的 `PHASE3A_TRAINING_ACCEPTANCE.json` SHA-256 为 `1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652`。本次中止证据见 `PHASE3A_DEV_HOLD_20261212.json`、`internal_dev/GPU_TELEMETRY.jsonl`。训练证据完好。
 - 2026-12-12 本机 RTX 3050，FP32、TF32 关闭、batch 64。M1 四端短测完成，正式推理在 M0 C0 Grid 采到 87°C，超过 83°C 保护线后退出。物理内存峰值 78.8%，高于 75% 目标，未触发 80% 暂停线。M0 C0 Clean 和 Corrupted 两份断点已验，Grid 无回执，禁止使用。完整模型 0/12，CPU 统计及 2,000 次 Bootstrap 尚未执行。
 - Phase 3A 仅改变训练种子并加入严格配对 M0。Gate A 与 Gate B 主条件沿用第 7 节数值。Gate C 对 M0/M1 的 ΔWCCA 各 ≥0/−3 pp、ΔCFG 各 ≤+2/+5 pp。汇总任一类 Mixed 同时落后两基准 >8 pp 或任一端任一类较 M1 落后 >15 pp 触发红旗。按[冻结协议](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)执行。本次没有 Seed 1 科学判定，不重训、不降精度、不放宽护栏、不解封数据、不自动上云。
-- 间歇检查证据位于同一目录的 `feasibility/`。原 83°C 线保持，短测另设 68°C 预防性暂停、回落至 ≤59°C 连续 3 秒且等待至少 10 秒后才继续，75°C 提前终止。短测不计正式进度。正式仍为 M0 C0 两个有效视图，0/12 完整模型，0/2,000 次 Bootstrap。获批跨设备时须在同一设备重新统一评价三臂。OpenI 备选仅计量，未核实可复用资源时新增输入上限按本次两包计 336.872 MiB，不能私自追加历史桥接权重。
+- 上次本机间歇短测在 C3 联合检查退出，CPU 短测通过，均未生成正式预测。早期记录保存在 `feasibility/`。目前仅使用已有权重，不重新训练。技术 HOLD 持续到运行、桥接和评价完整性验收。
+- 本地云端评价入口版本 `d3f5e777b9a7e326a511512d2365521848a96d8e`，指纹 `8b726881e21986f409ab52386a9c75667939de1d99bbad28ebcc2135b76ab864`。准备时 GitHub 仍为 `22c502d`，未推送、未上传、未建任务。D 盘目录 `D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/` 已有 77.188 MiB 内部 Dev 包及备用终点包生成器，`returns/bridge` 和 `returns/formal` 分开接收。9 项测试通过，五份原包、20 份终点及 Dev 哈希核验通过。实际平台挂载、导出权限、运行及桥接待验。
+- [启智官方指南](https://openi.pcl.ac.cn/guide/index.html)说明训练结果下载文件只保留 30 天。优先将原任务结果及时导出到私有资源，核验文件版本、SHA-256、授权挂载及有效期。导出副本期限待平台核实，不能承诺永久保存。未能确保留存时及时报告并安排必要备份。

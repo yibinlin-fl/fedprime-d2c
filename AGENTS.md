@@ -13,6 +13,7 @@ file path after the user has approved deletion.
 Read only these files when resuming ordinary work:
 
 ```text
+RESEARCH_CURRENT_STATE.md
 docs/handoffs/latest.md
 docs/README_ZH.md
 ```
@@ -241,6 +242,12 @@ directory manually.
   not default to full test suites or long training jobs.
 
 ## OpenI User Handoff
+
+Read RESEARCH_CURRENT_STATE.md first and update it at each stage completion or interruption.
+For the current Seed 1 inference task, follow
+`docs/experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md`.
+Future arms default to training and GPU inference in one OpenI job per arm,
+with cloud checkpoint archival and lightweight local CPU analysis.
 
 For the consolidated upload, launch, recovery, and cross-chat operating guide,
 read `docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md`.

@@ -2,9 +2,9 @@
 
 Updated: 2026-12-12
 
-## CLE-HFL｜Phase 3A 训练验收通过，评价 TECHNICAL_HOLD，准备云端桥接
+## CLE-HFL｜Phase 3A 训练验收通过，评价 TECHNICAL_HOLD，待作者提交 Seed 1 统一推理
 
-作者恢复 OpenI 训练及推理、本地轻量回收与 CPU 统计。三臂 36 份权重已验收。本机保护退出，正式统计未做。云端入口 `d3f5e77` 仅本地，未推送、上传或提交。下一步先核对私有导出和代码，再由作者提交历史桥接。每次完成或中止都更新科研状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [云端启动卡](../experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) · [原中止记录](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
+三臂 36 份权重已验收。作者已导出三份原包并上传 Dev。云端入口 `f23b1f5` 已通过针对性检查，下一步由作者在 chujiu 确认 Dev 收藏、四项挂载并提交一个 12 模型推理任务。仅回收预测、日志及回执，本地 CPU 统计。Seed 0 暂不桥接，不做精确跨种子汇总。每次完成或中止都更新科研状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [云端启动卡](../experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) · [原中止记录](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
 
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 

@@ -6,7 +6,7 @@ Updated: 2026-12-12
 
 - [Phase 3A Seed 1 三臂 OpenI 统一推理启动卡](experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md)
 - [本地间歇可行性及跨设备桥接方案](research/status/CLE_HFL_PHASE3A_LOCAL_FEASIBILITY_2026_12_12_ZH.md)
-- [Seed 1 训练验收通过与本地评价技术 HOLD](research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
+- [Seed 1 正式评价与风险复核，Gate A 逐端保护触发 STOP](research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
 
 - [Seed 1 复验冻结与 Phase 2B 只读诊断](research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md) · [三臂启动参数](experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md) · [科研当前状态](../RESEARCH_CURRENT_STATE.md)。
 

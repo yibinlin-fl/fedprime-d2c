@@ -2,9 +2,9 @@
 
 Updated: 2026-12-12
 
-## CLE-HFL｜Phase 3A 训练验收通过，评价 TECHNICAL_HOLD，待作者提交 Seed 1 统一推理
+## CLE-HFL｜Phase 3A Seed 1 技术验收 PASS，科学判定 STOP
 
-三臂 36 份权重已验收。作者已导出三份原包并上传 Dev。云端入口 `f23b1f5` 已通过针对性检查，下一步由作者在 chujiu 确认 Dev 收藏、四项挂载并提交一个 12 模型推理任务。仅回收预测、日志及回执，本地 CPU 统计。Seed 0 暂不桥接，不做精确跨种子汇总。每次完成或中止都更新科研状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [云端启动卡](../experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) · [原中止记录](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)
+三臂 V100S 统一预测 372,000 张次及本地 CPU 2,000 次共享源图 Bootstrap 已验收。C1 Clean 对严格 M0 下降 3.300 pp，触发 Gate A 止损。Gate B 两条路径与 Gate C 通过，无红旗。仅待联合评审，不追加实验。Seed 0 未桥接，维持 HOLD_DEV_PROVENANCE。报告提交 `e85029b`。证据根 `D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/`。跨工作树复用 D 盘资产，每阶段完成或中止更新状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [正式报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [长期规范](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)
 
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 

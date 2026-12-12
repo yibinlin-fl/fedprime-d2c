@@ -171,6 +171,7 @@ The repository root contains only stable entry documents:
 ```text
 README.md
 AGENTS.md
+RESEARCH_CURRENT_STATE.md
 ```
 
 Place new documentation by purpose:
@@ -191,13 +192,15 @@ docs/archive/legacy/           obsolete instructions retained only for provenanc
 Do not add new Markdown files to the repository root. Do not place raw logs,
 checkpoints, datasets, archives, or generated figures under `docs/`.
 
-Use these artifact locations:
-
-```text
-outputs/       raw experiment outputs and downloaded archives; normally untracked
-deliverables/  parsed tables, plots, and result reports
-local_runs/    local datasets, checkpoints, caches, and temporary runs; untracked
-```
+Keep code, Git/worktrees, protocols, papers, handoffs, lightweight reports and
+asset indexes under `C:/Users/asus/Desktop/FedPRIME-D2C/`. Store all new local
+research assets under `D:/ResearchProjects/FedPRIME-D2C/`, including datasets,
+checkpoints, uploads, downloads, predictions, bootstrap arrays, large logs,
+scratch space and extraction caches. Use a separate experiment directory
+(inputs, returns, analysis, tmp) and share existing files across worktrees
+by absolute path and fingerprint. Never commit large assets. Preserve existing
+locations and avoid duplicate copies. Before any historical migration verify
+references, integrity and free space, then obtain author approval.
 
 Before moving a document, find and update its live references. Historical
 result snapshots under `outputs/` and `deliverables/` should not be rewritten
@@ -246,8 +249,22 @@ directory manually.
 Read RESEARCH_CURRENT_STATE.md first and update it at each stage completion or interruption.
 For the current Seed 1 inference task, follow
 `docs/experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md`.
-Future arms default to training and GPU inference in one OpenI job per arm,
-with cloud checkpoint archival and lightweight local CPU analysis.
+Default to one OpenI job per arm. Save protocol checkpoints and the recovery
+archive before GPU inference in the same job. Reuse authorized datasets via
+search and favorites after verifying protocol, files and mounts. Internal Dev
+is evaluation-only, excluded from training, teacher selection and tuning.
+Create the D-drive return directory before each launch card and include its
+absolute path in chat. On training completion immediately remind the author
+to export the full recovery archive to a dataset. Task downloads expire after
+30 days. Verify exported retention separately. Give task, owner, filename,
+suggested Chinese/English names and cross-account reuse steps. Record IDs,
+versions, bytes, hashes, export and access evidence, marking unknowns.
+Avoid duplicate exports and default local weight downloads. Use D-drive
+backups only for persistent export failures, expiry, policy, access or
+integrity risks, or explicit requests. Retrieve lightweight predictions,
+logs, STATUS and receipts to D for CPU statistics. Update the research state
+with revision, evidence, verdict, blockers and authorization on completion
+or interruption.
 
 For the consolidated upload, launch, recovery, and cross-chat operating guide,
 read `docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md`.

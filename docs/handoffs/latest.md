@@ -4,7 +4,7 @@ Updated: 2026-12-12
 
 ## CLE-HFL｜Phase 3A 训练验收通过，内部 Dev 评价 TECHNICAL_HOLD（exp/tf-saci）
 
-作者三账号 Seed 1 三臂均完成。36 份权重、40 轮轨迹和环境配对验收通过。本地 RTX 3050 推理在 M0 C0 Grid 采到 87°C，触发保护退出。仅两个有效视图，Bootstrap、Gate A/B/C 和红旗未判。保留全部原件与断点，等待作者、GPT、Gemini 评审，禁止自动重试、上云或重训。保持 HOLD_DEV_PROVENANCE 和历史判定。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [验收与中止报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [前瞻协议](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
+作者三账号 Seed 1 三臂均完成。36 份权重、40 轮轨迹和环境配对验收通过。本地 RTX 3050 推理在 M0 C0 Grid 采到 87°C，触发保护退出。仅两个有效视图，Bootstrap、Gate A/B/C 和红旗未判。间歇短测在 C3 首批联合检查退出。CPU 限量检查完成，历史桥接未执行。[可行性及方案](../research/status/CLE_HFL_PHASE3A_LOCAL_FEASIBILITY_2026_12_12_ZH.md)。保留全部原件与断点，等待作者、GPT、Gemini 评审，禁止自动重试、上云或重训。保持 HOLD_DEV_PROVENANCE 和历史判定。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [验收与中止报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [前瞻协议](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
 
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 

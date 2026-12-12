@@ -1,0 +1,66 @@
+{
+  "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+  "terminal_sha256": "e04b318a7f7011207378fcd3441e83e38be762165757e4c7e362c3e94cad3993",
+  "dev_manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+  "training_lock": "d13d625c140ce45ba6b610c6421e98ec0f8c2701fa7e1bfe681eefd5d88fdd7d",
+  "bridge": {
+    "acceptance_sha256": "681ef4d689b8cc5231ba2976a3762c3be76ef5364a8aa5ad235a29ba0f60cc30",
+    "models": {
+      "m1": {
+        "file": "tf_saci_phase2b_m1_s0_recovery_outputs.tar.gz",
+        "sha256": "23c254d66862f213d59eb6328aec19363686c8634f907c3bbe504c8b57bee2b9",
+        "endpoints": {
+          "client_0.pt": "d34e449bb8c8aaadee07a4d1af6be5b32ff68c47cf26630fad0f550165f5eceb",
+          "client_1.pt": "41f4ffd252cd8141f2efa5c7f98f4e9a36db79205833b6a31e22b4e2e09c08ea",
+          "client_2.pt": "1bfd313ba84740b7e6ece5f332ebb2b22ba90d89fb3a8a031e63608321145d80",
+          "client_3.pt": "0505980b618cb3028455b7af82dd338eb234da65dfad53053dafe36ebfd3f906"
+        }
+      },
+      "m2": {
+        "file": "tf_saci_phase2b_m2_s0_recovery_outputs.tar.gz",
+        "sha256": "17c571e875d0a151373e12fec853c16629bf5f1d54710b205511c6290bad3cdb",
+        "endpoints": {
+          "client_0.pt": "aaa30b2b8cd4be76e7ab6d99da4c5ca1aa637c5dc1a4d9cd37df48af07c47fff",
+          "client_1.pt": "eeac07650b0bb8750a7631ca333ade4b5818703fa2fdbdb908da244a9c97a554",
+          "client_2.pt": "5c12337c00cb2b74489faae8965506da0d64b703ecb414c39d6a457e1bf8c3fc",
+          "client_3.pt": "4bfafc27e3b45605b1f4b6da64deb8d048f4c2a399deec8aaf8b144dfc029fb7"
+        }
+      }
+    }
+  },
+  "formal": {
+    "acceptance_sha256": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652",
+    "models": {
+      "m0": {
+        "file": "tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+        "sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+        "endpoints": {
+          "client_0.pt": "56137ad96eae9a312a157b80e687da4c87f6997263363e1333882572f2990d69",
+          "client_1.pt": "aabf9e50a5dbff2c62d521b575dbe8a8c0f44eae7feff96b0ab51af3249eba16",
+          "client_2.pt": "4a38ddbbc590fda663e5ae4a2f4dc252b217f0d6d6e6368bdea65288cb89297b",
+          "client_3.pt": "bd51ecd2f1a33c3d38efd0acc927a74ee6764d83869da4388543d589eb96ba9f"
+        }
+      },
+      "m1": {
+        "file": "tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz",
+        "sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526",
+        "endpoints": {
+          "client_0.pt": "086856f8fef89dba950e67b5f39cc8ba9502d09501f37f8b37f40ab028a6a3d2",
+          "client_1.pt": "d956a143b95bd137d8fc9b37a42de69ac98c60757e29f84f29880b5105b629ce",
+          "client_2.pt": "7b2a20c69d3c3a112ed0cf2c96b3a81cd631a1b91c905046c38aae220a095de2",
+          "client_3.pt": "7d3808b2f4ee7c64fee2d55c5ace716103c84882bef13139ea434237f2f5b0b2"
+        }
+      },
+      "m2": {
+        "file": "tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz",
+        "sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f",
+        "endpoints": {
+          "client_0.pt": "1c6014ff8901ed3dc1ee1ff483508b1b8a3ea82adc20047657837ef8aa98045b",
+          "client_1.pt": "925a92235997c5e61203fe006bfbcd12255cdab4661c2e10717774ceb241e859",
+          "client_2.pt": "0f4cee06ae38dc382cfe6feba161f45844e730f937889bcd3a56e22b1eb3ecee",
+          "client_3.pt": "df9ca07aee9002eff5fe485e03fc093d354d61229adc437196ccf39a142f3f91"
+        }
+      }
+    }
+  }
+}

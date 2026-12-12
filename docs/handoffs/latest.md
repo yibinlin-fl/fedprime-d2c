@@ -1,10 +1,10 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
-## CLE-HFL｜Phase 3A 已冻结，作者待提交（exp/tf-saci）
+## CLE-HFL｜Phase 3A 训练验收通过，内部 Dev 评价 TECHNICAL_HOLD（exp/tf-saci）
 
-联合评审认可 Phase 2B SCREENING_PASS，授权 Seed 1 严格 M0/M1/M2。三臂 CPU 启动检查通过，复用原 Seed 1 权重与 Phase 2B 八份偏置。Phase 2B C3 冻结诊断与 Gate A/B/C 已记录；保留所有历史判定和 `HOLD_DEV_PROVENANCE`。 [科研当前状态](../../RESEARCH_CURRENT_STATE.md) · [前瞻协议](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md) · [OpenI 参数](../experiments/current/CLE_HFL_PHASE3A_OPENI_LAUNCH_CARD_ZH.md)
+作者三账号 Seed 1 三臂均完成。36 份权重、40 轮轨迹和环境配对验收通过。本地 RTX 3050 推理在 M0 C0 Grid 采到 87°C，触发保护退出。仅两个有效视图，Bootstrap、Gate A/B/C 和红旗未判。保留全部原件与断点，等待作者、GPT、Gemini 评审，禁止自动重试、上云或重训。保持 HOLD_DEV_PROVENANCE 和历史判定。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [验收与中止报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [前瞻协议](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_PROTOCOL_ZH.md)
 
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 

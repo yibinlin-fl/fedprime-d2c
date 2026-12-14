@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## CLE-HFL｜Phase 3B CPU 验收 PASS，等待联合评审
 
+**新增关注，当前优先级不变。** [Axis II](../research/status/CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md) 的 RAHFL-fidelity、AugHFL-fidelity 与 [Phase 2B M2](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) 的 Seed 0 DSA 依次为 .074984、.084157、.116156，Mixed 为 48.251%、47.154%、46.507%。完整表见当前状态。跨报告仅作描述，M2 对 M1 有去偏及效用改善，对历史 PEW+BER 有效用改善，尚未证明优于两条强基线。M2 沿用 AsymHFL-val，未启用 AugMix、JSD、DCL。后续须核对可比性、机制、训练计算量、实际耗时及通信负担，不能从历史时长推算严格加速比。暂不组合 RAHFL 与 M2，不增臂，不改 Phase 3B 冻结协议。
+
 先读[当前状态](../../RESEARCH_CURRENT_STATE.md)、[方法总纲](../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)、[冻结协议及验收](../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。M2 保留为第三章主要候选。历史 Phase 3A 科学 STOP 不变。Protocol v2 仅前瞻使用。正式同行置换 20261214，审计 20261215，50 组仅限 fit。协议 `2d24379`、实现 `c11e57f` 本地提交，23 项通过。D 盘 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/`，[证据索引](../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。尚无 B3 主模型结果。仅等待作者、GPT、Gemini 审查，未批准正式任务。禁止推送、启动 GPU、额外训练、调参或解封。下文为历史快照。
 
 ## CLE-HFL｜Phase 3A Seed 1 技术验收 PASS，科学判定 STOP

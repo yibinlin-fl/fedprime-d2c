@@ -18,6 +18,20 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 新窗口最小阅读顺序为本文件 → [当前方法总纲](docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) → [Phase 3B 协议及 CPU 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。交接导航见 [latest](docs/handoffs/latest.md) 和[文档索引](docs/README_ZH.md)。检查实现时再读[机器协议](experiments/tf_saci/cross_client_phase3b_protocol.json)、[证据索引](deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)和[源码锁](experiments/tf_saci/PHASE3B_SOURCE_LOCK.json)。
 
+### 新增科研关注 · RAHFL 与 AugHFL 强基线
+
+下表摘自 [Axis II 历史回收报告](docs/research/status/CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md)和 [Phase 2B 内部 Dev 报告](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)。两份报告的完整实验可比性待核，Seed 0 数值仅作描述性并列。
+
+| 方法 | DSA ↓ | Clean % | Corrupted % | Mixed % |
+| --- | ---: | ---: | ---: | ---: |
+| AugHFL-fidelity | .084157 | 50.500 | 43.808 | 47.154 |
+| RAHFL-fidelity | .074984 | 51.225 | 45.277 | 48.251 |
+| M2 | .116156 | 52.050 | 40.963 | 46.507 |
+
+M2 相对 M1 已有 DSA 降低和分类效用改善证据。相对历史 PEW+BER，M2 的分类效用更高，DSA 仍更高。尚未证明 M2 优于 RAHFL 或 AugHFL。M2 沿用 AsymHFL-val 联邦蒸馏，未启用 RAHFL 的 AugMix、JSD、DCL。针对局部损坏捷径的跨端残差机制以及可能较小的额外计算和通信负担值得核验。
+
+后续须核对评价样本与指标口径、训练配对、计算量、实际耗时和机制差异。历史时长不能直接换算严格加速比。暂不组合 RAHFL 与 M2，不增实验臂。Phase 3B 冻结协议和联合评审优先级不变。
+
 ### Phase 3B 复核要点
 
 - `exp/tf-saci` 从 `02f029e` 先提交协议 `2d24379`，再提交实现 `c11e57f57813652b2d306724eb96dce2d72905f6`。交接提交用 `git log -1 -- RESEARCH_CURRENT_STATE.md` 定位。仅本地，未推送。保留原工作树中 Stage 5A 启动卡、OpenI 规范和 latest 的三个无关差异。

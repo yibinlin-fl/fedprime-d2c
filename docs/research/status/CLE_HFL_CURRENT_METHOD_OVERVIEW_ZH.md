@@ -106,6 +106,20 @@ Gate 0 的同源损坏 OOF BA 从 25.97% 到 56.14%，Clean 仍可预测类别�
 - 两次 M2 对 M1 的总体改善方向一致，尾部及逐端风险不稳定。Seed 0 使用本地 RTX 3050 评价，Seed 1 使用统一 V100S。未做历史桥接，不精确汇总。共享源图区间不刻画训练随机性。HOLD_DEV_PROVENANCE 仍在，不能宣称独立确认。
 - 待验证假说为真实对齐比打乱对齐能更好地保护分类效用或去偏。B3 的 fit 证据已归档，正式主模型结果缺失。若 B3 严重退化，不能将总优势全部归于真实同行的积极作用。Protocol v2 仅向前适用，保留 Phase 1 HOLD 和 A6/A8 STOP。
 
+### 强基线的证据边界
+
+| Seed 0 历史记录 | DSA ↓ | Clean % | Corrupted % | Mixed % |
+| --- | ---: | ---: | ---: | ---: |
+| Axis II AugHFL-fidelity | .084157 | 50.500 | 43.808 | 47.154 |
+| Axis II RAHFL-fidelity | .074984 | 51.225 | 45.277 | 48.251 |
+| Phase 2B M2 | .116156 | 52.050 | 40.963 | 46.507 |
+
+[Axis II 回收报告](CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md)中的两条强基线均记录了更低的 DSA 和更高的 Corrupted、Mixed，M2 的 Clean 数值更高。跨报告仅作描述性比较，尚未证明 M2 优于 RAHFL 或 AugHFL。[Phase 2B](CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) 内部 Dev 上，M2 对 M1 的去偏和分类效用均有改善。相对历史 PEW+BER，M2 的 Clean、Mixed 分别提高 6.450、4.978 pp，DSA 则高出 .023399，仍有去偏差距。
+
+M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 DCL 本地模块。其潜在优势在于以跨端残差针对局部损坏捷径，并可能以较小的额外计算和通信负担实现干预。第四节的通信估算不能证明相对强基线的实测成本优势。
+
+后续比较须先核对数据分区、绑定映射、初始化、训练预算、评价源图、视图、选轮与指标定义，再对照本地损失及蒸馏机制，清点增广视图、实际前反向、探针和缓存开销、通信载荷。按相同硬件、软件及计时范围核对训练与评价耗时，禁止用历史耗时之比宣称严格加速。暂不组合 RAHFL 和 M2，不添加实验臂，Phase 3B 协议及优先级不变。
+
 后续优先级依次为 ① Phase 3B 单臂归因审查，② γ=0 无主动绑定的匹配验证，③ 新分区主模型泛化，④ 独立评价与来源隔离，⑤ 代表性通用及联邦鲁棒对照，⑥ 联邦通信与隐私边界，⑦ 第四章鲁棒迁移。以上均为研究计划。当前只等联合评审与作者授权，禁止新增训练、推送或解封数据。
 
 [当前证据链](../../../RESEARCH_CURRENT_STATE.md) · [Phase 1](CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A](CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 3B 冻结判据](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)

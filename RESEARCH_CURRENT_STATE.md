@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-12，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-14，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -13,6 +13,33 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 - 论文 V0.11 的现用方法仍是 PEW+BER。PEW+BER 和 A8 都保留历史保底地位，以及各自已有的科学结论和实验身份。
 
 ## 2. 当前阶段与唯一优先任务
+
+**Phase 3B 冻结及 CPU 工程验收 PASS。M2 为第三章主要候选。B3-Graph 未训练，归因未判定。** 作者、GPT 与 Gemini 决定由配方优化转向机制归因、适用边界和泛化。Phase 3A STOP 不变，不修补 C1 的 0.3 pp，不调 λ，不加模块。当前仅等待联合评审实际实现，之后由作者单独决定是否批准唯一一臂。没有正式启动、上传或推送授权。
+
+新窗口最小阅读顺序为本文件 → [当前方法总纲](docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) → [Phase 3B 协议及 CPU 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。交接导航见 [latest](docs/handoffs/latest.md) 和[文档索引](docs/README_ZH.md)。检查实现时再读[机器协议](experiments/tf_saci/cross_client_phase3b_protocol.json)、[证据索引](deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)和[源码锁](experiments/tf_saci/PHASE3B_SOURCE_LOCK.json)。
+
+### Phase 3B 复核要点
+
+- `exp/tf-saci` 从 `02f029e` 先提交协议 `2d24379`，再提交实现 `c11e57f57813652b2d306724eb96dce2d72905f6`。交接提交用 `git log -1 -- RESEARCH_CURRENT_STATE.md` 定位。仅本地，未推送。保留原工作树中 Stage 5A 启动卡、OpenI 规范和 latest 的三个无关差异。
+- 只在原 M2 边的同行端置换类别，保留本端、图、投影和 PoE。五折固定一张同行表。NumPy 2.1.3 PCG64 正式 20261214、独立审计 20261215。原映射 SHA-256 `a19aa7f33efc3992ccc51f982269ef82d0c782444d0ed612fbe3b90adf9f6a9d`。
+
+| 同行 | 可靠类（升序） | 对应 π 值 | 节点 / 边 | 有效 / fit | 纯 CE | a B3/M2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| C0 | 0 1 2 3 4 6 7 8 9 | 4 9 6 7 8 2 0 3 1 | 9 / 33 | 8498 / 8501 | 3 | 0.6034 |
+| C1 | 0 1 2 3 4 5 6 | 6 5 3 2 0 4 1 | 7 / 20 | 8500 / 8500 | 0 | 0.5400 |
+| C2 | 0 1 3 4 5 6 7 8 9 | 3 9 1 6 0 7 4 5 8 | 9 / 33 | 8484 / 8496 | 12 | 0.6353 |
+| C3 | 0 1 2 3 4 5 6 7 8 9 | 7 2 6 1 3 4 0 5 9 8 | 10 / 38 | 8498 / 8498 | 0 | 0.6735 |
+
+- 身份置换精确复现历史边差、投影和最终偏置。五折 20 图、33,980/33,995 支持、15 行 CE 回退及 A2 目标 RMS 通过。四端 B3 Clean BA 为 28.01%、35.84%、31.07%、22.09%，Unbound 同源 win 为 66.93%、67.94%、75.12%、61.19%。C2 BA 高于 50 组，C3 a 在 P98。禁止重抽。离线结果不能确定主模型归因。
+- 最终 23 项测试通过，0 失败。复用 3A 初始化、655,360 个采样位置、160 个私有增广首批、公共前 4 批和各端 audit 首批，CPU 核验一致。正式预算、GPU、训练与推理回执待验，无已知 CPU 阻断。未重训三臂、未执行真实模型推理、未读 Dev 结果选方案。
+- 协议与锁按 LF 计算 SHA-256，分别为 `4c8014d562ab386bebbceb9e9a558058b81d0a2b0dcde93ee1fa83b2c0f35d2a`、`1127ebe097cba89e6334933bb4d67af80dbb53623d872d5c7c33fe7620233ce8`。入口 `scripts/openi_tf_saci_phase3b_entry.py`，锁中 `launch_authorized=false`。只有评审和正式授权后才可更新授权锁并复核指纹。
+- D 盘根 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/`。仅新侧车 `inputs/phase3b_b3_graph_bias.tar.gz`，2,463,127 字节，SHA-256 `5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825`，未上传。另有 `inputs/B3_RECEIPT.json`、`analysis/FIT_AUDIT.json`、`analysis/preflight/PREFLIGHT.json`、`analysis/test_2.log` 和未来轻量回收目录 `returns/`。
+- 拟复用 suying 的原 SSA试验训练数据、已授权的 CLE-HFL-Stage5A-Seed1初始化和 suying 的 CLE-HFL-内部Dev1000。禁用旧 B3 和 Phase 2B 偏置侧车。历史三臂云端归档及本地预测见第 9 节和[操作规范](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)。先核权限和期限。拟用 V100S 单任务训练及终点评价，M2 参考 3.9041 小时，上限 6 小时。当前消耗 0 GPU 小时。
+- Protocol v2 仅向前适用。Tier 1 强绑定严格 M0 对照看 ΔDSA≤−.010、上界<0、汇总 Clean/Mixed≥−1 pp，M1 看双路径。Tier 2 区分严重效用失败和去偏不足。Tier 3 强制披露尾部和局部风险。不得重判 3A。
+- 3B 主比较 M2−B3，配对 2,000 次、seed 20261201。先技术 HOLD，再看双路径、B3 对 M0 的质量红旗、反向收益及对 M1 的必要性挑战。正向且对照合格、无冲突才支持归因。冲突或正向遇弱对照则未决，独立消极证据削弱归因。细则仅按冻结报告第 7 节。不可将不显著解释为等效。
+- 不启动 γ=0、Seed 2、其他候选或新分区，不推送、不动 main，不访问 CINIC-10 和历史 sealed。保持 HOLD_DEV_PROVENANCE。其他研究路线见方法总纲，均未授权。
+
+### 历史基线和原判定
 
 **Phase 3A Seed 1 三臂训练及评价技术验收 PASS，科学判定 STOP。** [正式报告](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) 随本地提交 `e85029b411643b0fec7d9ecbcb719bc7f297ca60` 保存。 GPT 与 Gemini 联合评审认可 Phase 2B 工程 PASS 与科学 `SCREENING_PASS`，批准跨训练种子严格复验。新 M0 AsymHFL-val ERM 与 M1/M2 共用历史 Seed 1 初始化、Partition Seed 0、Binding Seed 2、Map2 γ=.9 与 40 轮配对训练预算。M1/M2 直接复用八份冻结偏置，λ=.5。CPU preflight 三臂全部通过，160 条逐轮首批、完整采样行序、初始化及首批公共和 audit 指纹吻合。
 
@@ -29,7 +56,7 @@ Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]
 - C0 对 M1 的 DSA 上升 .007668，Mixed −2.027 pp。C1 狗 Mixed −12.067 pp。C3 狗 Clean 回升 4 pp，frost DSA 低于 M1 但高于 M0。马×shot_noise 仍为最差格。保留历史技术中止、Phase 2B SCREENING_PASS、Phase 1 HOLD、A6/A8 STOP 和 PEW+BER、A8 保底地位。
 - Seed 0 使用本地 RTX 3050，M0 为历史探索性基准。Seed 1 三臂同一 V100S 严格配对。未经桥接不精确汇总两个种子。固定权重源图区间不代表训练随机性，维持 HOLD_DEV_PROVENANCE。
 
-**当前唯一下一步**为作者、GPT 与 Gemini 联合评审。没有追加实验授权。不调参、不续训、不做 Seed 0 桥接、不运行新种子，保持 CINIC-10 与历史 sealed 封存。本轮仅本地提交，未推送。
+Phase 3A 科学评审已结束。上列历史结果不因 Protocol v2 改写。
 
 ### 长期科研工作流（2026-12-12 起）
 
@@ -52,6 +79,7 @@ Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]
 | A9 Mean-Match | 同 A8 的 MixStyle，四端统一用 A8 曝光加权平均 λ。 |
 | M1 | 使用共享标准化坐标、共同类别支持图与统一后处理的单端 SSA 偏置，固定 PoE。 |
 | M2 | 同支持图、投影和尺度控制，边分数扣除真实同行等权平均 margin，固定 PoE。 |
+| B3-Graph | 在 M2 的同行端按固定双射替换类别列，机制归因负对照，未训练。 |
 
 ### 已完成的内部 Dev 历史结果
 
@@ -107,7 +135,7 @@ Phase 2B 的 M2−M1 DSA −.006807（源图 95% 区间 [−.008667, −.004869]
 - SSA 的 PoE 偏置改变训练梯度。偏置范数相同仍会有几何、截断和分类边界差异。梯度增大或事后加回偏置改善效用不构成训练时语义擦除的因果证据。
 - Stage 5A Seed 1 内部 Dev 的 C3 frost 出现相对 ERM 的 DSA 反弹。gaussian_noise 需要区分回吐部分改善与超过 ERM。现有日志支持检查教师资格和路由变化，逐教师蒸馏机制证据不足。
 - 同行可能共享真实类信息或同向损坏绑定，标签偏斜也影响图边和同行集合。最小二乘恢复间接类坐标无法补出真实缺失的直接同行证据。
-- 仍需验证主模型去偏、分类效用保护，以及 C0/C3 和已恢复类别的局部风险。Phase 2B 只筛查一套固定配方和一个训练种子。
+- 两个训练种子内均观察到 M2 相对 M1 的总体改善，真实类别对齐的独立贡献、局部保护和跨分区泛化仍待验证。
 - 内部 Dev 有历史暴露，保持 `HOLD_DEV_PROVENANCE`。源图区间仅描述固定模型的评价样本波动。CINIC-10 与历史 sealed 继续封存。
 - 当前为集中模拟。未来联邦化需定义每折统计量、可靠类别与探针参数交换，另行评估隐私与信任。
 

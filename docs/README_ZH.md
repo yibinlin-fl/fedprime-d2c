@@ -1,6 +1,11 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-12
+Updated: 2026-12-14
+
+## CLE-HFL Phase 3B（exp/tf-saci，CPU 工程验收通过，等待联合评审）
+
+- [科研当前状态](../RESEARCH_CURRENT_STATE.md) · [方法总纲](../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [Phase 3B 冻结协议与 CPU 验收](../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)
+- [机器协议](../experiments/tf_saci/cross_client_phase3b_protocol.json) · [源码锁](../experiments/tf_saci/PHASE3B_SOURCE_LOCK.json) · [测试及资产索引](../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json) · [OpenI 长期规范](experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)
 
 ## CLE-HFL Phase 3A（exp/tf-saci）
 

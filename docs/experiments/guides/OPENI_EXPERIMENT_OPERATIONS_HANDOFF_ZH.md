@@ -1,6 +1,12 @@
 # FedPRIME-D2C：OpenI实验操作与跨窗口完整交接
 
-## 现行操作规则（2026-12-12，优先于下文旧流程）
+## 现行操作规则（2026-12-14，优先于下文旧流程）
+
+### Phase 3B 仅供 CPU 实现审查
+
+[当前方法](../../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [协议和验收](../../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md) · [指纹索引](../../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。历史 Phase 3A 已结束。B3-Graph 入口锁定，未获推送、上传或正式任务授权。未来审批后仅考虑一臂。复用 suying 的 SSA试验训练数据及 CLE-HFL-内部Dev1000、历史 CLE-HFL-Stage5A-Seed1初始化（登记名 `cle-hfl-stage5a-seed1-init`，先核 suying 或 chujiu 的可授权原包及哈希）。已有历史三臂使用本地轻量预测。勿挂 Phase 2B 偏置或旧 Phase 1 B3。
+
+新侧车仅在 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/phase3b_b3_graph_bias.tar.gz`，2,463,127 字节，SHA-256 `5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825`。未上传，无平台 ID。后续按授权复核锁与环境。训练后立即提醒作者将 `tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz` 导出归档。轻量回收目录 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/`。
 
 ### 代码与科研资产分离
 

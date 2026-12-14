@@ -1,10 +1,14 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-12
+Updated: 2026-12-14
+
+## CLE-HFL｜Phase 3B CPU 验收 PASS，等待联合评审
+
+先读[当前状态](../../RESEARCH_CURRENT_STATE.md)、[方法总纲](../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)、[冻结协议及验收](../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。M2 保留为第三章主要候选。历史 Phase 3A 科学 STOP 不变。Protocol v2 仅前瞻使用。正式同行置换 20261214，审计 20261215，50 组仅限 fit。协议 `2d24379`、实现 `c11e57f` 本地提交，23 项通过。D 盘 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/`，[证据索引](../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。尚无 B3 主模型结果。仅等待作者、GPT、Gemini 审查，未批准正式任务。禁止推送、启动 GPU、额外训练、调参或解封。下文为历史快照。
 
 ## CLE-HFL｜Phase 3A Seed 1 技术验收 PASS，科学判定 STOP
 
-三臂 V100S 统一预测 372,000 张次及本地 CPU 2,000 次共享源图 Bootstrap 已验收。C1 Clean 对严格 M0 下降 3.300 pp，触发 Gate A 止损。Gate B 两条路径与 Gate C 通过，无红旗。仅待联合评审，不追加实验。Seed 0 未桥接，维持 HOLD_DEV_PROVENANCE。报告提交 `e85029b`。证据根 `D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/`。跨工作树复用 D 盘资产，每阶段完成或中止更新状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [正式报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [长期规范](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)
+三臂 V100S 统一预测 372,000 张次及本地 CPU 2,000 次共享源图 Bootstrap 已验收。C1 Clean 对严格 M0 下降 3.300 pp，触发 Gate A 止损。Gate B 两条路径与 Gate C 通过，无红旗。原判定已保留。Seed 0 未桥接，维持 HOLD_DEV_PROVENANCE。报告提交 `e85029b`。证据根 `D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/`。跨工作树复用 D 盘资产，每阶段完成或中止更新状态。 [当前状态](../../RESEARCH_CURRENT_STATE.md) · [正式报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) · [长期规范](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)
 
 ## CLE-HFL｜Phase 2B 筛查 PASS，等待联合评审（exp/tf-saci）
 

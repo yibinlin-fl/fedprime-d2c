@@ -1,0 +1,2163 @@
+{
+  "date": "2026-12-14",
+  "scope": "CPU_ONLY_PASS, cloud execution not authorized, no scientific B3 result",
+  "branch": "exp/tf-saci",
+  "source_commit": "c11e57f57813652b2d306724eb96dce2d72905f6",
+  "protocol_commit": "2d24379ee0c1ab6d596d3df336c7bc25ec7e89d1",
+  "sources_LF_sha256": {
+    "experiments/tf_saci/cross_client_phase3b_protocol.json": "4c8014d562ab386bebbceb9e9a558058b81d0a2b0dcde93ee1fa83b2c0f35d2a",
+    "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json": "1127ebe097cba89e6334933bb4d67af80dbb53623d872d5c7c33fe7620233ce8",
+    "scripts/openi_tf_saci_phase3b_entry.py": "86208056eb993c6f10235c3246e73b475bdc2edf6285e106ba9c87df36faf424",
+    "tests/test_cross_client_phase3b.py": "56884ec3d63569ebc39a8bf56b234c9b993d302fd1e41f88ea85ef488c503bfc"
+  },
+  "local_environment": {
+    "python": "3.11.13 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 13:03:15) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.14.1",
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "threadpoolctl": "3.6.0",
+      "pytest": "9.1.1"
+    },
+    "threads": 1,
+    "cuda_visible_devices": "-1"
+  },
+  "archive_pins_verified_raw": {
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate1_pilot_20261125\\tf_saci_gate1_pilot_training_input.tar.gz": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_stage5a_20261208\\tf_saci_stage5a_seed1_initialization.tar.gz": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+    "D:\\ResearchProjects\\FedPRIME-D2C\\phase3a_cloud_eval_20261212\\inputs\\phase3a_internal_dev.tar.gz": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase3a_20261211\\PHASE3A_CPU_PREFLIGHT.json": "94950256a8299f8e841095bf7d371298359b0094e99f4a1740f73384621fa01f",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase3a_20261211\\PHASE3A_TRAINING_ACCEPTANCE.json": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652"
+  },
+  "reference_inputs_raw": {
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\INPUT_FINGERPRINTS.json": "3fcfcada024cb18454ee13ce6c6f4ed86539263e324fe85009327a2bfd5bd9d2",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\CROSS_CLIENT_P1_RESULTS.json": "d7172995bdcb80d1e5fd48c44dd08545ce1bbf64727df899ddf4f1c770307b2a",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\PHASE2A_RAW_PROJECTION_ACCEPTANCE.json": "f164d8b1ec172ae94bec668e3a611a093bedebf2927517e6fe734cb388e29315",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_stage4a_r_20261207\\DATA_MANIFEST.json": "0572de3842ad3101c270fd08a0adf2237ce54baf7b2f9e499b71f398e4bf14fe",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\full_acceptance_20261210\\PHASE2A_INPUT_FINGERPRINTS.json": "b8c1dcdd27810c11d65859474cdb473c082c015aeb7b3e1efb51f5656aa7e939",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\full_acceptance_20261210\\PHASE2A_BIAS_STATISTICS.json": "7d931b64e7b6b029455556dcace0d379da85f5ec74fec561ce98fbe5e943eabc",
+    "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\full_acceptance_20261210\\PHASE2A_CACHE_RECEIPT.json": "18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3"
+  },
+  "fit_inputs": {
+    "0": {
+      "fit_features": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\s0_c0_gamma09.npz",
+      "fit_features_sha256": "d8749937468c638507fe021213a912a266c2705921b8cc1af4656255633d1df0",
+      "original_oof": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate0_verified_20261123\\gamma09_client0_phi_tex.npz",
+      "original_oof_sha256": "aaa12d076b9151701b2b6582d92c28dfb6a5568564da436f76b63570e49b5c07",
+      "fit_and_identifiers": 8501
+    },
+    "1": {
+      "fit_features": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\s0_c1_gamma09.npz",
+      "fit_features_sha256": "74b1391107921071c51fafc41755be269ed97691b460c61125b5bcaafd891c93",
+      "original_oof": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate0_verified_20261123\\gamma09_client1_phi_tex.npz",
+      "original_oof_sha256": "3e485f389d746a84de46251c87114370e2a6651ec167d4e909bc32f65683b004",
+      "fit_and_identifiers": 8500
+    },
+    "2": {
+      "fit_features": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\s0_c2_gamma09.npz",
+      "fit_features_sha256": "7c5d0a18ce51d612f6cb4176ba10019a459f2f486e94c01726fe31cee9a90bcf",
+      "original_oof": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate0_verified_20261123\\gamma09_client2_phi_tex.npz",
+      "original_oof_sha256": "a4025d32e9a2cb7c4746b5660c49104f292ec465e8c7dd57fa063e25c7c930eb",
+      "fit_and_identifiers": 8496
+    },
+    "3": {
+      "fit_features": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_p1_20261210\\s0_c3_gamma09.npz",
+      "fit_features_sha256": "90df5c7ed6294c3e518c975b0339e636e13c3d4b55891c47bce6c6c13648d605",
+      "original_oof": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate0_verified_20261123\\gamma09_client3_phi_tex.npz",
+      "original_oof_sha256": "6d438157e383e3bd4aa5a401005ff35d3432aaec76c2f85d42a4219cd14a6856",
+      "fit_and_identifiers": 8498
+    }
+  },
+  "seed1_replay": {
+    "initial": {
+      "0": "7abec25bdb450527c3fb75471bcef277b579f28706567f91481f5983d3b4048b",
+      "1": "491f80405ae02e1dcf4cd4cb6511cf0cba7c2486f85d2c7b430d5559b06cf943",
+      "2": "e49fbe0a629b4dcef8d5b0a06401e5708b7a9cbd14343a31f5098ecb036fedd2",
+      "3": "8b762890a5aaa0be41a348e9ba70333342637f3b116d421b4bcf32cf060c31d9"
+    },
+    "private_identities": {
+      "rows_sha256": "878a2664121ba80d379e935b4132349478cc3fd2b9f92e602ef96c005e60c980",
+      "first_rows_sha256": "c2b97c7ec9224915e074262c78b6b6eb1151475ffbea80c410dc659bb771d3f9",
+      "first_row_source_label_sha256": "01184727e83ad2ced8fd6db493143775a77fafed46dd183e422bbc7be104b6d9"
+    },
+    "first_private_trace": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+    "public_first_four_batches": [
+      "6e8aed96f22d907b45502050d4fb7e9fc319a5e60a1e6e3e63a57a25dd6a2ca1",
+      "b8911c9f8e429f2e6ac4a1fc28987c703ee0a49f7317297c374b85705f0aac38",
+      "e1b127dc6763b08febc5d24d4a3b4e64bf11b848184f7fb54e8bfbaa08be2575",
+      "f50d2c001e212fb9b8729c0ea03130fa7095b39d5dfb0664125a0314fcdf4510"
+    ],
+    "audit_first_batches": [
+      "\"27a57df6eba32ddf857ac242e145fd008308bec7af001631ea20f93ff6e29bff\"",
+      "\"b2425dc281207bd7b0a13b94e78e2309c8bda6505e661e1a98026c79fda94a63\"",
+      "\"14dc8c10813c4d528ae465f9e08d05003d4f8a94e92ce82eb7ab394711877ce7\"",
+      "\"79c88f0b87326a64f9991ed27cae59a46a7558c0688cc4d5e75960d0d436e0be\""
+    ],
+    "bias_clients_verified": 4
+  },
+  "graph": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "peers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "projection_sha256": "87f49056bfd533102a40d5272eff66f751fdb54b70d7372ac83cfac00f0e446c"
+    },
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "peers": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "projection_sha256": "1697f3eba6d7aa19caf4babe8b79408ede4eb23deddc4d12603acbefad4c0a71"
+    },
+    {
+      "nodes": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "peers": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "projection_sha256": "0c4ff3895d31f01a4c3e6c70197b0ab36cedd906dddbfb884a2169cb25bc0e4a"
+    },
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "peers": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "projection_sha256": "6083c4066415d1ba477186eed7f28cb25128cd8e93b084ee3dac476d16bce681"
+    }
+  ],
+  "formal": {
+    "0": {
+      "0": 4,
+      "1": 9,
+      "2": 6,
+      "3": 7,
+      "4": 8,
+      "6": 2,
+      "7": 0,
+      "8": 3,
+      "9": 1
+    },
+    "1": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 2,
+      "4": 0,
+      "5": 4,
+      "6": 1
+    },
+    "2": {
+      "0": 3,
+      "1": 9,
+      "3": 1,
+      "4": 6,
+      "5": 0,
+      "6": 7,
+      "7": 4,
+      "8": 5,
+      "9": 8
+    },
+    "3": {
+      "0": 7,
+      "1": 2,
+      "2": 6,
+      "3": 1,
+      "4": 3,
+      "5": 4,
+      "6": 0,
+      "7": 5,
+      "8": 9,
+      "9": 8
+    }
+  },
+  "audit_detail": "analysis/FIT_AUDIT.json includes 50 maps, 200 client summaries, per-fold support changes and structural collision counts.",
+  "clients": {
+    "0": {
+      "arms": {
+        "m1": {
+          "n": 8501,
+          "used": 8498,
+          "fallback": 3,
+          "target": 0.9357944673761011,
+          "pre_projection_edge_rms": 1.4253502810768213,
+          "projected_rms": 0.892713446032062,
+          "raw_rms": 0.8925073254421397,
+          "scale": 1.1087094463547125,
+          "feasible": 1.5222768146767458,
+          "final_rms": 0.9357944673761011,
+          "target_error": 0.0,
+          "cap_rows": 593,
+          "cap_fraction": 0.06975649923538407,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.275957200481571e-15,
+          "cycle_rms": 5.621221709358533e-16,
+          "local_rms": 1.4253502810768213,
+          "peer_rms": 0.0,
+          "local_energy": 2.0316234237657733,
+          "peer_energy": 0.0,
+          "edge_n": 280533,
+          "local_residual_cosine": 1.0,
+          "clean_raw_rms": 0.8995498933345702,
+          "clean_final_rms": 0.9496341050126493,
+          "corrupted_raw_rms": 0.8855102899256531,
+          "corrupted_final_rms": 0.921948721742629,
+          "clean_ba": 0.28157551131661884,
+          "clean_support": 4218,
+          "clean_rows": 4220,
+          "paired_win": 0.6536964980544747,
+          "pairs": 257,
+          "unbound": 323
+        },
+        "m2": {
+          "n": 8501,
+          "used": 8498,
+          "fallback": 3,
+          "target": 0.9357944673761011,
+          "pre_projection_edge_rms": 1.0681372361192154,
+          "projected_rms": 0.6620191909318927,
+          "raw_rms": 0.6618939226803924,
+          "scale": 1.5003739721125169,
+          "feasible": 1.5759262668282163,
+          "final_rms": 0.9357944673761008,
+          "target_error": -2.220446049250313e-16,
+          "cap_rows": 459,
+          "cap_fraction": 0.05399364780614045,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.4424906541753444e-15,
+          "cycle_rms": 0.20009664764855528,
+          "local_rms": 1.4253502810768213,
+          "peer_rms": 1.3519028795079227,
+          "local_energy": 2.0316234237657733,
+          "peer_energy": 1.827641395621813,
+          "edge_n": 280533,
+          "local_residual_cosine": 0.44168339597569267,
+          "corr": 0.7064033707977819,
+          "cosine": 0.7053552542226146,
+          "same_sign": 0.7332470689722778,
+          "clean_raw_rms": 0.5631809863028594,
+          "clean_final_rms": 0.8291640670746876,
+          "corrupted_raw_rms": 0.7465327611146062,
+          "corrupted_final_rms": 1.0301591538212258,
+          "clean_ba": 0.06860985839617158,
+          "clean_support": 4218,
+          "clean_rows": 4220,
+          "paired_win": 0.48249027237354086,
+          "pairs": 257,
+          "unbound": 323
+        },
+        "b3_graph": {
+          "n": 8501,
+          "used": 8498,
+          "fallback": 3,
+          "target": 0.9357944673761011,
+          "pre_projection_edge_rms": 1.7757822644796561,
+          "projected_rms": 1.093870012443205,
+          "raw_rms": 1.0936252011986536,
+          "scale": 0.905374016307622,
+          "feasible": 1.5580395616525606,
+          "final_rms": 0.9357944673761011,
+          "target_error": 0.0,
+          "cap_rows": 582,
+          "cap_fraction": 0.06846253381955064,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.220446049250313e-15,
+          "cycle_rms": 0.3251119766502964,
+          "local_rms": 1.4253502810768213,
+          "peer_rms": 1.1338103846269598,
+          "local_energy": 2.0316234237657733,
+          "peer_energy": 1.2855259882879344,
+          "edge_n": 280533,
+          "local_residual_cosine": 0.7703136944892288,
+          "corr": 0.02895240363412968,
+          "cosine": 0.050661808266950714,
+          "same_sign": 0.514156979749263,
+          "clean_raw_rms": 1.137105350266808,
+          "clean_final_rms": 0.9689989468850858,
+          "corrupted_raw_rms": 1.0490022071373315,
+          "corrupted_final_rms": 0.9018674114537725,
+          "clean_ba": 0.2800641121352665,
+          "clean_support": 4218,
+          "clean_rows": 4220,
+          "paired_win": 0.669260700389105,
+          "pairs": 257,
+          "unbound": 323
+        }
+      },
+      "scale_ratio": 0.6034322329871273,
+      "percentiles": {
+        "clean_ba": {
+          "rank": 90.0,
+          "q05_q50_q95": [
+            0.20556017229109388,
+            0.24586361888734742,
+            0.29058149651356
+          ]
+        },
+        "paired_win": {
+          "rank": 95.0,
+          "q05_q50_q95": [
+            0.4608949416342412,
+            0.5778210116731517,
+            0.6675097276264591
+          ]
+        },
+        "scale": {
+          "rank": 70.0,
+          "q05_q50_q95": [
+            0.7915377572608446,
+            0.8506832937505202,
+            0.9716153592177711
+          ]
+        },
+        "raw_rms": {
+          "rank": 28.0,
+          "q05_q50_q95": [
+            1.033029588018898,
+            1.1613937298648787,
+            1.2586578469377905
+          ]
+        },
+        "cap_fraction": {
+          "rank": 58.0,
+          "q05_q50_q95": [
+            0.045047641453946595,
+            0.06640395247617928,
+            0.0931890365839313
+          ]
+        },
+        "cycle_rms": {
+          "rank": 92.0,
+          "q05_q50_q95": [
+            0.24096101129144248,
+            0.27851166084919055,
+            0.33523800462858544
+          ]
+        },
+        "peer_rms": {
+          "rank": 66.0,
+          "q05_q50_q95": [
+            0.9042043606856622,
+            1.0569665372206427,
+            1.189894421078415
+          ]
+        }
+      }
+    },
+    "1": {
+      "arms": {
+        "m1": {
+          "n": 8500,
+          "used": 8500,
+          "fallback": 0,
+          "target": 0.9059964091171802,
+          "pre_projection_edge_rms": 1.7425336733258259,
+          "projected_rms": 0.9557424904022551,
+          "raw_rms": 0.9557424904022551,
+          "scale": 1.116327852786955,
+          "feasible": 1.4252626804730193,
+          "final_rms": 0.9059964091171802,
+          "target_error": 0.0,
+          "cap_rows": 1270,
+          "cap_fraction": 0.14941176470588236,
+          "max_abs": 3.0,
+          "zero_sum_max": 1.7763568394002505e-15,
+          "cycle_rms": 5.526483762019196e-16,
+          "local_rms": 1.7425336733258259,
+          "peer_rms": 0.0,
+          "local_energy": 3.0364236026743963,
+          "peer_energy": 0.0,
+          "edge_n": 170000,
+          "local_residual_cosine": 1.0000000000000002,
+          "clean_raw_rms": 0.8352398533059411,
+          "clean_final_rms": 0.8641432887094144,
+          "corrupted_raw_rms": 1.063194186595812,
+          "corrupted_final_rms": 0.946202865005235,
+          "clean_ba": 0.3919838124130612,
+          "clean_support": 4261,
+          "clean_rows": 4261,
+          "paired_win": 0.6889952153110048,
+          "pairs": 209,
+          "unbound": 247
+        },
+        "m2": {
+          "n": 8500,
+          "used": 8500,
+          "fallback": 0,
+          "target": 0.9059964091171802,
+          "pre_projection_edge_rms": 1.175680821594117,
+          "projected_rms": 0.6265221508652277,
+          "raw_rms": 0.6265221508652277,
+          "scale": 1.728452109318435,
+          "feasible": 1.499069147163798,
+          "final_rms": 0.9059964091171802,
+          "target_error": 0.0,
+          "cap_rows": 889,
+          "cap_fraction": 0.10458823529411765,
+          "max_abs": 3.0,
+          "zero_sum_max": 1.7763568394002505e-15,
+          "cycle_rms": 0.22846137253971185,
+          "local_rms": 1.7425336733258259,
+          "peer_rms": 1.4161878941393735,
+          "local_energy": 3.0364236026743963,
+          "peer_energy": 2.005588151506913,
+          "edge_n": 170000,
+          "local_residual_cosine": 0.5889354056495266,
+          "corr": 0.7553978687405951,
+          "cosine": 0.7415213871631761,
+          "same_sign": 0.7714647058823529,
+          "clean_raw_rms": 0.4505369242389821,
+          "clean_final_rms": 0.7600833751933925,
+          "corrupted_raw_rms": 0.76358379950932,
+          "corrupted_final_rms": 1.032082326760827,
+          "clean_ba": 0.1984550395517191,
+          "clean_support": 4261,
+          "clean_rows": 4261,
+          "paired_win": 0.7129186602870813,
+          "pairs": 209,
+          "unbound": 247
+        },
+        "b3_graph": {
+          "n": 8500,
+          "used": 8500,
+          "fallback": 0,
+          "target": 0.9059964091171802,
+          "pre_projection_edge_rms": 2.021772245066264,
+          "projected_rms": 1.110144798100551,
+          "raw_rms": 1.110144798100551,
+          "scale": 0.9332996305477803,
+          "feasible": 1.4681225102378994,
+          "final_rms": 0.90599640911718,
+          "target_error": -1.1102230246251565e-16,
+          "cap_rows": 1162,
+          "cap_fraction": 0.13670588235294118,
+          "max_abs": 3.0,
+          "zero_sum_max": 1.7763568394002505e-15,
+          "cycle_rms": 0.28759302371294043,
+          "local_rms": 1.7425336733258259,
+          "peer_rms": 1.0807343049240115,
+          "local_energy": 3.0364236026743963,
+          "peer_energy": 1.167986637839586,
+          "edge_n": 170000,
+          "local_residual_cosine": 0.8453008040850483,
+          "corr": 0.031640775966278706,
+          "cosine": 0.03102332251481203,
+          "same_sign": 0.48468235294117645,
+          "clean_raw_rms": 0.9963224709983928,
+          "clean_final_rms": 0.87544521203485,
+          "corrupted_raw_rms": 1.213848765743448,
+          "corrupted_final_rms": 0.9357014100561226,
+          "clean_ba": 0.35838376058292637,
+          "clean_support": 4261,
+          "clean_rows": 4261,
+          "paired_win": 0.6794258373205742,
+          "pairs": 209,
+          "unbound": 247
+        }
+      },
+      "scale_ratio": 0.5399626784659945,
+      "percentiles": {
+        "clean_ba": {
+          "rank": 60.0,
+          "q05_q50_q95": [
+            0.31514507831653005,
+            0.35302017128551144,
+            0.382902114984037
+          ]
+        },
+        "paired_win": {
+          "rank": 63.0,
+          "q05_q50_q95": [
+            0.5980861244019139,
+            0.6602870813397129,
+            0.7442583732057416
+          ]
+        },
+        "scale": {
+          "rank": 62.0,
+          "q05_q50_q95": [
+            0.7751242395018324,
+            0.9140774222731763,
+            1.0470017512133545
+          ]
+        },
+        "raw_rms": {
+          "rank": 34.0,
+          "q05_q50_q95": [
+            1.0185979584897562,
+            1.1469371311330008,
+            1.3344798723971962
+          ]
+        },
+        "cap_fraction": {
+          "rank": 70.0,
+          "q05_q50_q95": [
+            0.11019411764705882,
+            0.12976470588235295,
+            0.16663529411764705
+          ]
+        },
+        "cycle_rms": {
+          "rank": 50.0,
+          "q05_q50_q95": [
+            0.23494210729061016,
+            0.2886591823988992,
+            0.3361913833679443
+          ]
+        },
+        "peer_rms": {
+          "rank": 56.0,
+          "q05_q50_q95": [
+            0.8500816179764092,
+            1.0621184417537748,
+            1.237599161419001
+          ]
+        }
+      }
+    },
+    "2": {
+      "arms": {
+        "m1": {
+          "n": 8496,
+          "used": 8484,
+          "fallback": 12,
+          "target": 1.149502972741574,
+          "pre_projection_edge_rms": 2.11061446551443,
+          "projected_rms": 1.342310855364017,
+          "raw_rms": 1.3418252355366191,
+          "scale": 1.1620728075609121,
+          "feasible": 1.6088946086985485,
+          "final_rms": 1.149502972741574,
+          "target_error": 0.0,
+          "cap_rows": 1809,
+          "cap_fraction": 0.2129237288135593,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.220446049250313e-15,
+          "cycle_rms": 1.095257927953172e-15,
+          "local_rms": 2.11061446551443,
+          "peer_rms": 0.0,
+          "local_energy": 4.454693422038764,
+          "peer_energy": 0.0,
+          "edge_n": 280368,
+          "local_residual_cosine": 1.0,
+          "clean_raw_rms": 0.9544177438158306,
+          "clean_final_rms": 1.0402816883567494,
+          "corrupted_raw_rms": 1.6559710744282374,
+          "corrupted_final_rms": 1.2548118379114817,
+          "clean_ba": 0.32549402677114186,
+          "clean_support": 4362,
+          "clean_rows": 4369,
+          "paired_win": 0.7655502392344498,
+          "pairs": 209,
+          "unbound": 270
+        },
+        "m2": {
+          "n": 8496,
+          "used": 8484,
+          "fallback": 12,
+          "target": 1.149502972741574,
+          "pre_projection_edge_rms": 2.051649828016047,
+          "projected_rms": 1.2892482705660058,
+          "raw_rms": 1.288884171395589,
+          "scale": 1.5863654302455101,
+          "feasible": 1.6617992358491878,
+          "final_rms": 1.1495029727415738,
+          "target_error": -2.220446049250313e-16,
+          "cap_rows": 1722,
+          "cap_fraction": 0.20268361581920905,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.886579864025407e-15,
+          "cycle_rms": 0.18903705654598488,
+          "local_rms": 2.11061446551443,
+          "peer_rms": 1.5138533050471834,
+          "local_energy": 4.454693422038764,
+          "peer_energy": 2.2917518292022803,
+          "edge_n": 280368,
+          "local_residual_cosine": 0.7357797666184382,
+          "corr": 0.4040907436763556,
+          "cosine": 0.3970345289534448,
+          "same_sign": 0.7047915596644411,
+          "clean_raw_rms": 0.62575838867585,
+          "clean_final_rms": 0.9696735966899528,
+          "corrupted_raw_rms": 1.7335862315569015,
+          "corrupted_final_rms": 1.3133140301033925,
+          "clean_ba": 0.09196385631824516,
+          "clean_support": 4362,
+          "clean_rows": 4369,
+          "paired_win": 0.7942583732057417,
+          "pairs": 209,
+          "unbound": 270
+        },
+        "b3_graph": {
+          "n": 8496,
+          "used": 8484,
+          "fallback": 12,
+          "target": 1.149502972741574,
+          "pre_projection_edge_rms": 2.300765635220999,
+          "projected_rms": 1.448481214246582,
+          "raw_rms": 1.4478878547327512,
+          "scale": 1.0077422090116737,
+          "feasible": 1.605317283180159,
+          "final_rms": 1.149502972741574,
+          "target_error": 0.0,
+          "cap_rows": 1924,
+          "cap_fraction": 0.22645951035781545,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.220446049250313e-15,
+          "cycle_rms": 0.29158014724340553,
+          "local_rms": 2.11061446551443,
+          "peer_rms": 1.0905985421519961,
+          "local_energy": 4.454693422038764,
+          "peer_energy": 1.1894051801440595,
+          "edge_n": 280368,
+          "local_residual_cosine": 0.8812560985699094,
+          "corr": 0.07563937732479992,
+          "cosine": 0.0761515029462401,
+          "same_sign": 0.47923443474290933,
+          "clean_raw_rms": 1.191664940291047,
+          "clean_final_rms": 1.086661932301179,
+          "corrupted_raw_rms": 1.677006560665008,
+          "corrupted_final_rms": 1.2124850639325027,
+          "clean_ba": 0.3107268875958076,
+          "clean_support": 4362,
+          "clean_rows": 4369,
+          "paired_win": 0.7511961722488039,
+          "pairs": 209,
+          "unbound": 270
+        }
+      },
+      "scale_ratio": 0.6352522500794239,
+      "percentiles": {
+        "clean_ba": {
+          "rank": 100.0,
+          "q05_q50_q95": [
+            0.24105817070072594,
+            0.2790228349380217,
+            0.30516737548680783
+          ]
+        },
+        "paired_win": {
+          "rank": 77.0,
+          "q05_q50_q95": [
+            0.6215311004784689,
+            0.7057416267942584,
+            0.7751196172248804
+          ]
+        },
+        "scale": {
+          "rank": 46.0,
+          "q05_q50_q95": [
+            0.8664019621165814,
+            1.0129180112063956,
+            1.1543055284526529
+          ]
+        },
+        "raw_rms": {
+          "rank": 16.0,
+          "q05_q50_q95": [
+            1.3415897400183727,
+            1.5610633843726722,
+            1.7592738118458637
+          ]
+        },
+        "cap_fraction": {
+          "rank": 36.0,
+          "q05_q50_q95": [
+            0.1959451506591337,
+            0.2408780602636535,
+            0.29742231638418076
+          ]
+        },
+        "cycle_rms": {
+          "rank": 34.0,
+          "q05_q50_q95": [
+            0.2568380622920652,
+            0.30137357012271054,
+            0.3515402621129468
+          ]
+        },
+        "peer_rms": {
+          "rank": 26.0,
+          "q05_q50_q95": [
+            1.0056152356714247,
+            1.1517018511746397,
+            1.2902183145670074
+          ]
+        }
+      }
+    },
+    "3": {
+      "arms": {
+        "m1": {
+          "n": 8498,
+          "used": 8498,
+          "fallback": 0,
+          "target": 1.1255796181337063,
+          "pre_projection_edge_rms": 2.138636222011701,
+          "projected_rms": 1.4288997436186968,
+          "raw_rms": 1.4288997436186968,
+          "scale": 1.1082580580695325,
+          "feasible": 1.582233431126358,
+          "final_rms": 1.125579618133706,
+          "target_error": -2.220446049250313e-16,
+          "cap_rows": 1857,
+          "cap_fraction": 0.21852200517768886,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.6645352591003757e-15,
+          "cycle_rms": 1.5636581636144581e-15,
+          "local_rms": 2.138636222011701,
+          "peer_rms": 0.0,
+          "local_energy": 4.573764890100481,
+          "peer_energy": 0.0,
+          "edge_n": 322924,
+          "local_residual_cosine": 0.9999999999999999,
+          "clean_raw_rms": 0.8933946184295604,
+          "clean_final_rms": 0.9436420776080995,
+          "corrupted_raw_rms": 1.8014005134795652,
+          "corrupted_final_rms": 1.2771825908488128,
+          "clean_ba": 0.24863514866352196,
+          "clean_support": 4179,
+          "clean_rows": 4179,
+          "paired_win": 0.7027972027972028,
+          "pairs": 286,
+          "unbound": 341
+        },
+        "m2": {
+          "n": 8498,
+          "used": 8498,
+          "fallback": 0,
+          "target": 1.1255796181337063,
+          "pre_projection_edge_rms": 2.0088094296640917,
+          "projected_rms": 1.34645733419178,
+          "raw_rms": 1.34645733419178,
+          "scale": 1.4588361296927155,
+          "feasible": 1.6314519227666262,
+          "final_rms": 1.1255796181337063,
+          "target_error": 0.0,
+          "cap_rows": 1712,
+          "cap_fraction": 0.20145916686279125,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.4424906541753444e-15,
+          "cycle_rms": 0.32508330548969444,
+          "local_rms": 2.138636222011701,
+          "peer_rms": 1.6229765892172778,
+          "local_energy": 4.573764890100481,
+          "peer_energy": 2.634053009147349,
+          "edge_n": 322924,
+          "local_residual_cosine": 0.6953992770800946,
+          "corr": 0.46071196678936405,
+          "cosine": 0.4570069597795755,
+          "same_sign": 0.722077021218615,
+          "clean_raw_rms": 0.580288951633389,
+          "clean_final_rms": 0.8300942545254266,
+          "corrupted_raw_rms": 1.8003633397323777,
+          "corrupted_final_rms": 1.3513218640143771,
+          "clean_ba": 0.05410157129400015,
+          "clean_support": 4179,
+          "clean_rows": 4179,
+          "paired_win": 0.6608391608391608,
+          "pairs": 286,
+          "unbound": 341
+        },
+        "b3_graph": {
+          "n": 8498,
+          "used": 8498,
+          "fallback": 0,
+          "target": 1.1255796181337063,
+          "pre_projection_edge_rms": 2.5361829975989747,
+          "projected_rms": 1.629694872216479,
+          "raw_rms": 1.629694872216479,
+          "scale": 0.9825840060384623,
+          "feasible": 1.5971939715125265,
+          "final_rms": 1.125579618133706,
+          "target_error": -2.220446049250313e-16,
+          "cap_rows": 2024,
+          "cap_fraction": 0.23817368792657095,
+          "max_abs": 3.0,
+          "zero_sum_max": 2.6645352591003757e-15,
+          "cycle_rms": 0.39659419354161546,
+          "local_rms": 2.138636222011701,
+          "peer_rms": 1.2796447075762691,
+          "local_energy": 4.573764890100481,
+          "peer_energy": 1.6374905776279556,
+          "edge_n": 322924,
+          "local_residual_cosine": 0.8636196025710309,
+          "corr": -0.030090593279268534,
+          "cosine": -0.04037146413865276,
+          "same_sign": 0.489489787070642,
+          "clean_raw_rms": 1.1283566809677876,
+          "clean_final_rms": 1.023312231915378,
+          "corrupted_raw_rms": 1.9984497289110357,
+          "corrupted_final_rms": 1.2163747277813366,
+          "clean_ba": 0.22092948172074975,
+          "clean_support": 4179,
+          "clean_rows": 4179,
+          "paired_win": 0.6118881118881119,
+          "pairs": 286,
+          "unbound": 341
+        }
+      },
+      "scale_ratio": 0.6735396704532062,
+      "percentiles": {
+        "clean_ba": {
+          "rank": 60.0,
+          "q05_q50_q95": [
+            0.20093971399093968,
+            0.21907318196336834,
+            0.24766821018776825
+          ]
+        },
+        "paired_win": {
+          "rank": 14.0,
+          "q05_q50_q95": [
+            0.5905594405594405,
+            0.6765734265734266,
+            0.7641608391608391
+          ]
+        },
+        "scale": {
+          "rank": 98.0,
+          "q05_q50_q95": [
+            0.7901566687313585,
+            0.862761626895824,
+            0.9717942499988781
+          ]
+        },
+        "raw_rms": {
+          "rank": 16.0,
+          "q05_q50_q95": [
+            1.530679197011345,
+            1.7591398141406192,
+            1.8903065160428225
+          ]
+        },
+        "cap_fraction": {
+          "rank": 90.0,
+          "q05_q50_q95": [
+            0.18299011532125206,
+            0.20210637797128736,
+            0.25104730524829366
+          ]
+        },
+        "cycle_rms": {
+          "rank": 60.0,
+          "q05_q50_q95": [
+            0.33149417039605583,
+            0.3852516329496105,
+            0.45543383811060867
+          ]
+        },
+        "peer_rms": {
+          "rank": 28.0,
+          "q05_q50_q95": [
+            1.1907571024409245,
+            1.353619042371101,
+            1.5435938578751984
+          ]
+        }
+      }
+    }
+  },
+  "collisions": {
+    "identity_collisions": [
+      {
+        "peer": {
+          "n": 760,
+          "same": 100,
+          "reverse": 55,
+          "rates": [
+            0.13157894736842105,
+            0.07236842105263158
+          ]
+        },
+        "edge": {
+          "n": 330,
+          "same": 100,
+          "reverse": 50,
+          "rates": [
+            0.30303030303030304,
+            0.15151515151515152
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 500,
+          "same": 80,
+          "reverse": 30,
+          "rates": [
+            0.16,
+            0.06
+          ]
+        },
+        "edge": {
+          "n": 200,
+          "same": 80,
+          "reverse": 25,
+          "rates": [
+            0.4,
+            0.125
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 760,
+          "same": 60,
+          "reverse": 55,
+          "rates": [
+            0.07894736842105263,
+            0.07236842105263158
+          ]
+        },
+        "edge": {
+          "n": 330,
+          "same": 60,
+          "reverse": 45,
+          "rates": [
+            0.18181818181818182,
+            0.13636363636363635
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 860,
+          "same": 70,
+          "reverse": 70,
+          "rates": [
+            0.08139534883720931,
+            0.08139534883720931
+          ]
+        },
+        "edge": {
+          "n": 380,
+          "same": 70,
+          "reverse": 65,
+          "rates": [
+            0.18421052631578946,
+            0.17105263157894737
+          ]
+        }
+      }
+    ],
+    "permuted_collisions": [
+      {
+        "peer": {
+          "n": 760,
+          "same": 180,
+          "reverse": 55,
+          "rates": [
+            0.23684210526315788,
+            0.07236842105263158
+          ]
+        },
+        "edge": {
+          "n": 330,
+          "same": 180,
+          "reverse": 55,
+          "rates": [
+            0.5454545454545454,
+            0.16666666666666666
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 500,
+          "same": 50,
+          "reverse": 40,
+          "rates": [
+            0.1,
+            0.08
+          ]
+        },
+        "edge": {
+          "n": 200,
+          "same": 50,
+          "reverse": 35,
+          "rates": [
+            0.25,
+            0.175
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 760,
+          "same": 240,
+          "reverse": 40,
+          "rates": [
+            0.3157894736842105,
+            0.05263157894736842
+          ]
+        },
+        "edge": {
+          "n": 330,
+          "same": 215,
+          "reverse": 40,
+          "rates": [
+            0.6515151515151515,
+            0.12121212121212122
+          ]
+        }
+      },
+      {
+        "peer": {
+          "n": 860,
+          "same": 0,
+          "reverse": 90,
+          "rates": [
+            0.0,
+            0.10465116279069768
+          ]
+        },
+        "edge": {
+          "n": 380,
+          "same": 0,
+          "reverse": 85,
+          "rates": [
+            0.0,
+            0.2236842105263158
+          ]
+        }
+      }
+    ]
+  },
+  "tests": {
+    "passed": 23,
+    "failed": 0,
+    "final_log": "analysis/test_2.log",
+    "earlier_subset": "analysis/test_1.log"
+  },
+  "root": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214",
+  "artifacts": {
+    "analysis/test_1.log": {
+      "bytes": 101,
+      "sha256": "e62759b055f79c5aaf378c76a628776781b3c8496b4ef7c18a22c01f3b850a53"
+    },
+    "analysis/test_2.log": {
+      "bytes": 101,
+      "sha256": "c9f185c3c653d896657f0e0d039907abf4b7dae255c4b7ed1084b8ff069b74fd"
+    },
+    "analysis/FIT_AUDIT.json": {
+      "bytes": 384093,
+      "sha256": "08c7791ca213aeafe813320bb874fe5f35e1fcda9fd3892d94162e879e504df4"
+    },
+    "analysis/preflight/PREFLIGHT.json": {
+      "bytes": 2877,
+      "sha256": "b246353d78e14378c9d0cb065f7d0aaa18db25f436ca7ed050905358a18e38e6"
+    },
+    "analysis/preflight/b3_graph/CPU_ARM.json": {
+      "bytes": 1455,
+      "sha256": "1b775a6f8129a36218522eafea973cfa61e3389abb12c5e5dc7cfdda05e8c288"
+    },
+    "inputs/B3_RECEIPT.json": {
+      "bytes": 921,
+      "sha256": "ade82422386c544c2a807d2c5f29e0e239761166f7992cc8bc56c0ee09a0cca6"
+    },
+    "inputs/phase3b_b3_graph_bias.tar.gz": {
+      "bytes": 2463127,
+      "sha256": "5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825"
+    },
+    "inputs/permutation.json": {
+      "bytes": 235,
+      "sha256": "a19aa7f33efc3992ccc51f982269ef82d0c782444d0ed612fbe3b90adf9f6a9d"
+    },
+    "inputs/b3_graph/client_0.npz": {
+      "bytes": 646549,
+      "sha256": "386df4e22131d0b86934a60231e6bde7118007b2fe124cefab0ab4837a2118a8"
+    },
+    "inputs/b3_graph/client_1.npz": {
+      "bytes": 513539,
+      "sha256": "afc702c23bbf7b0de8e4e1f481c7d3e77e91849d89a3e8a728df7211561ffefd"
+    },
+    "inputs/b3_graph/client_2.npz": {
+      "bytes": 638715,
+      "sha256": "89e61b4f88671a1659a19e433c16ee7ce806d3e7c06b2102f79641621335602a"
+    },
+    "inputs/b3_graph/client_3.npz": {
+      "bytes": 692455,
+      "sha256": "7f06e24f5ae95e109d00bddf556dfd570d7eaaa69e12ce5b5636e29c48fc1960"
+    }
+  },
+  "future_only_not_replayed": {
+    "history_bundle_sha256": "8dabb32b7b856c298fc09cb14a939fb3482ac57c738ab67eaf7cd83d4174c475",
+    "draws_file_sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce"
+  }
+}

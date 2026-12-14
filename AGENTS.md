@@ -247,8 +247,10 @@ directory manually.
 ## OpenI User Handoff
 
 Read RESEARCH_CURRENT_STATE.md first and update it at each stage completion or interruption.
-For the current Seed 1 inference task, follow
-`docs/experiments/current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md`.
+Phase 3A closed with scientific STOP. For the Phase 3B CPU review, read
+`docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md` and
+`docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md`.
+Keep the B3-Graph launch locked pending joint review and author approval.
 Default to one OpenI job per arm. Save protocol checkpoints and the recovery
 archive before GPU inference in the same job. Reuse authorized datasets via
 search and favorites after verifying protocol, files and mounts. Internal Dev

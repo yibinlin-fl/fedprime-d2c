@@ -1,6 +1,6 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-14，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-15，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
 **第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。研究任务转为机制归因、适用边界与泛化。B3-Graph 目前只有 CPU 工程证据。
 
@@ -120,6 +120,12 @@ M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 
 
 后续比较须先核对数据分区、绑定映射、初始化、训练预算、评价源图、视图、选轮与指标定义，再对照本地损失及蒸馏机制，清点增广视图、实际前反向、探针和缓存开销、通信载荷。按相同硬件、软件及计时范围核对训练与评价耗时，禁止用历史耗时之比宣称严格加速。暂不组合 RAHFL 和 M2，不添加实验臂，Phase 3B 协议及优先级不变。
 
-后续优先级依次为 ① Phase 3B 单臂归因审查，② γ=0 无主动绑定的匹配验证，③ 新分区主模型泛化，④ 独立评价与来源隔离，⑤ 代表性通用及联邦鲁棒对照，⑥ 联邦通信与隐私边界，⑦ 第四章鲁棒迁移。以上均为研究计划。当前只等联合评审与作者授权，禁止新增训练、推送或解封数据。
+### 联合终审后的研究边界
+
+[联合实现终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) GO，实质阻断 0 项。仅等待作者对唯一 B3-Graph Seed 1 的明确授权，当前锁为 false，无主模型结果。正式运行须核前向反向与配对、云端 NPZ 实际读取，统计前核四臂共享抽样。唯一准备版本见[版本清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)指定的提交后回执，正式提交尚未确定。[唯一启动卡](../../experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md)
+
+第三章研究轻量跨客户端捷径抑制。去偏可间接改善损坏分类，无法保证补回受损语义。M2 对严格 Seed 1 M0 的 DSA 约降 31.65%，Corrupted +1.378 pp，Clean 与 Mixed 区间跨零。C1 Clean −3.3 pp 的 STOP 不变。M2 相对 M1 在四端都将偏置能量从 Clean 向 Corrupted 倾斜，B3 方向相反。总 RMS 匹配不能推出梯度匹配。低于均匀参考的 Clean BA 仍可能来自过减或类别反向。仅凭这些 fit 现象不能建立主模型因果机制。
+
+[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)保存作者四问、完整数值与三层比较。先取得 3B 正式结果。γ=0 安全性、不同 γ 针对性、RAHFL/AugHFL 强基线、等计算成本、跨分区与独立评价、通信隐私及第四章均待另议，当前不执行。
 
 [当前证据链](../../../RESEARCH_CURRENT_STATE.md) · [Phase 1](CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A](CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 3B 冻结判据](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)

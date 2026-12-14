@@ -1,0 +1,150 @@
+{
+  "branch": "exp/tf-saci",
+  "status": "PREPARATION_ONLY",
+  "protocol_commit": "2d24379ee0c1ab6d596d3df336c7bc25ec7e89d1",
+  "implementation_commit": "c11e57f57813652b2d306724eb96dce2d72905f6",
+  "original_research_handoff_commit": "ca1e437c7ff1c7200462ec9092f8487915f684a5",
+  "preparation_commit": null,
+  "preparation_commit_source": {
+    "receipt": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_PREPARATION_RECEIPT.json",
+    "field": "preparation_commit",
+    "git_fallback": "git log -1 --diff-filter=A --format=%H -- deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json"
+  },
+  "formal_execution_commit": null,
+  "execution_receipt_after_authorization": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_EXECUTION_RECEIPT.json",
+  "execution_fields": [
+    "execution_commit",
+    "source_lock_lf_sha256",
+    "launch_authorized",
+    "preparation_commit"
+  ],
+  "remote_before_preparation": {
+    "ref": "origin/exp/tf-saci",
+    "tip": "f36887edb6a061bb2648cfab667541debda8faed",
+    "pushed": false
+  },
+  "protocol_path": "experiments/tf_saci/cross_client_phase3b_protocol.json",
+  "protocol_lf_sha256": "4c8014d562ab386bebbceb9e9a558058b81d0a2b0dcde93ee1fa83b2c0f35d2a",
+  "source_lock_path": "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json",
+  "source_lock_lf_sha256": "1127ebe097cba89e6334933bb4d67af80dbb53623d872d5c7c33fe7620233ce8",
+  "launch_authorized": false,
+  "locked_sources": {
+    "count": 366,
+    "reference": "c11e57f57813652b2d306724eb96dce2d72905f6:experiments/tf_saci/PHASE3B_SOURCE_LOCK.json#/files",
+    "sha256_of_compact_sorted_utf8_json": "5d7e66c55d75598f35e3895f7d81d5a0e3718c2fa3754f59db4bd87b58160046"
+  },
+  "command_entry": "scripts/openi_tf_saci_phase3b_entry.py",
+  "permutation_sha256": "a19aa7f33efc3992ccc51f982269ef82d0c782444d0ed612fbe3b90adf9f6a9d",
+  "b3_archive_sha256": "5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825",
+  "mounts": [
+    {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz",
+      "bytes": 376349019,
+      "sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351"
+    },
+    {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_stage5a_20261208/tf_saci_stage5a_seed1_initialization.tar.gz",
+      "bytes": 89897296,
+      "sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/phase3b_b3_graph_bias.tar.gz",
+      "bytes": 2463127,
+      "sha256": "5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/inputs/phase3a_internal_dev.tar.gz",
+      "bytes": 80937382,
+      "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb"
+    }
+  ],
+  "evidence": {
+    "PHASE3A_CPU_PREFLIGHT.json": {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_cross_client_phase3a_20261211/PHASE3A_CPU_PREFLIGHT.json",
+      "bytes": 8061,
+      "sha256": "94950256a8299f8e841095bf7d371298359b0094e99f4a1740f73384621fa01f"
+    },
+    "PHASE3A_TRAINING_ACCEPTANCE.json": {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_cross_client_phase3a_20261211/PHASE3A_TRAINING_ACCEPTANCE.json",
+      "bytes": 34895,
+      "sha256": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652"
+    },
+    "client_0.npz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/b3_graph/client_0.npz",
+      "bytes": 646549,
+      "sha256": "386df4e22131d0b86934a60231e6bde7118007b2fe124cefab0ab4837a2118a8"
+    },
+    "client_1.npz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/b3_graph/client_1.npz",
+      "bytes": 513539,
+      "sha256": "afc702c23bbf7b0de8e4e1f481c7d3e77e91849d89a3e8a728df7211561ffefd"
+    },
+    "client_2.npz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/b3_graph/client_2.npz",
+      "bytes": 638715,
+      "sha256": "89e61b4f88671a1659a19e433c16ee7ce806d3e7c06b2102f79641621335602a"
+    },
+    "client_3.npz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/b3_graph/client_3.npz",
+      "bytes": 692455,
+      "sha256": "7f06e24f5ae95e109d00bddf556dfd570d7eaaa69e12ce5b5636e29c48fc1960"
+    },
+    "permutation.json": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/permutation.json",
+      "bytes": 235,
+      "sha256": "a19aa7f33efc3992ccc51f982269ef82d0c782444d0ed612fbe3b90adf9f6a9d"
+    },
+    "B3_RECEIPT.json": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/B3_RECEIPT.json",
+      "bytes": 921,
+      "sha256": "ade82422386c544c2a807d2c5f29e0e239761166f7992cc8bc56c0ee09a0cca6"
+    },
+    "PHASE3A_SOURCE_BOOTSTRAP_DRAWS.npz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/analysis_seed1/stats/PHASE3A_SOURCE_BOOTSTRAP_DRAWS.npz",
+      "bytes": 1472217,
+      "sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce"
+    },
+    "phase3a_dev_formal_predictions.tar.gz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/returns/formal/phase3a_dev_formal_predictions.tar.gz",
+      "bytes": 6805818,
+      "sha256": "8dabb32b7b856c298fc09cb14a939fb3482ac57c738ab67eaf7cd83d4174c475"
+    }
+  },
+  "training_pairing": {
+    "LOADED_INITIALIZATION.json": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097",
+    "local_batch_trace.jsonl": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+    "exposure_trace.jsonl": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+    "public_trace.jsonl": "be1db5e5fc5f9795ec0bc1fa737b6c9ae2d84bed75e7ba7ccf56940dca5cf9f3",
+    "phase2a_private_backward.jsonl": "07ac00fe7784a1efa76a46e1b12cd500c35f5ab4eecccc5d36e0190b20d60bc8",
+    "audit_trace_c0.jsonl": "55d192b020583c0176f8686684baa640c1ddbcb6cf5af38ba806038574778b90",
+    "audit_trace_c1.jsonl": "7842ce8ca7a0bd03fc9ddc9a1602b71d063bdc9062462fc906238ee0d924e563",
+    "audit_trace_c2.jsonl": "f5b910263576550dc503d9ad5ba8c28936eacec272a86c8b96500964d6448004",
+    "audit_trace_c3.jsonl": "0c3428d9410945f18bb234c186d7a15bf7324f03eec826e34ab2e16db17032dd"
+  },
+  "dev_manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+  "dev_provenance": "HOLD_DEV_PROVENANCE",
+  "environment_except_uuid": {
+    "gpu_name": "Tesla V100S-PCIE-32GB",
+    "gpu_memory": 34072559616,
+    "compute_capability": [
+      7,
+      0
+    ],
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "python": "3.10.13",
+    "os": "22.04",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "pillow": "10.1.0",
+    "nvidia_driver": "570.124.06",
+    "python_packages_sha256": "aca50a5f59707843128e6b292bd7025e80f23ec149b39b6e6cf7a3cec589192b"
+  },
+  "cpu_dispatch": {
+    "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/phase3b_cpu_dispatch.py",
+    "sha256": "59074047ab8d809c4c79624eb38b136c847b9e18c0c8cf1b68ce4dcac8072cd8",
+    "executed": false
+  }
+}

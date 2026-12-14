@@ -253,3 +253,27 @@ $env:TEMP = $env:TMP = "$d/tmp"
 正式批准后才可解除授权锁并记录新锁指纹。默认作者自行提交。训练后立即提醒导出 recovery，任务下载按 30 天管理，导出期限单独核实。轻量回收至同实验 `returns/`，前缀 `tf_saci_phase3b_b3_graph_s1_`，收 predictions.tar.gz、TRAIN.log、STATUS.json、INFER.json 或异常 HOLD.json。未经授权不重新提交。
 
 当前保留 HOLD_DEV_PROVENANCE。禁止开启 Seed 2、γ=0 训练、M0/M1/M2 重训、调 λ 或追加模块。继续封存 CINIC-10 与历史 sealed。保留 main、原论文与原科研资产。新窗口先读[当前状态](../../../RESEARCH_CURRENT_STATE.md)、[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)和本报告，再按需核原始索引。
+
+<a id="joint-go"></a>
+## 10. 2026-12-15 联合实现终审记录
+
+以上为 2026-12-14 CPU 验收时点的原始记录。依据作者转达的 GPT 完整 ZIP 审查与 Gemini 独立终审，GPT 早期 CONDITIONAL_GO 更新为 **联合 GO**。必须修复的实质性源码或协议阻断为 **0 项**。本次仅登记结论，未重跑 23 项测试或 50 组审计。
+
+|审查项|联合结论|
+|---|---|
+|B3 数学构造与控制变量|PASS|
+|五折 OOF、共享坐标、数据隔离|PASS|
+|类别置换、可靠图与投影|PASS|
+|RMS 匹配、方向保持限幅、缓存身份|PASS|
+|生产训练调用链接入（源码）|PASS|
+|冻结源码身份及配对合同|PASS|
+|云端入口及训练、推理隔离|PASS|
+|双路径、弱对照红旗、消极证据与四态裁决|PASS|
+
+仍需取得以下运行证据。无需独立预实验或首批插桩。
+
+1. CPU 回放的主模型前向为 0。唯一正式任务须以真实训练轨迹、计算量、优化器执行和模型产物验收。若无首批参数变化的独立记录，不宣称已取得该凭证。
+2. 本机 NumPy 2.1.3 已在 allow_pickle=False 下读取 4 份 NPZ 共 48 个数组，均无 object。云端 NumPy 1.26.1 仍须在 Round 0 前实际加载并通过 verify_cache。异常即停。仅凭 RUN_STARTED.json 不能证明加载成功。
+3. paired_results 不强制调用 paired_weights。预测返回后由 CPU 流程显式串联 paired_weights → score / stratified_dsa → paired_results，保存共享重数、调用指纹及配对回执。此项须在科学裁决前通过。
+
+GO 仅确认具备实现条件。尚无 B3 主模型结果、机制归因或作者 GPU 授权。保留 Phase 3A STOP、Phase 2B SCREENING_PASS、全部历史 HOLD/STOP 与 HOLD_DEV_PROVENANCE。[研究定位](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [唯一启动卡](../../experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)

@@ -1,8 +1,10 @@
 # FedPRIME-D2C：OpenI实验操作与跨窗口完整交接
 
-## 现行操作规则（2026-12-14，优先于下文旧流程）
+## 现行操作规则（2026-12-15，优先于下文旧流程）
 
-### Phase 3B 仅供 CPU 实现审查
+### Phase 3B 联合实现终审 GO，尚未授权
+
+仅按[唯一正式准备卡](../current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md)执行后续准备。[版本清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)绑定提交后回执的 preparation_commit。授权后需另行记录唯一执行提交及新锁 SHA-256。当前禁止解锁、推送、上传和运行。唯一新增 B3-Graph，训练与第 40 轮推理同任务，配对失败立即停。
 
 [当前方法](../../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [协议和验收](../../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md) · [指纹索引](../../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。历史 Phase 3A 已结束。B3-Graph 入口锁定，未获推送、上传或正式任务授权。未来审批后仅考虑一臂。复用 suying 的 SSA试验训练数据及 CLE-HFL-内部Dev1000、历史 CLE-HFL-Stage5A-Seed1初始化（登记名 `cle-hfl-stage5a-seed1-init`，先核 suying 或 chujiu 的可授权原包及哈希）。已有历史三臂使用本地轻量预测。勿挂 Phase 2B 偏置或旧 Phase 1 B3。
 

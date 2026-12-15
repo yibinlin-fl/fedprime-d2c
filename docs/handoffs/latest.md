@@ -1,12 +1,18 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-15
+Updated: 2026-12-16
+
+## 第三章收敛 V1.0｜CPU 核查完成，待提案评审
+
+[综合报告](../research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md) · [证据索引](../../deliverables/cle_hfl_m2_convergence_20261216/EVIDENCE_INDEX.json) · D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/。3B 归档 99e3f3e，联合评审关闭追加置换。所有原判定保留。C3 存过减迹象，未证明机制。
+
+下一步仅审议先复用 S0 的 RAHFL 与 M2 权重统一评价，再视需要申请 S1 RAHFL。同训练输入不等于同评价源图，AugHFL 末轮权重未在本机定位。优先验证性能与成本，禁止自动训练、推理、推送或解封。
 
 ## CLE-HFL｜Phase 3B 技术 PASS，科学 INCONCLUSIVE_HOLD
 
 先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[正式结果](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)及[机器索引](../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json)。执行版 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。保留 08dfeed 原技术 HOLD，补回两包后已验收 12 份权重、九项配对轨迹和 124,000 张次预测。D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/ 下见 accepted/ACCEPTANCE.json、formal_stats/PHASE3B_RESULTS.json。
 
-M2−B3 DSA −.022616、Clean +3.450 pp、Mixed +3.229 pp。两路径通过，但 B3 相对 M0 的两项汇总效用触发弱对照。保留 3A STOP、HOLD_DEV_PROVENANCE。仅等待联合评审，不重训、推送或解封。优先复用 chujiu 私有 CLE-HFL-归因B3，见[云端索引](../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。
+M2−B3 DSA −.022616、Clean +3.450 pp、Mixed +3.229 pp。两路径通过，但 B3 相对 M0 的两项汇总效用触发弱对照。保留 3A STOP、HOLD_DEV_PROVENANCE。已联合评审，不重训、推送或解封。优先复用 chujiu 私有 CLE-HFL-归因B3，见[云端索引](../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。
 
 [长期定位与投稿规范](../research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [方法总纲](../research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [三部分启动卡](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)。完整强基线与机制比较分开，后续选择等待作者、GPT 与 Gemini 联合决策。以下均为历史快照。
 

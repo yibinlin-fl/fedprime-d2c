@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-15，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-16，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -14,17 +14,17 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**Phase 3B B3-Graph Seed 1 技术 PASS，科学裁决 INCONCLUSIVE_HOLD。** 补件消除了原 TECHNICAL_HOLD。M2−B3 的 DSA −.022616 [−.024296, −.020950]、Clean +3.450 pp、Mixed +3.229 pp，两条正向路径均通过。但 B3−M0 Clean −3.300 pp、Mixed −2.465 pp 均触发弱对照，真实类别对齐的独立贡献仍未确定。当前只等待作者、GPT 和 Gemini 联合评审，不启动实验。
+**Phase 3B B3-Graph Seed 1 技术 PASS，科学裁决 INCONCLUSIVE_HOLD。** 补件消除了原 TECHNICAL_HOLD。M2−B3 的 DSA −.022616 [−.024296, −.020950]、Clean +3.450 pp、Mixed +3.229 pp，两条正向路径均通过。但 B3−M0 Clean −3.300 pp、Mixed −2.465 pp 均触发弱对照，真实类别对齐的独立贡献仍未确定。作者、GPT 与 Gemini 已联合评审，保留原判，关闭 B3 追加归因训练。禁止追加置换种子、B4/B5、针对 C1 调参或外推单次置换。
 
-[3B 正式结果与归因限制](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [正式证据索引](deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂云端归档](deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。准备 `0017ccc6b892e8a57a499e9ce4b530500dbf9d5e`，执行 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。原 HOLD 归档 08dfeed 完整保留。当前本地结果提交见 D 盘 analysis/accepted/RESULT_ARCHIVE_VERSION.json。
+[3B 正式结果与归因限制](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [正式证据索引](deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂云端归档](deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。准备 `0017ccc6b892e8a57a499e9ce4b530500dbf9d5e`，执行 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。原 HOLD 归档 08dfeed 完整保留。3B 结果版本 99e3f3eb9361a2d6da7773ec3aee8e3bb3861ee4，回执见 D 盘 analysis/accepted/RESULT_ARCHIVE_VERSION.json。
 
 新 GPT 窗口负责科研决策建议、数学分析、方法设计与结果审查，旧窗口仅存档。Gemini 独立批判性评审。Codex 在原窗口及工作树执行已批准的工程、取证与统计。作者负责最终科研裁决、GPU 授权和亲自提交 OpenI。每次正式结束或异常中止更新本文件、latest、结果报告与本地版本。
 
-新窗口最小阅读顺序为本文件 → [当前方法总纲](docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) → [Phase 3B 协议及 CPU 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。交接导航见 [latest](docs/handoffs/latest.md) 和[文档索引](docs/README_ZH.md)。检查实现时再读[机器协议](experiments/tf_saci/cross_client_phase3b_protocol.json)、[证据索引](deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)和[源码锁](experiments/tf_saci/PHASE3B_SOURCE_LOCK.json)。
+新窗口最小阅读顺序为本文件 → [当前方法总纲](docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) → [第三章收敛核查](docs/research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md)。追溯实现可读 [Phase 3B 协议及 CPU 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。交接导航见 [latest](docs/handoffs/latest.md) 和[文档索引](docs/README_ZH.md)。检查实现时再读[机器协议](experiments/tf_saci/cross_client_phase3b_protocol.json)、[证据索引](deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)和[源码锁](experiments/tf_saci/PHASE3B_SOURCE_LOCK.json)。
 
-### 新增科研关注 · RAHFL 与 AugHFL 强基线
+### 第三章收敛 V1.0 · 只评审最小强基线提案
 
-下表摘自 [Axis II 历史回收报告](docs/research/status/CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md)和 [Phase 2B 内部 Dev 报告](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)。两份报告的完整实验可比性待核，Seed 0 数值仅作描述性并列。
+下表摘自 [Axis II 历史回收报告](docs/research/status/CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md)和 [Phase 2B 内部 Dev 报告](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md)。已核私有训练输入和分区，评价文件与采样口径不匹配。Seed 0 数值仅作描述性并列。
 
 | 方法 | DSA ↓ | Clean % | Corrupted % | Mixed % |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,9 +34,13 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 M2 相对 M1 已有 DSA 降低和分类效用改善证据。相对历史 PEW+BER，M2 的分类效用更高，DSA 仍更高。尚未证明 M2 优于 RAHFL 或 AugHFL。M2 沿用 AsymHFL-val 联邦蒸馏，未启用 RAHFL 的 AugMix、JSD、DCL。针对局部损坏捷径的跨端残差机制以及可能较小的额外计算和通信负担值得核验。
 
-后续须核对评价样本与指标口径、训练配对、计算量、实际耗时和机制差异。历史时长不能直接换算严格加速比。暂不组合 RAHFL 与 M2，不增实验臂。先审议 Phase 3B 弱对照及局部风险，后续安全性、针对性、强基线、效率及泛化由作者与联合评审决定。
+[零 GPU 核查与提案](docs/research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md) · [证据清单](deliverables/cle_hfl_m2_convergence_20261216/EVIDENCE_INDEX.json)。三种偏置各有 33,980 个有效样本。M2 相对 M1 在四端降低 Clean 真类 margin，C3 净均值 −.039。不能从 RMS 和排名判断实际梯度或语义反转。C1 原 STOP 保留。
 
-[投稿与最小充分证据规范](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)按 RQ1–RQ5 组织证据。新增实验先答七问，优先复用及只读 CPU，区分必要、条件和可选。强基线、γ 针对性、四种成本对比、条件性 R+M2 与三条论文路线均为储备。
+旧 S0 训练输入 18/18 同哈希，完整配对轨迹缺失。RAHFL 末轮四权重在本机，AugHFL 仅有轻量包，云端留存未知。核心训练计算代理 M2 S1 885.68、R S0 4,388.41、Aug S0 2,373.82 TFLOP。M2 与 B3 预算相同仍有约 45% 计时差，缺冷启动、同步 GPU 和真实传输计量。
+
+优先 B 性能与成本，保留 A 独立性能，暂缓 C 互补。先评审 S0 旧权重统一推理筛查，若需严格 S1 再考虑一条 RAHFL 同轮和预算内双对照。30% 核心节约、效用与 DSA 保护等均为讨论值。无性能、成本及互补价值则停止 M2。尚未授权任何新训练、同评、γ=0、外部确认或第四章工程。
+
+[投稿与最小充分证据规范](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)按 RQ1–RQ5 组织证据。新增实验先答七问，优先复用及只读 CPU，区分必要、条件和可选。当前只审议强基线与成本提案。γ 针对性与条件性互补仍为储备。
 
 ### Phase 3B 任务与回收
 

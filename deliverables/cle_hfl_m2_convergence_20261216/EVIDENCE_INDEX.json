@@ -1,0 +1,221 @@
+{
+  "as_of": "2026-12-16",
+  "base_commit": "99e3f3eb9361a2d6da7773ec3aee8e3bb3861ee4",
+  "axis2_code": "0323f1b4bce13c8f0ff94d142ae2b63cc86098f5",
+  "branch": "exp/tf-saci",
+  "scope": "CPU only. No training, inference, sealed evaluation or new scientific gate.",
+  "prior": "Phase 3B technical PASS, INCONCLUSIVE_HOLD. Attribution branch closed.",
+  "review": "Route B first. Protocol proposal only. No GPU authorized.",
+  "script_note": "D: executed scripts in A/B/C order. Tracked combined reproduction has separate output, syntax and static checks only. Hashes for Git files use LF.",
+  "report_and_replay": [
+    {
+      "path": "docs/research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md",
+      "bytes": 33048,
+      "sha256": "36325aa6830209c778d1020f5b547d2da03bd81d969a25869ad16514c001fef7"
+    },
+    {
+      "path": "deliverables/cle_hfl_m2_convergence_20261216/reproduce_cpu.py",
+      "bytes": 21812,
+      "sha256": "d9402f974c19fc6a1197addd11ae0214bb5f72f74cf757ab4e14b35ff590cf2f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/FIT_MARGIN.json",
+      "bytes": 37781,
+      "sha256": "52f8015eb2224b03058e3d4114095857a0d17bcbd393bf2d2afa05941dfcdc64"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/STRONG_BASELINES.json",
+      "bytes": 53457,
+      "sha256": "6c75ae3232844cd8245323f11bdefbbd5d071993ffdd0bc22c8f45642ef9f6b7"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/COST_LEDGER.json",
+      "bytes": 21512,
+      "sha256": "35c03250c6dab67d05e7c71d0ba109950da9a67467b90358933b06e05119fbb8"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/PROPOSAL.json",
+      "bytes": 1600,
+      "sha256": "29e56f04e0071844cdf9e5c985e49e6ef606ba2697d0d3642e25bdaa613eae70"
+    }
+  ],
+  "used_scripts": [
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/convergence_cpu.py",
+      "bytes": 7756,
+      "sha256": "de0c7110dbbf8af2424984472f9baff315bb9f7919eb8094db49bc9e87d45b0a"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/baseline_cpu.py",
+      "bytes": 10948,
+      "sha256": "d8b6bd87f9ef7923e32d267129ff63fe66e3138fd8b2078640304a051d5ff230"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/cost_cpu.py",
+      "bytes": 5178,
+      "sha256": "ef87ff8014828077f46c9c03a6d9c6d0838aec088fd063210aad6c78b260cd5b"
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_cross_client_phase2a_20261210/PHASE2A_RAW_PROJECTION_ACCEPTANCE.json",
+      "bytes": 113819,
+      "sha256": "f164d8b1ec172ae94bec668e3a611a093bedebf2927517e6fe734cb388e29315"
+    },
+    {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_cross_client_phase2a_20261210/full_acceptance_20261210/PHASE2A_INPUT_FINGERPRINTS.json",
+      "bytes": 5764,
+      "sha256": "b8c1dcdd27810c11d65859474cdb473c082c015aeb7b3e1efb51f5656aa7e939"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_EXECUTION_RECEIPT.json",
+      "bytes": 3783,
+      "sha256": "75c797601cabb42bf10c71aed1d66e9315647de3f61f8b07f84e5486637df29f"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/ACCEPTANCE.json",
+      "bytes": 25201,
+      "sha256": "a17a8db18fb4d818dbb6f08fcfc8678d8c1f2ac928afbf933af361af12b16e33"
+    },
+    {
+      "path": "experiments/tf_saci/STAGE5A_PROTOCOL.json",
+      "bytes": 1020,
+      "sha256": "d5286e9ee7f714fcc9ba2df6312adb89d5c8710e6971dc6206f8287d8b345f84"
+    },
+    {
+      "path": "docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE2_RESULTS_2026_12_02_ZH.md",
+      "bytes": 11142,
+      "sha256": "f1fa5291ae769b0582c814680a6aa060edce028cd3f306aa59c0228dec759b8b"
+    },
+    {
+      "path": "docs/research/status/CLE_HFL_RECONSTRUCTION_STAGE4A_DIAGNOSIS_ZH.md",
+      "bytes": 24507,
+      "sha256": "f296fea5fbf17aac5af979cddc4f7c5b319c9b7eb5aa09d9ee0e3363bf66441c"
+    },
+    {
+      "path": "docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md",
+      "bytes": 16298,
+      "sha256": "2151fed96a114908cb0cde81b64f023ebc6a1e2ce1663a9c323652414038a25f"
+    },
+    {
+      "path": "docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md",
+      "bytes": 27538,
+      "sha256": "86f5b05af8f0de9ef16eb99f358ff7b32899b9d3e6c6c2fa2055e6b63803498a"
+    },
+    {
+      "path": "docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md",
+      "bytes": 25996,
+      "sha256": "37806b8c4f61ed4051ab4b0468d88077870d04eebdb8bcc843c7aac33437492b"
+    },
+    {
+      "path": "docs\\research\\status\\CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md",
+      "bytes": 4460,
+      "sha256": "8a396f89aa5229de5deb7d6771fb7a87dd7072413680c37e6935ebf3ad584a0f"
+    },
+    {
+      "path": "docs\\research\\status\\CLE_AXIS2_AUGHFL_FORMAL_2026_11_08_ZH.md",
+      "bytes": 3593,
+      "sha256": "49ccaa98fc6b3f0e0dc59e4c6db97bea54e63922777b42872837e1c5d6c63487"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\cle_v2_moderate_alpha10_rho05\\cle_hfl_v2_moderate_alpha10_rho05_map2_seed0_split0\\manifest.json",
+      "bytes": 40383,
+      "sha256": "7255cd082055c9ca7135df1f26634765a2baf6d36d9559970e1b09ef5ee6db02"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_gate1_pilot_20261125\\training_input\\TRAINING_INPUT.json",
+      "bytes": 2808,
+      "sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase3a_20261211\\PHASE3A_TRAINING_ACCEPTANCE.json",
+      "bytes": 34895,
+      "sha256": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2b_20261211\\PHASE2B_TRAINING_ACCEPTANCE.json",
+      "bytes": 27005,
+      "sha256": "681ef4d689b8cc5231ba2976a3762c3be76ef5364a8aa5ad235a29ba0f60cc30"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2b_20261211\\internal_dev_recovered\\PHASE2B_DEV_RESULTS.json",
+      "bytes": 944293,
+      "sha256": "352e775468e27c93ae7cb064e7159b2ce42a53fa8691b43607a5662e9b16a665"
+    },
+    {
+      "path": "D:\\ResearchProjects\\FedPRIME-D2C\\phase3b_20261214\\analysis\\formal_stats\\PHASE3B_RESULTS.json",
+      "bytes": 543059,
+      "sha256": "d08b692cc54eb063bc56e70d43f53bec412925ab3446882cbf2983c1bcc03e8c"
+    },
+    {
+      "path": "D:\\ResearchProjects\\FedPRIME-D2C\\phase3b_20261214\\analysis\\FIT_AUDIT.json",
+      "bytes": 384093,
+      "sha256": "08c7791ca213aeafe813320bb874fe5f35e1fcda9fd3892d94162e879e504df4"
+    },
+    {
+      "path": "D:\\ResearchProjects\\FedPRIME-D2C\\phase3b_20261214\\inputs\\B3_RECEIPT.json",
+      "bytes": 921,
+      "sha256": "ade82422386c544c2a807d2c5f29e0e239761166f7992cc8bc56c0ee09a0cca6"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\full_acceptance_20261210\\PHASE2A_CACHE_RECEIPT.json",
+      "bytes": 2607,
+      "sha256": "18d562deb08ed3ead225019c4297c40db203418ca702e831bb0dbfa19d1a2ea3"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\tf_saci_cross_client_phase2a_20261210\\full_acceptance_20261210\\PHASE2A_BIAS_STATISTICS.json",
+      "bytes": 191924,
+      "sha256": "7d931b64e7b6b029455556dcace0d379da85f5ec74fec561ce98fbe5e943eabc"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\RAHFL.pdf",
+      "bytes": 1684249,
+      "sha256": "5dd38136ba7f06843f63091b6acd2ae9325efcf81a9d133d6d6fb6b9c5d3c2db"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\local_runs\\reference_sources\\AugHFL\\HHF\\AugHFL.py",
+      "bytes": 15139,
+      "sha256": "714fed10b343c1b76a3470d9275ac6c83a67d2c6103851ae9decf3fda3a1c867"
+    },
+    {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\RAHFL-master\\HHF\\RAHFL.py",
+      "bytes": 16763,
+      "sha256": "4de50434246f67053c63118c0c518032e6f9ff06155e84eb20a013a7adb80a9f"
+    }
+  ],
+  "archives": {
+    "rahfl": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\main_axis2_rahfl_formal_s0_20261104\\cle_v2_moderate_rahfl_fidelity_formal_recovery_outputs.tar.gz",
+      "bytes": 277205826,
+      "sha256": "820bfdb53343781528cd67a81b98b1924e9a541bb580eaec2701731ff0dc7c17"
+    },
+    "aughfl": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\main_axis2_aughfl_formal_s0_20261104\\cle_v2_moderate_aughfl_fidelity_formal_outputs.tar.gz",
+      "bytes": 2385020,
+      "sha256": "90cc037260cdba5ef11ae5a2f0d9bc05486afd2428a4a08fa799dc8c8624db9a"
+    },
+    "m2s0": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\tf_saci_cross_client_phase2b_20261211\\m2\\tf_saci_phase2b_m2_s0_recovery_outputs.tar.gz",
+      "bytes": 272446583,
+      "sha256": "17c571e875d0a151373e12fec853c16629bf5f1d54710b205511c6290bad3cdb"
+    },
+    "m0s1": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\tf_saci_cross_client_phase3a_20261211\\m0\\tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+      "bytes": 272419477,
+      "sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251"
+    },
+    "m1s1": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\tf_saci_cross_client_phase3a_20261211\\m1\\tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz",
+      "bytes": 272404858,
+      "sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526"
+    },
+    "m2s1": {
+      "path": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\tf_saci_cross_client_phase3a_20261211\\m2\\tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz",
+      "bytes": 272406173,
+      "sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f"
+    }
+  },
+  "more": "STRONG_BASELINES.json -> training, common_input, dev, code. FIT_MARGIN.json -> client -> arms -> cache. COST_LEDGER.json -> arms -> clients."
+}

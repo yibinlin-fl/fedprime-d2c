@@ -1,10 +1,14 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-15
+Updated: 2026-12-16
+
+## 第三章收敛 V1.0（exp/tf-saci）
+
+- [M2 偏置、强基线、成本及最小提案](research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md) · [机器证据](../deliverables/cle_hfl_m2_convergence_20261216/EVIDENCE_INDEX.json) · [CPU 复算脚本](../deliverables/cle_hfl_m2_convergence_20261216/reproduce_cpu.py)。仅供评审，未授权新实验。
 
 ## CLE-HFL Phase 3B（exp/tf-saci，技术 PASS，科学 INCONCLUSIVE_HOLD）
 
-- [B3 正式结果与补证记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [机器证据索引](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂 Recovery 云端索引](../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。正向两路径通过，B3 触发弱对照红旗，等待联合评审。
+- [B3 正式结果与补证记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [机器证据索引](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂 Recovery 云端索引](../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。正向两路径通过，B3 触发弱对照红旗，联合评审决定停止追加归因训练。
 
 - [M2 科研定位与后续验证](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [联合终审记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [历史 B3-Graph 准备卡](experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)
 

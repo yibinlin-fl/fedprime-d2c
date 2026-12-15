@@ -1,8 +1,8 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-15，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-16，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
-**第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。研究任务转为机制归因、适用边界与泛化。B3-Graph 补验通过，科学归因 INCONCLUSIVE_HOLD。
+**第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。联合评审关闭 B3 追加归因，研究重点转向强基线竞争力、成本、安全和泛化。B3-Graph 补验通过，科学归因 INCONCLUSIVE_HOLD。
 
 ## 一、场景、指标与两章分工
 
@@ -118,7 +118,7 @@ Gate 0 的同源损坏 OOF BA 从 25.97% 到 56.14%，Clean 仍可预测类别�
 
 M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 DCL 本地模块。其潜在优势在于以跨端残差针对局部损坏捷径，并可能以较小的额外计算和通信负担实现干预。第四节的通信估算不能证明相对强基线的实测成本优势。
 
-后续比较须先核对数据分区、绑定映射、初始化、训练预算、评价源图、视图、选轮与指标定义，再对照本地损失及蒸馏机制，清点增广视图、实际前反向、探针和缓存开销、通信载荷。按相同硬件、软件及计时范围核对训练与评价耗时，禁止用历史耗时之比宣称严格加速。暂不组合 RAHFL 和 M2，不添加实验臂，Phase 3B 协议及优先级不变。
+[收敛核查](CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md)已核两代 Seed 0 的 18 件训练输入一致。历史评价图像和标签文件不同，旧完整随机流不足。RAHFL 末轮权重可供统一推理筛查，AugHFL 本地仅有轻量证据。M2 的核心计算估算更低，实际完整成本优势尚待验证。新增 FP64 探针交换情景约 150,480 B，第四节 FP32 估算仍保留。
 
 ### 联合终审后的研究边界
 
@@ -126,6 +126,6 @@ M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 
 
 第三章研究轻量跨客户端捷径抑制。去偏可间接改善损坏分类，无法保证补回受损语义。M2 对严格 Seed 1 M0 的 DSA 约降 31.65%，Corrupted +1.378 pp，Clean 与 Mixed 区间跨零。C1 Clean −3.3 pp 的 STOP 不变。M2 相对 M1 在四端都将偏置能量从 Clean 向 Corrupted 倾斜，B3 方向相反。总 RMS 匹配不能推出梯度匹配。低于均匀参考的 Clean BA 仍可能来自过减或类别反向。仅凭这些 fit 现象不能建立主模型因果机制。
 
-[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)保存作者四问、完整数值与三层比较。下一步只评审 3B 结果。按 RQ1–RQ5 选择最小充分证据，三条论文路线均待评审。γ=0 安全性、不同 γ 针对性、RAHFL/AugHFL 强基线、等计算成本、跨分区与独立评价、通信隐私及第四章均待另议，当前不执行。
+[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)保存作者四问、完整数值与三层比较。最后一次可靠支持内复核中，M2 四端 Clean 平均真类 margin 均低于 M1，仅 C3 均值与中位数均为负。不能推出真实训练梯度。下一步只评审性能与成本路线 B 的最小提案，保留性能路线 A、暂缓互补路线 C。γ=0 安全性、不同 γ 针对性、RAHFL/AugHFL 强基线、等计算成本、跨分区与独立评价、通信隐私及第四章均待另议，当前不执行。
 
 [当前证据链](../../../RESEARCH_CURRENT_STATE.md) · [Phase 1](CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A](CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 3B 冻结判据](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)

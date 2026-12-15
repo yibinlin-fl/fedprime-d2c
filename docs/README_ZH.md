@@ -2,9 +2,11 @@
 
 Updated: 2026-12-15
 
-## CLE-HFL Phase 3B（exp/tf-saci，联合实现终审 GO，等待作者授权）
+## CLE-HFL Phase 3B（exp/tf-saci，任务结束，TECHNICAL_HOLD）
 
-- [M2 科研定位与后续验证](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [联合终审记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [唯一 B3-Graph 正式准备卡](experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)
+- [B3 正式回收与缺件记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [机器证据索引](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂 Recovery 云端索引](../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。先补原始预测及权重验收凭证，暂不裁决。
+
+- [M2 科研定位与后续验证](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [联合终审记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [历史 B3-Graph 准备卡](experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)
 
 - [科研当前状态](../RESEARCH_CURRENT_STATE.md) · [方法总纲](../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [Phase 3B 冻结协议与 CPU 验收](../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)
 - [机器协议](../experiments/tf_saci/cross_client_phase3b_protocol.json) · [源码锁](../experiments/tf_saci/PHASE3B_SOURCE_LOCK.json) · [测试及资产索引](../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json) · [OpenI 长期规范](experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)

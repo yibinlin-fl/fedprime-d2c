@@ -14,9 +14,9 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**Phase 3B CPU 工程 PASS，GPT/Gemini 联合实现终审 GO，必须修复的阻断 0 项。** M2 为第三章主要候选。唯一下一步是作者决定是否授权 B3-Graph Seed 1 一条正式任务，复用 3A 的 M0/M1/M2。B3 主模型未训练，归因未判定。未授权解锁、推送、上传或提交。3A STOP 原样保留，不针对 C1 的 .3 pp 超线修补，不调 λ 或加模块。
+**Phase 3B B3-Graph Seed 1 已执行，技术验收 TECHNICAL_HOLD，尚无四臂科学结论。** 正式任务只获批一次。40 轮日志、实际计数和九项配对指纹吻合。当前唯一优先事项是补回原任务预测与 12 份权重完整性凭证，不重训、不重推理。Phase 3A STOP 保留。
 
-[长期定位与验证计划](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [终审记录](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [唯一启动卡](docs/experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)。唯一准备版本由 D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_PREPARATION_RECEIPT.json 的 preparation_commit 标识。正式执行提交未定，严禁按移动分支直接运行。
+[3B 验收与补证要求](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [正式证据索引](deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂云端归档](deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。准备 `0017ccc6b892e8a57a499e9ce4b530500dbf9d5e`，执行 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。后续归档提交仅用于追溯，见 D 盘 analysis/v2_acceptance/RESULT_ARCHIVE_VERSION.json。
 
 新 GPT 窗口负责科研决策建议、数学分析、方法设计与结果审查，旧窗口仅存档。Gemini 独立批判性评审。Codex 在原窗口及工作树执行已批准的工程、取证与统计。作者负责最终科研裁决、GPU 授权和亲自提交 OpenI。每次正式结束或异常中止更新本文件、latest、结果报告与本地版本。
 
@@ -34,14 +34,16 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 M2 相对 M1 已有 DSA 降低和分类效用改善证据。相对历史 PEW+BER，M2 的分类效用更高，DSA 仍更高。尚未证明 M2 优于 RAHFL 或 AugHFL。M2 沿用 AsymHFL-val 联邦蒸馏，未启用 RAHFL 的 AugMix、JSD、DCL。针对局部损坏捷径的跨端残差机制以及可能较小的额外计算和通信负担值得核验。
 
-后续须核对评价样本与指标口径、训练配对、计算量、实际耗时和机制差异。历史时长不能直接换算严格加速比。暂不组合 RAHFL 与 M2，不增实验臂。先取得 Phase 3B 结果，后续安全性、针对性、强基线、效率及泛化由作者与联合评审决定。
+后续须核对评价样本与指标口径、训练配对、计算量、实际耗时和机制差异。历史时长不能直接换算严格加速比。暂不组合 RAHFL 与 M2，不增实验臂。先补 Phase 3B 技术证据，后续安全性、针对性、强基线、效率及泛化由作者与联合评审决定。
 
-### Phase 3B 正式准备
+[投稿与最小充分证据规范](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)按 RQ1–RQ5 组织证据。新增实验先答七问，优先复用及只读 CPU，区分必要、条件和可选。强基线、γ 针对性、四种成本对比、条件性 R+M2 与三条论文路线均为储备。
 
-- 尚缺真实 B3 主模型执行与配对、云端 NumPy 1.26.1 的 Round 0 前实际缓存读取、预测后四臂同一重数矩阵凭证。前两项在唯一正式任务中核验，第三项在 CPU 裁决前核验，无独立预实验。
+### Phase 3B 任务与回收
+
+- 实测 V100S，NumPy 1.26.1 的冻结训练路径读取四份偏置，四端加载后初始化、私有首批及全曝光、公共、反向及四端 audit 共九项 SHA 与 3A 一致。私有曝光 655,360，反向 10,240。前向私有/公共/路由/其他为 10,240/1,280/960/0。至最终上传前 7,765.949 秒。INFER 为 pending_cpu。未独立核验推理环境、124,000 张次、终点及 Recovery 内容。
 - fit 偏置相对 M1 的 Clean / Corrupted RMS 在 M2 四端均下降 / 上升，在 B3 四端均上升 / 下降。低 Clean BA 或涉及反向语义和过减，不能直接推断梯度或语义学习。即使支持归因也仅限指定场景的一次置换。
 
-- `exp/tf-saci` 从 `02f029e` 先提交协议 `2d24379`，再提交实现 `c11e57f57813652b2d306724eb96dce2d72905f6`。原交接 `ca1e437c7ff1c7200462ec9092f8487915f684a5` 保留。仅本地，未推送。保留原工作树中 Stage 5A 启动卡、OpenI 规范和 latest 的三个无关差异。
+- `exp/tf-saci` 从 `02f029e` 先提交协议 `2d24379`，再提交实现 `c11e57f57813652b2d306724eb96dce2d72905f6`。原交接 `ca1e437c7ff1c7200462ec9092f8487915f684a5` 保留。原执行提交已正常推送，本次报告仅本地。保留原工作树中 Stage 5A 启动卡、OpenI 规范和 latest 的三个无关差异。
 - 只在原 M2 边的同行端置换类别，保留本端、图、投影和 PoE。五折固定一张同行表。NumPy 2.1.3 PCG64 正式 20261214、独立审计 20261215。原映射 SHA-256 `a19aa7f33efc3992ccc51f982269ef82d0c782444d0ed612fbe3b90adf9f6a9d`。
 
 | 同行 | 可靠类（升序） | 对应 π 值 | 节点 / 边 | 有效 / fit | 纯 CE | a B3/M2 |
@@ -52,10 +54,10 @@ M2 相对 M1 已有 DSA 降低和分类效用改善证据。相对历史 PEW+BER
 | C3 | 0 1 2 3 4 5 6 7 8 9 | 7 2 6 1 3 4 0 5 9 8 | 10 / 38 | 8498 / 8498 | 0 | 0.6735 |
 
 - 身份置换精确复现历史边差、投影和最终偏置。五折 20 图、33,980/33,995 支持、15 行 CE 回退及 A2 目标 RMS 通过。四端 B3 Clean BA 为 28.01%、35.84%、31.07%、22.09%，Unbound 同源 win 为 66.93%、67.94%、75.12%、61.19%。C2 BA 高于 50 组，C3 a 在 P98。禁止重抽。离线结果不能确定主模型归因。
-- 最终 23 项测试通过，0 失败。复用 3A 初始化、655,360 个采样位置、160 个私有增广首批、公共前 4 批和各端 audit 首批，CPU 核验一致。正式预算、GPU、训练与推理回执待验，无已知 CPU 阻断。未重训三臂、未执行真实模型推理、未读 Dev 结果选方案。
-- 协议与锁按 LF 计算 SHA-256，分别为 `4c8014d562ab386bebbceb9e9a558058b81d0a2b0dcde93ee1fa83b2c0f35d2a`、`1127ebe097cba89e6334933bb4d67af80dbb53623d872d5c7c33fe7620233ce8`。入口 `scripts/openi_tf_saci_phase3b_entry.py`，锁中 `launch_authorized=false`。须等作者另行明确授权，届时仅改授权字段、单独提交并绑定新锁指纹。
-- D 盘根 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/`。仅新侧车 `inputs/phase3b_b3_graph_bias.tar.gz`，2,463,127 字节，SHA-256 `5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825`，未上传。另有 `inputs/B3_RECEIPT.json`、`analysis/FIT_AUDIT.json`、`analysis/preflight/PREFLIGHT.json`、`analysis/test_2.log` 和未来轻量回收目录 `returns/`。
-- 拟复用 suying 的原 SSA试验训练数据、已授权的 CLE-HFL-Stage5A-Seed1初始化和 suying 的 CLE-HFL-内部Dev1000。禁用旧 B3 和 Phase 2B 偏置侧车。历史三臂云端归档及本地预测见第 9 节和[操作规范](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)。先核权限和期限。拟用 V100S 单任务训练及终点评价，M2 参考 3.9041 小时，上限 6 小时。当前消耗 0 GPU 小时。
+- 启动前 23 项 CPU 测试已通过，本次未重复。3A 历史预测与抽样原件 SHA-256 及冻结 Dev 三视图源图映射已核，本轮未运行四臂 Bootstrap。
+- 协议 LF SHA-256 `4c8014d562ab386bebbceb9e9a558058b81d0a2b0dcde93ee1fa83b2c0f35d2a`。仅授权版本把 launch_authorized 改为 true，执行锁 `e1a2ec02326aace1407cae38dbf3e18ebc1929a3259ced050de69f66a5971d44`。入口 `scripts/openi_tf_saci_phase3b_entry.py`。锁仍保留历史值，不构成再次执行许可。
+- `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/` 下见 PHASE3B_EXECUTION_RECEIPT.json、analysis/v2_acceptance/PHASE3B_TECHNICAL_ACCEPTANCE.json、analysis/FIT_AUDIT.json。returns 内 STATUS、INFER、TRAIN.log 已到，另一个文件为输入偏置。缺 `tf_saci_phase3b_b3_graph_s1_predictions.tar.gz`。
+- 作者确认 chujiu 已私有导出 CLE-HFL-归因B3 / cle-p3b-b3-graph-s1-export，原任务 tf-saci-phase3b-b3-graph-s1。原包哈希来自 STATUS，独立导出校验、实际 ID、权限实测和期限待核。优先取与 12 份指纹绑定的结构、有限性、严格加载及原包验收凭证，若无再单次取原 Recovery 在 D 盘只读核验。
 - Protocol v2 仅向前适用。Tier 1 强绑定严格 M0 对照看 ΔDSA≤−.010、上界<0、汇总 Clean/Mixed≥−1 pp，M1 看双路径。Tier 2 区分严重效用失败和去偏不足。Tier 3 强制披露尾部和局部风险。不得重判 3A。
 - 3B 主比较 M2−B3，配对 2,000 次、seed 20261201。先技术 HOLD，再看双路径、B3 对 M0 的质量红旗、反向收益及对 M1 的必要性挑战。正向且对照合格、无冲突才支持归因。冲突或正向遇弱对照则未决，独立消极证据削弱归因。细则仅按冻结报告第 7 节。不可将不显著解释为等效。
 - 不启动 γ=0、Seed 2、其他候选或新分区，不推送、不动 main，不访问 CINIC-10 和历史 sealed。保持 HOLD_DEV_PROVENANCE。其他研究路线见方法总纲，均未授权。
@@ -83,7 +85,7 @@ Phase 3A 科学评审已结束。上列历史结果不因 Protocol v2 改写。
 
 - `C:/Users/asus/Desktop/FedPRIME-D2C/` 仅新增源码、Git 与 Worktree、论文、协议、记忆、轻量报告和索引。固定资产根 `D:/ResearchProjects/FedPRIME-D2C/`，跨 Worktree 用绝对路径共享数据、备份、上传包、回收、预测、Bootstrap、中间文件、解压缓存和大日志。每实验独立目录，发卡前先建回收目录并在聊天给绝对路径。不得重复复制、提交大文件或自行迁移历史资产。
 - 每臂在同一个 OpenI 任务内先训练，保存协议 checkpoint 与 recovery，再做冻结 GPU 推理。已有训练集与固定 Dev 经授权搜索、收藏、挂载并验版本，避免重复上传。Dev 只评价，禁止参与训练、教师路由、调参或选轮。默认仅在 D 盘回收预测、日志、STATUS 及必要回执，本地 CPU 统计。不再开发本地散热监控。
-- 任务结果下载文件仅保留 30 天。训练结束立即提醒作者用「导出结果至数据集」归档完整 recovery，给账号、任务名、文件、建议中英文名与复用方式，已含 checkpoint 不重复导出。归档期限另核，不强制本地双备份。仅遇持续失败、过期风险、政策变化、访问或完整性问题或作者明确要求时考虑 D 盘备份。
+- 每账号每任务预给输入、训练、Recovery 归档三张完整表。先核同身份归档，需新建时在数据集管理先建空目标，再回已完成任务导出，核实际文件、权限、指纹和期限。归档期限另核，不强制本地双备份。仅遇持续失败、过期风险、政策变化、访问或完整性问题或作者明确要求时考虑 D 盘备份。
 - 按[操作规范及云端索引](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)记录实际证据。阶段结束或异常中止立即原位更新本文件的版本、状态、证据、阻断点和授权边界。
 
 ## 3. 方法机制与历史指标
@@ -100,7 +102,7 @@ Phase 3A 科学评审已结束。上列历史结果不因 Protocol v2 改写。
 | A9 Mean-Match | 同 A8 的 MixStyle，四端统一用 A8 曝光加权平均 λ。 |
 | M1 | 使用共享标准化坐标、共同类别支持图与统一后处理的单端 SSA 偏置，固定 PoE。 |
 | M2 | 同支持图、投影和尺度控制，边分数扣除真实同行等权平均 margin，固定 PoE。 |
-| B3-Graph | 在 M2 的同行端按固定双射替换类别列，机制归因负对照，未训练。 |
+| B3-Graph | 在 M2 的同行端按固定双射替换类别列。已训练，负对照资格与归因待证。 |
 
 ### 已完成的内部 Dev 历史结果
 

@@ -2,7 +2,7 @@
 
 更新于 2026-12-15，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
-**第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。研究任务转为机制归因、适用边界与泛化。B3-Graph 目前只有 CPU 工程证据。
+**第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。研究任务转为机制归因、适用边界与泛化。B3-Graph 训练已结束，正式科学归因待验。
 
 ## 一、场景、指标与两章分工
 
@@ -104,7 +104,7 @@ Gate 0 的同源损坏 OOF BA 从 25.97% 到 56.14%，Clean 仍可预测类别�
 - [Phase 2B Seed 0](CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) 为 SCREENING_PASS。M2−M1 的 DSA −.006807，Clean +2.000、Mixed +1.978 pp，WCCA −3.750、CFG +8.150 pp。C1 DSA 上升，C3 狗类 Clean 59%→33%，frost 改善与 shot_noise、snow 反弹并存。
 - [Phase 3A Seed 1](CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md) 技术 PASS、科学 STOP。M2−M1 的 DSA −.013063，Clean +1.850、Mixed +1.433 pp，WCCA +5.250、CFG +2.050 pp。M2−M0 的 DSA −.053039。C1 Clean 45.3% 对 48.6%，唯一止损项。C1 的 M1 为 45.1%，无法把全部损失归因于同行。C0 相对 M1 的 DSA 上升 .007668、Mixed 下降 2.027 pp。
 - 两次 M2 对 M1 的总体改善方向一致，尾部及逐端风险不稳定。Seed 0 使用本地 RTX 3050 评价，Seed 1 使用统一 V100S。未做历史桥接，不精确汇总。共享源图区间不刻画训练随机性。HOLD_DEV_PROVENANCE 仍在，不能宣称独立确认。
-- 待验证假说为真实对齐比打乱对齐能更好地保护分类效用或去偏。B3 的 fit 证据已归档，正式主模型结果缺失。若 B3 严重退化，不能将总优势全部归于真实同行的积极作用。Protocol v2 仅向前适用，保留 Phase 1 HOLD 和 A6/A8 STOP。
+- 待验证假说为真实对齐比打乱对齐能更好地保护分类效用或去偏。B3 的 fit 证据已归档，已有训练证据，四臂统计尚未执行。若 B3 严重退化，不能将总优势全部归于真实同行的积极作用。Protocol v2 仅向前适用，保留 Phase 1 HOLD 和 A6/A8 STOP。
 
 ### 强基线的证据边界
 
@@ -122,10 +122,10 @@ M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 
 
 ### 联合终审后的研究边界
 
-[联合实现终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) GO，实质阻断 0 项。仅等待作者对唯一 B3-Graph Seed 1 的明确授权，当前锁为 false，无主模型结果。正式运行须核前向反向与配对、云端 NPZ 实际读取，统计前核四臂共享抽样。唯一准备版本见[版本清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)指定的提交后回执，正式提交尚未确定。[唯一启动卡](../../experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md)
+[联合实现终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) GO 后，唯一 B3 任务已获授权并运行。执行版 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。训练日志和九项配对哈希符合预期，预测原包及十二份检查点验收缺证。见[技术 HOLD 记录](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)。无四臂科学结论，不追加任务。
 
 第三章研究轻量跨客户端捷径抑制。去偏可间接改善损坏分类，无法保证补回受损语义。M2 对严格 Seed 1 M0 的 DSA 约降 31.65%，Corrupted +1.378 pp，Clean 与 Mixed 区间跨零。C1 Clean −3.3 pp 的 STOP 不变。M2 相对 M1 在四端都将偏置能量从 Clean 向 Corrupted 倾斜，B3 方向相反。总 RMS 匹配不能推出梯度匹配。低于均匀参考的 Clean BA 仍可能来自过减或类别反向。仅凭这些 fit 现象不能建立主模型因果机制。
 
-[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)保存作者四问、完整数值与三层比较。先取得 3B 正式结果。γ=0 安全性、不同 γ 针对性、RAHFL/AugHFL 强基线、等计算成本、跨分区与独立评价、通信隐私及第四章均待另议，当前不执行。
+[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)保存作者四问、完整数值与三层比较。先补齐 3B 原件与权重证据。按 RQ1–RQ5 选择最小充分证据，三条论文路线均待评审。γ=0 安全性、不同 γ 针对性、RAHFL/AugHFL 强基线、等计算成本、跨分区与独立评价、通信隐私及第四章均待另议，当前不执行。
 
 [当前证据链](../../../RESEARCH_CURRENT_STATE.md) · [Phase 1](CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A](CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 3B 冻结判据](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)

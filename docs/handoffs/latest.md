@@ -2,15 +2,13 @@
 
 Updated: 2026-12-15
 
-## CLE-HFL｜Phase 3B 联合实现终审 GO，等待作者授权
+## CLE-HFL｜Phase 3B 训练已结束，TECHNICAL_HOLD
 
-实质性源码或协议阻断 0 项。仅准备 B3-Graph Seed 1，复用 Phase 3A 三臂。GPU 锁 false，未推送、上传或创建任务。无 B3 训练或归因实证。正式运行闭环 NPZ、主模型与配对，回传后 CPU 闭环四臂共享 Bootstrap。历史 STOP/HOLD 与 HOLD_DEV_PROVENANCE 不变。
+先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[3B 验收报告](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)、[证据索引](../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json)。唯一执行版 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。40 轮、计算回执、九项指纹符合预期。无科学裁决，3A STOP 和 HOLD_DEV_PROVENANCE 保留。
 
-[定位备忘录](../research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [终审](../research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [唯一启动卡](../experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)。准备提交只认清单指定的独立回执 preparation_commit。正式执行 SHA 待授权单独提交后绑定。新 GPT 负责研究分析，Gemini 独立审查，Codex 留在原工作树，作者最终决策及提交。
+仅补原任务 tf-saci-phase3b-b3-graph-s1 证据。D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/ 中的偏置包是输入，缺 predictions.tar.gz 及十二份权重严格加载、有限性与 Recovery 完整性证明。作者已确认 chujiu 私有导出 CLE-HFL-归因B3，优先复用，见[云端索引](../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。必要条件未通过前不跑统计，不把 HOLD 回执传给 dispatcher。不得再次启动、调参、推送或解封。
 
-**新增关注，当前优先级不变。** [Axis II](../research/status/CLE_AXIS2_RAHFL_RECOVERY_2026_11_08_ZH.md) 的 RAHFL-fidelity、AugHFL-fidelity 与 [Phase 2B M2](../research/status/CLE_HFL_CROSS_CLIENT_PHASE2B_RESULTS_ZH.md) 的 Seed 0 DSA 依次为 .074984、.084157、.116156，Mixed 为 48.251%、47.154%、46.507%。完整表见当前状态。跨报告仅作描述，M2 对 M1 有去偏及效用改善，对历史 PEW+BER 有效用改善，尚未证明优于两条强基线。M2 沿用 AsymHFL-val，未启用 AugMix、JSD、DCL。后续须核对可比性、机制、训练计算量、实际耗时及通信负担，不能从历史时长推算严格加速比。暂不组合 RAHFL 与 M2，不增臂，不改 Phase 3B 冻结协议。
-
-先读[当前状态](../../RESEARCH_CURRENT_STATE.md)、[方法总纲](../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)、[冻结协议及验收](../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。M2 保留为第三章主要候选。历史 Phase 3A 科学 STOP 不变。Protocol v2 仅前瞻使用。正式同行置换 20261214，审计 20261215，50 组仅限 fit。协议 `2d24379`、实现 `c11e57f` 本地提交，23 项通过。D 盘 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/`，[证据索引](../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。尚无 B3 主模型结果。原科研交接为 ca1e437，联合审查已结束。仅待作者明确批准。禁止推送、启动 GPU、额外训练、调参或解封。下文为历史快照。
+[长期定位与投稿规范](../research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [方法总纲](../research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [三部分启动卡](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)。完整强基线与机制比较分开，后续选择等待作者、GPT 与 Gemini 联合决策。以下均为历史快照。
 
 ## CLE-HFL｜Phase 3A Seed 1 技术验收 PASS，科学判定 STOP
 

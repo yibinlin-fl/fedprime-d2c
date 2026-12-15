@@ -369,7 +369,7 @@
     "scripts/verify_rahfl_coupling_phase_a.py": "54f23b956f6f2d1ab5a5ef9238570ae4dccd72a76367deb6b89a2c5d408f17e3",
     "tests/test_cross_client_phase3b.py": "56884ec3d63569ebc39a8bf56b234c9b993d302fd1e41f88ea85ef488c503bfc"
   },
-  "launch_authorized": false,
+  "launch_authorized": true,
   "phase": "phase3b",
   "protocol_commit": "2d24379"
 }

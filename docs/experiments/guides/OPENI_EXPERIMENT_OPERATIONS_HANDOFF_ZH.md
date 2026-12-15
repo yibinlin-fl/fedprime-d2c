@@ -52,10 +52,10 @@ Phase 3A 三臂训练先于新工作流完成。作者已将指定 recovery 分�
 | yundan / M0 ERM | tf-saci-phase3a-m0-s1 | CLE-HFL-复验M0 / cle-p3a-m0-s1-export | tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz | 272419477 | `20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251` |
 | suying / M1 单端 SSA | tf-saci-phase3a-m1-s1 | CLE-HFL-复验M1 / cle-p3a-m1-s1-export | tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz | 272404858 | `afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526` |
 | chujiu / M2 跨端残差 | tf-saci-phase3a-m2-s1 | CLE-HFL-复验M2 / cle-p3a-m2-s1-export | tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz | 272406173 | `c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f` |
-| chujiu / B3-Graph 私有 | tf-saci-phase3b-b3-graph-s1 | CLE-HFL-归因B3 / cle-p3b-b3-graph-s1-export | tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz | 待确认 | 任务侧 `c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168` |
+| chujiu / B3-Graph 私有 | tf-saci-phase3b-b3-graph-s1 | CLE-HFL-归因B3 / cle-p3b-b3-graph-s1-export | tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz | 272404630（本地原包） | 已核原包 `c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168` |
 | suying / 固定 Dev | 上传，非训练任务 | CLE-HFL-内部Dev1000 / cle-hfl-internal-dev1000 | phase3a_internal_dev.tar.gz | 80937382 | `f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb` |
 
-- [四臂机器索引](../../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。B3 由作者确认已导出，STATUS 为任务侧原包哈希，导出副本的大小、独立哈希、实际 ID、版本、链接、时间、期限、跨账号权限与挂载仍待确认。复用优先取该私有归档，不重复训练。3A 的文件身份由历史统一推理回执支持，当前权限与期限仍须另核。
+- [四臂机器索引](../../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。B3 由作者确认已导出。本次补回原包与任务侧 STATUS 哈希一致，来源页面未指定。导出副本的大小、独立哈希、实际 ID、版本、链接、时间、期限、跨账号权限与挂载仍待确认。复用优先取该私有归档，不重复训练。3A 的文件身份由历史统一推理回执支持，当前权限与期限仍须另核。
 - [推理任务](../current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) `chujiu / tf-saci-p3a-dev-formal`（卡名，任务 ID 待核），入口 `f23b1f5`，代码参考 `f36887e`。作者确认 M0、M1 已通过搜索收藏，M2 自有。V100S 日志与回执证明四份对应字节可读，跨账号复用成功。回执未包含平台资源 ID 或 Dev 收藏操作记录。12 份终点验收通过，见[科研报告](../../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)。
 - suying 的 M1 曾多次导出失败，作者删除失败空数据集、重建并再次导出后成功。原因未确认。再遇此情况先查状态与文件，作者确认确为空且批准后再尝试重建，仍失败再考虑下载上传。禁止擅删资源。
 

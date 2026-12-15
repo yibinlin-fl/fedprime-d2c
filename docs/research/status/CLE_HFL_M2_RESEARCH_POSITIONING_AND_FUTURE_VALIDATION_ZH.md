@@ -1,6 +1,6 @@
 # M2 的研究定位、强基线与后续验证
 
-2026-12-15 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。后续研究顺序须在 B3 正式结果返回后重议。
+2026-12-15 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。[B3 正式结果](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)因弱对照判为 INCONCLUSIVE_HOLD，RQ3 的独立归因未解决。后续顺序交联合评审。
 
 ## 作者的四个问题
 

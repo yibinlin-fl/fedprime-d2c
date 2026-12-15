@@ -2,9 +2,9 @@
 
 Updated: 2026-12-15
 
-## CLE-HFL Phase 3B（exp/tf-saci，任务结束，TECHNICAL_HOLD）
+## CLE-HFL Phase 3B（exp/tf-saci，技术 PASS，科学 INCONCLUSIVE_HOLD）
 
-- [B3 正式回收与缺件记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [机器证据索引](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂 Recovery 云端索引](../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。先补原始预测及权重验收凭证，暂不裁决。
+- [B3 正式结果与补证记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md) · [机器证据索引](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_EVIDENCE_INDEX.json) · [四臂 Recovery 云端索引](../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。正向两路径通过，B3 触发弱对照红旗，等待联合评审。
 
 - [M2 科研定位与后续验证](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [联合终审记录](research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go) · [历史 B3-Graph 准备卡](experiments/current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md) · [版本清单](../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)
 

@@ -93,7 +93,7 @@
       "source_sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168",
       "archived_file_sha256": "待确认",
       "archive_bytes": "待确认",
-      "evidence": "作者确认私有导出完成。STATUS 给出原包 SHA-256，尚无独立导出副本校验。",
+      "evidence": "作者确认已导出。已独立核对补回的 Recovery 与任务 STATUS 同哈希，并检查包内全部成员。云端私有导出副本的实际访问和独立哈希仍待确认。",
       "visibility": "私有",
       "access": "chujiu 自有，其他账号先获私有授权。实际读取待核。",
       "task_id": "待确认",
@@ -106,7 +106,15 @@
       "category": "计算机视觉",
       "application": "图像分类",
       "license_field": "留空",
-      "description": "CLE-HFL Phase 3B B3-Graph Seed 1 正式实验恢复归档，保存第20、30、40轮四端模型权重及训练恢复证据，用于后续科研复核和模型复用。"
+      "description": "CLE-HFL Phase 3B B3-Graph Seed 1 正式实验恢复归档，保存第20、30、40轮四端模型权重及训练恢复证据，用于后续科研复核和模型复用。",
+      "local_copy": {
+        "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
+        "bytes": 272404630,
+        "sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168"
+      },
+      "source_bytes": 272404630,
+      "local_recovery_matches_status": true,
+      "local_copy_origin": "作者补回，同任务哈希。未指定来自原任务或导出副本。"
     }
   }
 }

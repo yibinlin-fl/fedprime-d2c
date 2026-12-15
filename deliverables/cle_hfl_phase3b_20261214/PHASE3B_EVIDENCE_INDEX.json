@@ -11,15 +11,16 @@
   ],
   "openi_task": "tf-saci-phase3b-b3-graph-s1",
   "openi_commit_independently_verified": false,
-  "decision": "TECHNICAL_HOLD",
-  "technical_pass": false,
-  "scientific_evidence": false,
+  "decision": "INCONCLUSIVE_HOLD",
+  "technical_pass": true,
+  "scientific_evidence": true,
   "unverified": [
-    "B3 predictions absent or unverified. INFER.json gives only expected hash.",
-    "Recovery bytes not independently verified. Author confirms private export.",
-    "Checkpoint digests alone do not document strict loading and finiteness of all 12 weights. No standalone receipt in original return set."
+    "No first-update parameter delta or platform Git attestation",
+    "Local bytes match the task digest, private export not separately attested",
+    "No isolated inference, pack or billing time",
+    "Manifest and ordered writer using bijective cell mapping. No per-row IDs in NPZ."
   ],
-  "completed_checks": 61,
+  "completed_checks": 73,
   "actual_compute": {
     "backbone_forwards": {
       "public": 1280,
@@ -42,12 +43,12 @@
     "backward_evidence": "Completed a checked loss/backward receipt for every client and round"
   },
   "elapsed_seconds": {
-    "start_to_before_finish": 7723.319629912265,
-    "before_final_upload": 7765.948689231649,
-    "combined_tail": 42.629059319384396,
-    "standalone_pack": null,
-    "standalone_inference": null,
-    "final_upload": null
+    "b3_before_finish": 7723.319629912265,
+    "m2_before_finish": 14054.644878664054,
+    "b3_before_final_upload": 7765.948689231649,
+    "b3_sum_round_seconds": 7670.454776002094,
+    "peak_cuda_memory_mb": 3771.1708984375,
+    "delta_seconds": -6331.325248751789
   },
   "input_identity": [
     {
@@ -82,6 +83,16 @@
       "bytes": 334,
       "sha256": "1a09bcac7ae7d26b1602f97b28f7843d9e62d1b7c62ff9cecde2b287f5a553d0"
     },
+    "tf_saci_phase3b_b3_graph_s1_predictions.tar.gz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_predictions.tar.gz",
+      "bytes": 2261829,
+      "sha256": "4cc9f3de2ff579f4a3f1c00b28444ca723b5258839c701a3f3daef631bf1a343"
+    },
+    "tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
+      "bytes": 272404630,
+      "sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168"
+    },
     "tf_saci_phase3b_b3_graph_s1_STATUS.json": {
       "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_STATUS.json",
       "bytes": 4894,
@@ -93,23 +104,11 @@
       "sha256": "aa130dd8a6ab02d3c59282e4ed910c0d5327965643a4fd24f2def86f3bed953f"
     }
   },
-  "required_missing": [
-    {
-      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_predictions.tar.gz",
-      "expected_sha256": "4cc9f3de2ff579f4a3f1c00b28444ca723b5258839c701a3f3daef631bf1a343",
-      "from_file": "tf_saci_phase3b_b3_graph_s1_INFER.json"
-    },
-    {
-      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
-      "expected_sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168",
-      "from_file": "tf_saci_phase3b_b3_graph_s1_STATUS.json",
-      "alternative": "equivalent independent Recovery & 12 checkpoint verification receipt"
-    }
-  ],
+  "required_missing": [],
   "cloud_registry": {
     "path": "deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json",
-    "bytes": 5456,
-    "sha256": "1eea5bf434d214b3e4651c877b547c7bede7aba0f4c24bcc0195d7dd324f3c66"
+    "bytes": 6003,
+    "sha256": "4796f420925d53fc6a2af7ed1a23694cc8f5fa456864275c85a589421fd5275c"
   },
   "raw_evidence": [
     {
@@ -186,6 +185,141 @@
       "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_STATUS.json",
       "bytes": 4894,
       "sha256": "a9eb766e3a460b9e9291260c2f8e0de9c5224a4072f3a7493b7776dbc543a6c5"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/ACCEPTANCE.json",
+      "bytes": 25201,
+      "sha256": "a17a8db18fb4d818dbb6f08fcfc8678d8c1f2ac928afbf933af361af12b16e33"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/RECOVERY_AND_PREDICTION_CHECKS.json",
+      "bytes": 20105,
+      "sha256": "9bcf59a7fc26cce751c3d50c84b97299e8cba41781cd2cbadf07e86e2627672f"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/predictions/INFERENCE_RUN.json",
+      "bytes": 1774,
+      "sha256": "0e31a3cecd5c0bebac3d926f34f210ac6a9703de4823dfaae02226aee2be9767"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/receipts/config.resolved.json",
+      "bytes": 2393,
+      "sha256": "0f491d0ee1a45e8f35334ff7ff680c101a65d956759045e47d0b7e41f865dd14"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/receipts/LOADED_INITIALIZATION.json",
+      "bytes": 303,
+      "sha256": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/receipts/metrics.csv",
+      "bytes": 8129,
+      "sha256": "f154e844b0655634afc3510a37577eb7981aca64894b1ddea01161e7f2700aee"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/receipts/PHASE2B_ACTUAL_COMPUTE.json",
+      "bytes": 370,
+      "sha256": "188b815be9eca8bbccc1998ddd8878ccd39ae89d2f422169330c1b6a29454873"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/receipts/TRAINING_COMPLETE.json",
+      "bytes": 4805,
+      "sha256": "11509e243cc014c2cc98994ff3d8fdd28f69d6735c0a56c9b08ac963d159e9e5"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/strict_cpu_telemetry.jsonl",
+      "bytes": 5053,
+      "sha256": "4e39a035f73126bf419fb25c5f9593c6d10b738b9e44c4f56093e5722870509b"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/export_v2_tables.py",
+      "bytes": 5682,
+      "sha256": "1500cc993261fa9fad0ab27d238fb691ee6affd1eada2c6b280339b03f1d1fa6"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/render_v2_tables.py",
+      "bytes": 6454,
+      "sha256": "13664a121219715dd1b414ab24e92288304cd175d44b963b399fd519c8533c53"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/strict_supplement.py",
+      "bytes": 4399,
+      "sha256": "623e0bbdf216a4c953fe2b9ce63f5c8b7a449ca8739783e3fe3d3b62f1a51df8"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/verify_supplement.py",
+      "bytes": 16548,
+      "sha256": "7148043b5be15e5c4506621a13e6b125d2df933972729db8d12f600c71aaff97"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/b3_graph_point.json",
+      "bytes": 96229,
+      "sha256": "7bce7ec3134f829ccdd3370565b27c54d3fa64a33ca5864ba2e466f3a095b9e9"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/CPU_TELEMETRY.jsonl",
+      "bytes": 1997,
+      "sha256": "5bd40800bc3933d13d2ca4397de1cbe3df4423e1b5375d80a2fa9f87e28048dc"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/m0_point.json",
+      "bytes": 96397,
+      "sha256": "4e6943c68a6fbc4250351e851655abe401c668fde0e4dd07e9f3ae452457b97f"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/m1_point.json",
+      "bytes": 96571,
+      "sha256": "66fd563fbd27a1d5e064faf7c342b78ae4bc2c0dd53b66fb7d3f6840ddc0db99"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/m2_point.json",
+      "bytes": 96379,
+      "sha256": "6228773e5b2a8733044e428d71a140b39e5e140fe5e49330d4cd15957c3332d0"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/MAIN_AND_PAIRED_CI.csv",
+      "bytes": 23804,
+      "sha256": "eea8c6bad214fc82610ae27a17d1e99e5470cbb69c86b4042ae58cc57e4d57ba"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_BOOTSTRAP_RECEIPT.json",
+      "bytes": 28897,
+      "sha256": "32ce6d9ff15d08e60c75b17661e383690b84c6c1a022342e0da6400c7fe93357"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_CONTRASTS.svg",
+      "bytes": 18615,
+      "sha256": "2a3efc3eb6fe9c03de06070cdaccd2fabc12346705dd7bb1e3bb8b3cd3e96c04"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_RESULTS.json",
+      "bytes": 543059,
+      "sha256": "d08b692cc54eb063bc56e70d43f53bec412925ab3446882cbf2983c1bcc03e8c"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_SHARED_DRAWS.npz",
+      "bytes": 3278509,
+      "sha256": "496a09cd9e0e189cb83431cb7ae321af75fa32fe147752f4864643b12d358618"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/REVIEW_TABLES.json",
+      "bytes": 9873,
+      "sha256": "540327130b7025aa29308b0628b647d3e370fb5e89623a51b27ab7bf7cc30d58"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/TIER3_CLASS_OPERATOR_CELLS.csv",
+      "bytes": 111139,
+      "sha256": "39ab74bc4ed6faeecdcd9dc9100eae1f3723f0cd57a5a19b71f197a1e3f2d0bc"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/TIER3_CLASSES_OPERATORS.csv",
+      "bytes": 33373,
+      "sha256": "3febb3b8bd0eee1ec9ddf046875e094b7f2834adde230460a32e2b2cf8e2b934"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/TIER3_COLLISION_CI.csv",
+      "bytes": 18765,
+      "sha256": "a3457dc6e506ba7cd3f334d95e628ee1befe278da8bb847fb58150c04bb4b7a5"
     }
   ],
   "historical_pins": [
@@ -232,13 +366,71 @@
       "lf_sha256": "86208056eb993c6f10235c3246e73b475bdc2edf6285e106ba9c87df36faf424"
     }
   ],
-  "phase3b_statistics": "NOT_RUN",
-  "missing_outputs": [
-    "PHASE3B_RESULTS.json",
-    "PHASE3B_BOOTSTRAP_RECEIPT.json",
-    "PHASE3B_SHARED_DRAWS.npz",
-    "Tier 3"
-  ],
-  "historical_results": "Phase 3A only. Do not rescore.",
-  "dev_provenance": "HOLD_DEV_PROVENANCE"
+  "phase3b_statistics": "COMPLETED",
+  "missing_outputs": [],
+  "historical_results": "Phase 3A Seed 1 frozen cloud predictions reused with identical source multiplicities. Original verdict unchanged.",
+  "dev_provenance": "HOLD_DEV_PROVENANCE",
+  "original_hold": {
+    "commit": "08dfeed1771786931a065147ad88ab4070279ee9",
+    "decision": "TECHNICAL_HOLD",
+    "receipt": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/v2_acceptance/PHASE3B_TECHNICAL_ACCEPTANCE.json",
+      "bytes": 18012,
+      "sha256": "eecca21ec63d04df48d6388b1ed1083736d48efbd2d9af9ee0c0c20c1a5576e1"
+    },
+    "prior_checks": 61
+  },
+  "checkpoint_count": 12,
+  "prediction_views": 124000,
+  "bootstrap": {
+    "unit": "shared source image",
+    "draws": 2000,
+    "seed": 20261201
+  },
+  "matrix_sha256": "797dff535fb2471134165d840b5a26f096d6a2f41e3f68c6f93700df83a5bc09",
+  "acceptance": {
+    "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/accepted/ACCEPTANCE.json",
+    "bytes": 25201,
+    "sha256": "a17a8db18fb4d818dbb6f08fcfc8678d8c1f2ac928afbf933af361af12b16e33"
+  },
+  "statistics": {
+    "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_RESULTS.json",
+    "bytes": 543059,
+    "sha256": "d08b692cc54eb063bc56e70d43f53bec412925ab3446882cbf2983c1bcc03e8c"
+  },
+  "bootstrap_receipt": {
+    "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/analysis/formal_stats/PHASE3B_BOOTSTRAP_RECEIPT.json",
+    "bytes": 28897,
+    "sha256": "32ce6d9ff15d08e60c75b17661e383690b84c6c1a022342e0da6400c7fe93357"
+  },
+  "verdict_details": {
+    "direct": {
+      "A": true,
+      "B": true
+    },
+    "reverse": {
+      "A": false,
+      "B": false
+    },
+    "b3_vs_m1": {
+      "A": false,
+      "B": false
+    },
+    "weak_control": {
+      "no_dsa_reduction": false,
+      "low_retention": false,
+      "utility_failure": true
+    },
+    "severe_utility": {
+      "clean_pooled": true,
+      "clean_clients": [],
+      "mixed_pooled": true,
+      "mixed_clients": []
+    },
+    "negative": {
+      "dsa_lower": false,
+      "reverse": false,
+      "necessity_challenge": false
+    }
+  }
 }

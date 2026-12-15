@@ -1,0 +1,67 @@
+{
+  "base": "80dd84999a8bdf44d9ba9571425f6b64454a8c53",
+  "phase3a_sha256": "b388a6836c1ab45fef28330b07d82777ed169c008e470a557f81bdaba60ca566",
+  "dev": {
+    "file": "phase3a_internal_dev.tar.gz",
+    "bytes": 80937382,
+    "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb"
+  },
+  "manifest": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+  "source_ids": "a9bcf1818d541a03001bc18bcc3ff96ac33a89ab8e1ee937646162be9bc4cc6e",
+  "row_order": {
+    "clean": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0",
+    "corrupted": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069",
+    "grid": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+  },
+  "models": {
+    "rahfl": {
+      "prefix": "cle_v2_moderate_rahfl_fidelity_trainseed0",
+      "endpoints": {
+        "client_0.pt": "1b677ddfdb9a7da06d1728ac5175f85582b131d81c00505244812f385823f0cd",
+        "client_1.pt": "5c16c5a7409d544e64d576104c67c9cb6decc7c59d92c0ef5e6223f6cd3cd97e",
+        "client_2.pt": "3d03f657e2ece28d7dda6a70413bd70555507edff62e38a2b4a5d629256920bf",
+        "client_3.pt": "00e2cd527605b6d7f5e99e26101fbf3411cbe79559235eaa29322883b295aa3a"
+      },
+      "recovery": {
+        "file": "cle_v2_moderate_rahfl_fidelity_formal_recovery_outputs.tar.gz",
+        "bytes": 277205826,
+        "sha256": "820bfdb53343781528cd67a81b98b1924e9a541bb580eaec2701731ff0dc7c17"
+      },
+      "compact": {
+        "file": "cle_s0_rahfl_round40.tar.gz",
+        "bytes": 91038970,
+        "sha256": "4d5e85537a3dbe2bd0637d4c5523b238247b3ffe031f9e0c74e02df3652abad9"
+      }
+    },
+    "m2": {
+      "prefix": "m2",
+      "endpoints": {
+        "client_0.pt": "aaa30b2b8cd4be76e7ab6d99da4c5ca1aa637c5dc1a4d9cd37df48af07c47fff",
+        "client_1.pt": "eeac07650b0bb8750a7631ca333ade4b5818703fa2fdbdb908da244a9c97a554",
+        "client_2.pt": "5c12337c00cb2b74489faae8965506da0d64b703ecb414c39d6a457e1bf8c3fc",
+        "client_3.pt": "4bfafc27e3b45605b1f4b6da64deb8d048f4c2a399deec8aaf8b144dfc029fb7"
+      },
+      "recovery": {
+        "file": "tf_saci_phase2b_m2_s0_recovery_outputs.tar.gz",
+        "bytes": 272446583,
+        "sha256": "17c571e875d0a151373e12fec853c16629bf5f1d54710b205511c6290bad3cdb"
+      },
+      "compact": {
+        "file": "cle_s0_m2_round40.tar.gz",
+        "bytes": 91072124,
+        "sha256": "600be44caf715114ad5a206c111859ce0b462f8242854eef9af9b883fde4e301"
+      }
+    }
+  },
+  "history_result": "352e775468e27c93ae7cb064e7159b2ce42a53fa8691b43607a5662e9b16a665",
+  "acceptance": "681ef4d689b8cc5231ba2976a3762c3be76ef5364a8aa5ad235a29ba0f60cc30",
+  "source_draws": 2000,
+  "seed": 20261201,
+  "arm_order": [
+    "rahfl",
+    "m2"
+  ],
+  "training_seed": 0,
+  "round": 40,
+  "batch": 64
+}

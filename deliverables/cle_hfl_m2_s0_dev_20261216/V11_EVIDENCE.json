@@ -1,0 +1,209 @@
+{
+  "status": "PREPARATION_ONLY_AWAIT_AUTHORIZATION",
+  "basis": "80dd84999a8bdf44d9ba9571425f6b64454a8c53",
+  "files_lf": {
+    "scripts/openi_m2_s0_dev.py": "fbf4c9d50fb13aa02b129c94db7a51a7be797301fe7cb7e2d24be2635aadbc25",
+    "experiments/tf_saci/m2_s0_dev_inputs.json": "c140ad7ce0d125080ee1abbb544a0af1f8199862aeb2649e7eef1d8defe9db54",
+    "experiments/tf_saci/m2_s0_dev_stats.py": "ed2749c29c491e3f0c5c6698130bbef35fe22f3a8c2c9749562d0a0b61d470d5"
+  },
+  "spec": "experiments/tf_saci/m2_s0_dev_inputs.json",
+  "checked": {
+    "code_sha256": "1bf6682c3eea9abea58b3e743e715cf85095214826588779b66e67e19126192a",
+    "py": "3.11.13 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 13:03:15) [MSC v.1929 64 bit (AMD64)]",
+    "protocol_sha256": "c140ad7ce0d125080ee1abbb544a0af1f8199862aeb2649e7eef1d8defe9db54",
+    "stats_sha256_lf": "ed2749c29c491e3f0c5c6698130bbef35fe22f3a8c2c9749562d0a0b61d470d5",
+    "dev_source_order_check": true,
+    "terminal_compact_hashes": 8,
+    "strict_cpu_load_receipt": "a9dc773831d3d139fc3bcf24a604ea0e49bfdf8833fcc0bdc71e8032e26742c9",
+    "old_inference_hashes_checked": 4,
+    "history_bridge_self_check": true,
+    "shared_draws_exact_phase2b": true,
+    "draws_le_u16_sha256": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "synthetic_score_draws": 2,
+    "cuda_initialized": false,
+    "formal_inference": false,
+    "cloud_verified": false
+  },
+  "synthetic": {
+    "mock_only": true,
+    "cloud_call": false,
+    "gpu": false,
+    "predictions": false,
+    "roundtrip": true,
+    "rejected": [
+      "round30",
+      "wrong_order",
+      "tf32_true"
+    ],
+    "code_sha256": "1bf6682c3eea9abea58b3e743e715cf85095214826588779b66e67e19126192a"
+  },
+  "ledger": {
+    "original": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/COST_LEDGER.json",
+      "bytes": 21512,
+      "sha256": "35c03250c6dab67d05e7c71d0ba109950da9a67467b90358933b06e05119fbb8"
+    },
+    "txt_now_sha256": "791b4b3cc97dbf16af755de790f4f4629920e7efce99dd9011ca6ce34f980741",
+    "segment_bytes": 20837,
+    "segment_sha256": "f2e20f16d9f4cf1cdc9e4062374a095dfc1d5988ef88bba42a5368d0190752f1",
+    "crlf_count": 675,
+    "restored_txt_sha256": "5b91ebb09268e68dc773a7e7d26372b9a1ba8bce13e090d0e7314ec64c985c07",
+    "json_equal": true
+  },
+  "locations": {
+    "dev": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/inputs/phase3a_internal_dev.tar.gz",
+      "bytes": 80937382,
+      "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb"
+    },
+    "rahfl": {
+      "original": {
+        "path": "C:/Users/asus/Desktop/FedPRIME-D2C/outputs/openi_downloads/main_axis2_rahfl_formal_s0_20261104/cle_v2_moderate_rahfl_fidelity_formal_recovery_outputs.tar.gz",
+        "bytes": 277205826,
+        "sha256": "820bfdb53343781528cd67a81b98b1924e9a541bb580eaec2701731ff0dc7c17"
+      },
+      "compact": {
+        "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/inputs/cle_s0_rahfl_round40.tar.gz",
+        "bytes": 91038970,
+        "sha256": "4d5e85537a3dbe2bd0637d4c5523b238247b3ffe031f9e0c74e02df3652abad9"
+      },
+      "model_inventory": [
+        "outputs/cle_v2_moderate_rahfl_fidelity_trainseed0/checkpoints/client_0.pt",
+        "outputs/cle_v2_moderate_rahfl_fidelity_trainseed0/checkpoints/client_1.pt",
+        "outputs/cle_v2_moderate_rahfl_fidelity_trainseed0/checkpoints/client_2.pt",
+        "outputs/cle_v2_moderate_rahfl_fidelity_trainseed0/checkpoints/client_3.pt",
+        "outputs/cle_v2_moderate_rahfl_fidelity_trainseed0/checkpoints/round_recovery/round_state.pt"
+      ]
+    },
+    "m2": {
+      "original": {
+        "path": "C:/Users/asus/Desktop/FedPRIME-D2C/outputs/openi_downloads/tf_saci_cross_client_phase2b_20261211/m2/tf_saci_phase2b_m2_s0_recovery_outputs.tar.gz",
+        "bytes": 272446583,
+        "sha256": "17c571e875d0a151373e12fec853c16629bf5f1d54710b205511c6290bad3cdb"
+      },
+      "compact": {
+        "path": "D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/inputs/cle_s0_m2_round40.tar.gz",
+        "bytes": 91072124,
+        "sha256": "600be44caf715114ad5a206c111859ce0b462f8242854eef9af9b883fde4e301"
+      },
+      "model_inventory": [
+        "outputs/m2/checkpoints/client_0.pt",
+        "outputs/m2/checkpoints/client_1.pt",
+        "outputs/m2/checkpoints/client_2.pt",
+        "outputs/m2/checkpoints/client_3.pt",
+        "outputs/m2/checkpoints/round_020/client_0.pt",
+        "outputs/m2/checkpoints/round_020/client_1.pt",
+        "outputs/m2/checkpoints/round_020/client_2.pt",
+        "outputs/m2/checkpoints/round_020/client_3.pt",
+        "outputs/m2/checkpoints/round_030/client_0.pt",
+        "outputs/m2/checkpoints/round_030/client_1.pt",
+        "outputs/m2/checkpoints/round_030/client_2.pt",
+        "outputs/m2/checkpoints/round_030/client_3.pt"
+      ]
+    }
+  },
+  "aug": {
+    "local_inventory": {},
+    "logged_progress": [
+      "Copied /tmp/code/fedprime-d2c/cle_v2_moderate_aughfl_fidelity_formal_progress_round_020_outputs.tar.gz -> /tmp/output/cle_v2_moderate_aughfl_fidelity_formal_progress_round_020_outputs.tar.gz",
+      "Copied /tmp/code/fedprime-d2c/cle_v2_moderate_aughfl_fidelity_formal_progress_round_030_outputs.tar.gz -> /tmp/output/cle_v2_moderate_aughfl_fidelity_formal_progress_round_030_outputs.tar.gz",
+      "Copied /tmp/code/fedprime-d2c/cle_v2_moderate_aughfl_fidelity_formal_progress_round_040_outputs.tar.gz -> /tmp/output/cle_v2_moderate_aughfl_fidelity_formal_progress_round_040_outputs.tar.gz"
+    ],
+    "actual_cloud_availability": "unconfirmed"
+  },
+  "rahfl_saved_rounds": [
+    20,
+    30,
+    40
+  ],
+  "strict_cpu": {
+    "rahfl": {
+      "0": {
+        "architecture": "ResNet10",
+        "sha256": "1b677ddfdb9a7da06d1728ac5175f85582b131d81c00505244812f385823f0cd",
+        "bytes": 30202470,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "1": {
+        "architecture": "ResNet12",
+        "sha256": "5c16c5a7409d544e64d576104c67c9cb6decc7c59d92c0ef5e6223f6cd3cd97e",
+        "bytes": 30504976,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "2": {
+        "architecture": "ShuffleNet",
+        "sha256": "3d03f657e2ece28d7dda6a70413bd70555507edff62e38a2b4a5d629256920bf",
+        "bytes": 15475262,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "3": {
+        "architecture": "Mobilenetv2",
+        "sha256": "00e2cd527605b6d7f5e99e26101fbf3411cbe79559235eaa29322883b295aa3a",
+        "bytes": 23164238,
+        "strict": true,
+        "finite_fp32": true
+      }
+    },
+    "m2": {
+      "0": {
+        "architecture": "ResNet10",
+        "sha256": "aaa30b2b8cd4be76e7ab6d99da4c5ca1aa637c5dc1a4d9cd37df48af07c47fff",
+        "bytes": 30202470,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "1": {
+        "architecture": "ResNet12",
+        "sha256": "eeac07650b0bb8750a7631ca333ade4b5818703fa2fdbdb908da244a9c97a554",
+        "bytes": 30504976,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "2": {
+        "architecture": "ShuffleNet",
+        "sha256": "5c12337c00cb2b74489faae8965506da0d64b703ecb414c39d6a457e1bf8c3fc",
+        "bytes": 15475262,
+        "strict": true,
+        "finite_fp32": true
+      },
+      "3": {
+        "architecture": "Mobilenetv2",
+        "sha256": "4bfafc27e3b45605b1f4b6da64deb8d048f4c2a399deec8aaf8b144dfc029fb7",
+        "bytes": 23164238,
+        "strict": true,
+        "finite_fp32": true
+      }
+    }
+  },
+  "bridge_cache_fields": {
+    "clean": [
+      [
+        1000,
+        1
+      ],
+      "bool"
+    ],
+    "corrupted": [
+      [
+        1000,
+        15
+      ],
+      "bool"
+    ],
+    "grid": [
+      [
+        1000,
+        15,
+        10
+      ],
+      "float32"
+    ]
+  },
+  "bridge_source_files_unchanged_since": "4d3f6df75edaae01ffedf3aee709c50b2033fddf",
+  "dev_provenance": "HOLD_DEV_PROVENANCE",
+  "remote": "not pushed, cloud IDs and eligibility pending",
+  "note": "No inference. Log-derived rounds and local archive inventories only. Package tests use synthetic data."
+}

@@ -68,7 +68,7 @@ def publish(paths):
 恢复包建议包含metadata/run.json、实际configs、训练metrics/traces、checkpoints和status。
 权重核对数量、架构及可加载性；不要在checkpoint中夹带凭据。
 正式包包含相同任务身份、analysis、必要预测/指标缓存、审计及最终manifest/status。
-可以不重复checkpoint，但必须保留并下载恢复包。
+正式包可省略重复权重。按[启动卡第三部分](launch-card.md)优先云端保留并验证恢复包，默认不下载权重或恢复包，不强制本地双备份。
 
 status记录run_id、mode、代码/输入/config身份、阶段、训练/分析完成与否、错误类型和简要信息、
 产物名、耗时及恢复包发布状态。错误先去凭据，不把认证URL/headers原样写入报告。
@@ -102,5 +102,5 @@ status记录run_id、mode、代码/输入/config身份、阶段、训练/分析�
 
 先建下载目录，保留原始包并生成bytes/SHA256清单；查预算、seed、模型数、配置/input身份、
 完成标记、预测与指标，matched研究另查split和随机轨迹。
-只有完整训练恢复包时可先做对应全量离线分析；日志无法重建缺失权重。
+按协议分别检查训练、预测和归档的证据。仅有恢复包不能替代预测，日志无法重建缺失权重。必要证据不全时报告缺项和最小补证。
 把执行失败、部分结果、完整阴性结果与科学GO分开，更新当前课题handoff及证据台账。

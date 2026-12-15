@@ -2,13 +2,33 @@
 
 ## 现行操作规则（2026-12-15，优先于下文旧流程）
 
-### Phase 3B 联合实现终审 GO，尚未授权
+### Phase 3B 已结束，归档与技术验收分别登记
 
-仅按[唯一正式准备卡](../current/CLE_HFL_PHASE3B_OPENI_LAUNCH_CARD_ZH.md)执行后续准备。[版本清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)绑定提交后回执的 preparation_commit。授权后需另行记录唯一执行提交及新锁 SHA-256。当前禁止解锁、推送、上传和运行。唯一新增 B3-Graph，训练与第 40 轮推理同任务，配对失败立即停。
+唯一任务已运行，执行版 `3efc991b0511cca8b4a6e0f5784d923f7d4582cf`。本地技术验收见[结果记录](../../research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)，未经新授权不得重提。原启动卡仅用于追溯。[准备清单](../../../deliverables/cle_hfl_phase3b_20261214/PHASE3B_VERSION_IDENTITY.json)与正式执行回执分开保存。D 盘 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/` 下 `inputs/phase3b_b3_graph_bias.tar.gz` 是输入，绝不能代替 `returns/tf_saci_phase3b_b3_graph_s1_predictions.tar.gz`。
 
-[当前方法](../../../docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) · [协议和验收](../../../docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md) · [指纹索引](../../../deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)。历史 Phase 3A 已结束。B3-Graph 入口锁定，未获推送、上传或正式任务授权。未来审批后仅考虑一臂。复用 suying 的 SSA试验训练数据及 CLE-HFL-内部Dev1000、历史 CLE-HFL-Stage5A-Seed1初始化（登记名 `cle-hfl-stage5a-seed1-init`，先核 suying 或 chujiu 的可授权原包及哈希）。已有历史三臂使用本地轻量预测。勿挂 Phase 2B 偏置或旧 Phase 1 B3。
+### 每条正式任务必须提前给出三张表
 
-新侧车仅在 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/inputs/phase3b_b3_graph_bias.tar.gz`，2,463,127 字节，SHA-256 `5b527ee178bc2b0ddca826ac76543ba2a9997f6d812ab14ce4e117ea3a4db825`。未上传，无平台 ID。后续按授权复核锁与环境。训练后立即提醒作者将 `tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz` 导出归档。轻量回收目录 `D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/`。
+每个账号、每个任务在聊天里独立列全，按网页顺序逐栏填写。重复字段也写出，注明旧卡删改项，待确认的值不猜。填卡不授权上传、导出、启动或删除。
+
+1. **输入数据集卡**。列所有者、中英文名、权限、真实 ID、版本、文件链接、搜索与收藏、挂载名及期望目录。逐文件标明复用或上传、绝对路径、字节、SHA-256、manifest、数据用途。新建另列分类、研究方向、许可、简介。排除旧包和同名错包。
+2. **正式训练任务卡**。列登录账号、项目、分支、完整提交及同步状态、智算中心、资源类型和节点数、GPU 型号数量显存、CPU 和内存、时限和费用、Internet、TensorBoard、任务名和描述、镜像、数据集、模型、启动文件、每行参数名和值、声明、成功日志、失败处理、完整与轻量输出文件名、已建回收目录、证明范围和冻结验收条件。
+3. **Recovery 云端归档数据集卡**。逐项提供下表实际网页值。来源任务、唯一版本、文件名、字节和哈希共同识别归档。运行前未知的结果字段在返回后补录。
+
+| 归档字段 | B3 本次登记示例 |
+|---|---|
+| 所属账号 | chujiu |
+| 数据集中文名称 | CLE-HFL-归因B3 |
+| 数据集英文名称 | cle-p3b-b3-graph-s1-export |
+| 权限 | 私有 |
+| 分类 | 计算机视觉 |
+| 研究方向 / 应用领域 | 图像分类 |
+| 授权许可 | 留空 |
+| 数据集简介 | CLE-HFL Phase 3B B3-Graph Seed 1 正式实验恢复归档，保存第20、30、40轮四端模型权重及训练恢复证据，用于后续科研复核和模型复用。 |
+| 来源训练任务 | tf-saci-phase3b-b3-graph-s1 |
+| 唯一导出文件 | `tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz` |
+| 搜索、收藏与挂载 | chujiu 在“我拥有的”中选择。其他账号先获私有授权，按所有者和英文名搜索并收藏，任务中选择对应版本，核对挂载后的文件字节及 SHA-256。收藏不授予权限。 |
+
+**操作顺序**。先查是否已有同身份、已验证的归档，有则复用。缺少目标时，由对应账号在「数据集管理」创建空目标，按第三表填完整字段。回到已完成的来源任务，定位准确的完整 Recovery，在「导出结果至数据集」中选择该目标。打开目标「数据集文件」核对导出完成、非空、文件名、实际字节和 SHA-256。平台不显示哈希时记录待核，在已获准的挂载中只读复核。再登记 ID、页面链接、版本、归档时间、有效期、可访问账号及实际复用结果。空数据集、导出中、简介存在或空白、收藏成功均不能证明文件可用。不得将任务侧哈希当作导出后独立校验。
 
 ### 代码与科研资产分离
 
@@ -19,21 +39,23 @@
 ### 默认流程与归档提醒
 
 1. 每臂一个 OpenI 任务。先完成训练，保存规定轮次 checkpoint 和完整 recovery，再在同一任务内按冻结协议做 GPU 推理。核对当前实验的数据、版本与协议后，优先通过授权访问、搜索和收藏挂载已有训练集与固定 Internal Dev。禁止为共享擅自公开或重复上传。Dev 仅评价，不参与训练、教师选择、路由、调参或选轮。
-2. **训练结束即提醒作者导出完整 recovery。** [启智官方指南](https://openi.pcl.ac.cn/guide/index.html)说明训练任务结果下载文件只保留 30 天。直接在聊天列出原任务名、所属账号、准确文件名、建议数据集中英文名及复用账号的搜索收藏与挂载方式。默认使用「导出结果至数据集」。包内已含所需 checkpoint 时无需再导出单轮包。导出副本另查实际到期提示，不承诺永久有效。
+2. 训练结束即提醒作者按第三表先核已有目标，必要时先建空数据集，再回原任务导出完整 Recovery。包内已含所需 checkpoint 时无需再导出单轮包。任务结果下载和归档副本分别核实实际期限，不承诺永久有效。
 3. 打开「数据集文件」核对导出完成状态、版本、字节和哈希，接收账号确认实际挂载与读取。介绍空白、收藏成功或导出中都不足以确认归档完整。登记下列索引字段，未知值写待核实。默认不下载模型或 recovery，不强制本地双份备份。仅当持续导出失败、过期风险、平台政策变化、访问或完整性异常或作者明确要求时考虑 D 盘必要备份。
 4. 本地仅回收轻量预测、日志、STATUS、必要回执和小型统计证据。保留源图身份与顺序的验证依据。用 CPU 完成验收、Bootstrap、判定与报告，不默认本机 GPU 推理，不继续开发本地散热监控。异常先查状态和日志，不自动重训或重复提交。
 
-### Phase 3A 云端资产索引（2026-12-12 核验）
+### Phase 3A 与 Phase 3B 云端资产统一索引（2026-12-15）
 
-本次三臂训练先于新工作流完成。作者已将指定 recovery 分别直接导出至数据集，内部 Dev 单独上传。三份训练原包已有本地历史副本，无需再次下载。Seed 1 训练源码为 `22c502d2292bafed78b67510bec8e4ab3577ccd9`。下列任务名按启动卡，原任务 ID、网页实际资源 ID、精确归档或上传日期、版本和归档有效期均待平台核实。登记英文名不能代替平台实际 ID。
+Phase 3A 三臂训练先于新工作流完成。作者已将指定 recovery 分别直接导出至数据集，内部 Dev 单独上传。三份训练原包已有本地历史副本，无需再次下载。Phase 3A Seed 1 训练源码为 `22c502d2292bafed78b67510bec8e4ab3577ccd9`。下列任务名按启动卡，原任务 ID、网页实际资源 ID、精确归档或上传日期、版本和归档有效期均待平台核实。登记英文名不能代替平台实际 ID。
 
 | 账号 / 方法 | 原任务 | 中文名 / 英文名 | 文件 | 字节 | SHA-256 |
 | --- | --- | --- | --- | ---: | --- |
 | yundan / M0 ERM | tf-saci-phase3a-m0-s1 | CLE-HFL-复验M0 / cle-p3a-m0-s1-export | tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz | 272419477 | `20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251` |
 | suying / M1 单端 SSA | tf-saci-phase3a-m1-s1 | CLE-HFL-复验M1 / cle-p3a-m1-s1-export | tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz | 272404858 | `afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526` |
 | chujiu / M2 跨端残差 | tf-saci-phase3a-m2-s1 | CLE-HFL-复验M2 / cle-p3a-m2-s1-export | tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz | 272406173 | `c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f` |
+| chujiu / B3-Graph 私有 | tf-saci-phase3b-b3-graph-s1 | CLE-HFL-归因B3 / cle-p3b-b3-graph-s1-export | tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz | 待确认 | 任务侧 `c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168` |
 | suying / 固定 Dev | 上传，非训练任务 | CLE-HFL-内部Dev1000 / cle-hfl-internal-dev1000 | phase3a_internal_dev.tar.gz | 80937382 | `f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb` |
 
+- [四臂机器索引](../../../deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json)。B3 由作者确认已导出，STATUS 为任务侧原包哈希，导出副本的大小、独立哈希、实际 ID、版本、链接、时间、期限、跨账号权限与挂载仍待确认。复用优先取该私有归档，不重复训练。3A 的文件身份由历史统一推理回执支持，当前权限与期限仍须另核。
 - [推理任务](../current/CLE_HFL_PHASE3A_CLOUD_DEV_LAUNCH_ZH.md) `chujiu / tf-saci-p3a-dev-formal`（卡名，任务 ID 待核），入口 `f23b1f5`，代码参考 `f36887e`。作者确认 M0、M1 已通过搜索收藏，M2 自有。V100S 日志与回执证明四份对应字节可读，跨账号复用成功。回执未包含平台资源 ID 或 Dev 收藏操作记录。12 份终点验收通过，见[科研报告](../../research/status/CLE_HFL_CROSS_CLIENT_PHASE3A_RESULTS_ZH.md)。
 - suying 的 M1 曾多次导出失败，作者删除失败空数据集、重建并再次导出后成功。原因未确认。再遇此情况先查状态与文件，作者确认确为空且批准后再尝试重建，仍失败再考虑下载上传。禁止擅删资源。
 
@@ -402,7 +424,7 @@ checkpoint。不能把“已经有训练后recovery包”当作已解决中途�
 
 ## 12. 每次给用户的完整启动卡
 
-以下各项必须填实值；未知项不能用“默认即可”略过。本文不提供一张已授权的新Formal卡。
+每账号每任务按文首三表独立填全。下列清单为补充核对项，归档目标必须在回原任务导出前就绪。以下各项必须填实值；未知项不能用“默认即可”略过。本文不提供一张已授权的新Formal卡。
 
 ```text
 实验目的、允许证明什么、不能证明什么：

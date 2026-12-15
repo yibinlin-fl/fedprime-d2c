@@ -1,0 +1,112 @@
+{
+  "as_of": "2026-12-15",
+  "policy": "先查同一任务版本的有效云端归档。按权限在我拥有的或搜索所有者和英文名收藏，选准确版本挂载，核文件名、字节和哈希。收藏不赋权，不重复训练，不默认下载模型。未核实字段不能用英文名或任务日期补齐。",
+  "evidence": [
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/analysis_seed1/ACCEPTANCE.json",
+      "sha256": "a11bbdee466e6caa98159572970a8d67db4056046781a18f87714f05725ad217"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_STATUS.json",
+      "sha256": "a9eb766e3a460b9e9291260c2f8e0de9c5224a4072f3a7493b7776dbc543a6c5"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_EXECUTION_RECEIPT.json",
+      "sha256": "75c797601cabb42bf10c71aed1d66e9315647de3f61f8b07f84e5486637df29f"
+    }
+  ],
+  "assets": {
+    "m0": {
+      "owner": "yundan",
+      "display_name": "CLE-HFL-复验M0",
+      "english_name": "cle-p3a-m0-s1-export",
+      "task": "tf-saci-phase3a-m0-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+      "source_sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+      "archived_file_sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+      "archive_bytes": 272419477,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 历史经搜索、收藏挂载成功。当前跨账号授权待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "m1": {
+      "owner": "suying",
+      "display_name": "CLE-HFL-复验M1",
+      "english_name": "cle-p3a-m1-s1-export",
+      "task": "tf-saci-phase3a-m1-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz",
+      "source_sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526",
+      "archived_file_sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526",
+      "archive_bytes": 272404858,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 历史经搜索、收藏挂载成功。当前跨账号授权待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "m2": {
+      "owner": "chujiu",
+      "display_name": "CLE-HFL-复验M2",
+      "english_name": "cle-p3a-m2-s1-export",
+      "task": "tf-saci-phase3a-m2-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz",
+      "source_sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f",
+      "archived_file_sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f",
+      "archive_bytes": 272406173,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 自有，历史推理可读。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "b3_graph": {
+      "owner": "chujiu",
+      "display_name": "CLE-HFL-归因B3",
+      "english_name": "cle-p3b-b3-graph-s1-export",
+      "task": "tf-saci-phase3b-b3-graph-s1",
+      "task_source": "作者确认",
+      "execution_reference": "3efc991b0511cca8b4a6e0f5784d923f7d4582cf",
+      "source_file": "tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
+      "source_sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168",
+      "archived_file_sha256": "待确认",
+      "archive_bytes": "待确认",
+      "evidence": "作者确认私有导出完成。STATUS 给出原包 SHA-256，尚无独立导出副本校验。",
+      "visibility": "私有",
+      "access": "chujiu 自有，其他账号先获私有授权。实际读取待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认",
+      "category": "计算机视觉",
+      "application": "图像分类",
+      "license_field": "留空",
+      "description": "CLE-HFL Phase 3B B3-Graph Seed 1 正式实验恢复归档，保存第20、30、40轮四端模型权重及训练恢复证据，用于后续科研复核和模型复用。"
+    }
+  }
+}

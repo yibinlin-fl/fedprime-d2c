@@ -2,11 +2,11 @@
 
 Updated: 2026-12-16
 
-## 第三章收敛 V1.0｜CPU 核查完成，待提案评审
+## 第三章 V1.1｜已完成本地准备，等待作者授权
 
-[综合报告](../research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md) · [证据索引](../../deliverables/cle_hfl_m2_convergence_20261216/EVIDENCE_INDEX.json) · D:/ResearchProjects/FedPRIME-D2C/m2_convergence_20261216/。3B 归档 99e3f3e，联合评审关闭追加置换。所有原判定保留。C3 存过减迹象，未证明机制。
+[准备报告与三部分启动卡](../experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [证据索引](../../deliverables/cle_hfl_m2_s0_dev_20261216/V11_EVIDENCE.json) · [收敛原则](../research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。V1.0 基线 80dd849。评价代码 `901d9d9a30cf7ce6e296ec9f79a4d220d5f510f9` 未推送，未创建任务。保留全部历史判定，关闭追加归因。优先性能与成本，四类主张分判，不冻结新门槛。
 
-下一步仅审议先复用 S0 的 RAHFL 与 M2 权重统一评价，再视需要申请 S1 RAHFL。同训练输入不等于同评价源图，AugHFL 末轮权重未在本机定位。优先验证性能与成本，禁止自动训练、推理、推送或解封。
+仅拟由 chujiu 同一任务推理 RAHFL 与 M2 S0 八个末轮模型。CPU 通过，缺可复用 Aug 和 R 早期权重，不阻塞。云端归档与账号权限待确认。回收根 `D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/returns/`。后续只用新云端结果配对，旧 RTX 3050 M2 仅桥接。禁止自动启动、推送或解封。
 
 ## CLE-HFL｜Phase 3B 技术 PASS，科学 INCONCLUSIVE_HOLD
 

@@ -2,6 +2,10 @@
 
 Updated: 2026-12-16
 
+## 第三章收敛 V1.1（exp/tf-saci）
+
+- [历史 Seed 0 零训练同评准备与启动卡](experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [轻量凭证](../deliverables/cle_hfl_m2_s0_dev_20261216/V11_EVIDENCE.json) · [成本与去留候选原则](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。等待授权，未启动或推送。
+
 ## 第三章收敛 V1.0（exp/tf-saci）
 
 - [M2 偏置、强基线、成本及最小提案](research/status/CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md) · [机器证据](../deliverables/cle_hfl_m2_convergence_20261216/EVIDENCE_INDEX.json) · [CPU 复算脚本](../deliverables/cle_hfl_m2_convergence_20261216/reproduce_cpu.py)。仅供评审，未授权新实验。

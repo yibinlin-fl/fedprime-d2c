@@ -2,11 +2,11 @@
 
 Updated: 2026-12-16
 
-## 第三章 V1.1｜已完成本地准备，等待作者授权
+## 第三章 V1.1｜Seed 0 同评完成，等待联合科学评审
 
-[准备报告与三部分启动卡](../experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [证据索引](../../deliverables/cle_hfl_m2_s0_dev_20261216/V11_EVIDENCE.json) · [收敛原则](../research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。V1.0 基线 80dd849。评价代码 `901d9d9a30cf7ce6e296ec9f79a4d220d5f510f9` 未推送，未创建任务。保留全部历史判定，关闭追加归因。优先性能与成本，四类主张分判，不冻结新门槛。
+[八模型结果](../research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json)。执行基线 1081266253239396d3ffaed4442ccd7f3e77fd95 已推送，作者提交一次云端推理。CPU 验收与 2,000 次共享源图统计通过。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。
 
-仅拟由 chujiu 同一任务推理 RAHFL 与 M2 S0 八个末轮模型。CPU 通过，缺可复用 Aug 和 R 早期权重，不阻塞。云端归档与账号权限待确认。回收根 `D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/returns/`。后续只用新云端结果配对，旧 RTX 3050 M2 仅桥接。禁止自动启动、推送或解封。
+交付 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt，机器结果同根 analysis/cloud_s0/。保留 HOLD_DEV_PROVENANCE 和历史判定。仅待评审是否值得另议等预算验证，无新任务授权。
 
 ## CLE-HFL｜Phase 3B 技术 PASS，科学 INCONCLUSIVE_HOLD
 

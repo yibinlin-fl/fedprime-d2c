@@ -4,7 +4,7 @@ Updated: 2026-12-16
 
 ## 第三章收敛 V1.1（exp/tf-saci）
 
-- [历史 Seed 0 零训练同评准备与启动卡](experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [轻量凭证](../deliverables/cle_hfl_m2_s0_dev_20261216/V11_EVIDENCE.json) · [成本与去留候选原则](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。等待授权，未启动或推送。
+- [八模型同评结果](research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json) · [原准备卡](experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [决策原则](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。仅固定权重配对评价，等待联合评审。
 
 ## 第三章收敛 V1.0（exp/tf-saci）
 

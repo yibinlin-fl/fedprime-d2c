@@ -2,9 +2,13 @@
 
 Updated: 2026-12-16
 
+## 第三章有限预算验证（仅准备，exp/tf-saci）
+
+- [RAHFL-Budget-S1 审议报告](research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [机器草案](../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [OpenI 候选卡](experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。
+
 ## 第三章收敛 V1.1（exp/tf-saci）
 
-- [八模型同评结果](research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json) · [原准备卡](experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [决策原则](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。仅固定权重配对评价，等待联合评审。
+- [八模型同评结果](research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json) · [原准备卡](experiments/current/CLE_HFL_M2_S0_DEV_OPENI_ZH.md) · [决策原则](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。仅固定权重配对评价，已完成评审。
 
 ## 第三章收敛 V1.0（exp/tf-saci）
 

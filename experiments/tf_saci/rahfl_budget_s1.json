@@ -1,0 +1,224 @@
+{
+  "status": "ENGINEERING_PREPARATION_ONLY",
+  "name": "RAHFL-Budget-S1",
+  "baseline": "d0045ee487f0e27760f4c86162ff9e1a8cf71901",
+  "historical": {
+    "commit": "0323f1b4bce13c8f0ff94d142ae2b63cc86098f5",
+    "config_sha256": "f7551b5f66ffa2f5785ee64a7ab9584961e4abc8ac240e370ddd96d421c11f82",
+    "train": {
+      "pretrain_epochs": 0,
+      "rounds": 40,
+      "local_epochs": 1,
+      "batch_size": 64,
+      "test_batch_size": 512,
+      "public_batch_size": 128,
+      "public_batches_per_round": 4,
+      "max_grad_norm": 5.0,
+      "skip_nonfinite": false,
+      "local_log_interval": 50,
+      "optimizer": {
+        "name": "adam",
+        "lr": 0.001,
+        "weight_decay": 0.0
+      },
+      "max_local_batches": 64,
+      "max_test_batches": null
+    },
+    "method": {
+      "use_prime": false,
+      "augmix_module": "jsd",
+      "cl_module": "dcl",
+      "lambda_jsd": 12.0,
+      "communication": "asymhfl_val",
+      "record_local_batch_trace": true,
+      "paired_local_rng": {
+        "enabled": true,
+        "base_seed": 20260909,
+        "protocol": "round_client_epoch_reset_v1"
+      },
+      "local_loader_mode": "augmix"
+    },
+    "first8_seconds": 15280.007746267598,
+    "max_round_seconds": 2440.5236272844486,
+    "mean_seconds": 2089.680053907004
+  },
+  "budget": {
+    "unit": "core FLOP, 2 per MAC",
+    "ledger_sha256": "35c03250c6dab67d05e7c71d0ba109950da9a67467b90358933b06e05119fbb8",
+    "shapes": [
+      {
+        "backbone": 253427712,
+        "full": 256054272,
+        "backbone_grad": 505085952,
+        "logits_grad": 505096192,
+        "width": 512
+      },
+      {
+        "backbone": 328925184,
+        "full": 331551744,
+        "backbone_grad": 656080896,
+        "logits_grad": 656091136,
+        "width": 512
+      },
+      {
+        "backbone": 39606080,
+        "full": 42530432,
+        "backbone_grad": 79138432,
+        "logits_grad": 79154432,
+        "width": 800
+      },
+      {
+        "backbone": 91142144,
+        "full": 94562816,
+        "backbone_grad": 181399552,
+        "logits_grad": 181425152,
+        "width": 1280
+      }
+    ],
+    "cap": 885677187432448,
+    "audit": [
+      1499,
+      1500,
+      1504,
+      1502
+    ],
+    "rule": "last complete prefix with cumulative FLOP <= cap, dynamic student backward by actual routing, no Dev selection",
+    "rounds": 8
+  },
+  "training": {
+    "partition_seed": 0,
+    "training_seed": 1,
+    "binding_seed": 2,
+    "gamma": 0.9,
+    "alpha": 1,
+    "rho": 0.5,
+    "clients": 4,
+    "architectures": [
+      "ResNet10",
+      "ResNet12",
+      "ShuffleNet",
+      "Mobilenetv2"
+    ],
+    "pretrain_epochs": 0,
+    "local_epochs": 1,
+    "private_batch_size": 64,
+    "private_batches_per_client_round": 64,
+    "public_dataset": "CIFAR-100",
+    "public_members": 5000,
+    "public_membership_seed": 0,
+    "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "audit_batch_size": 256,
+    "communication": "asymhfl_val",
+    "fit_loader_seed": 20260910,
+    "paired_local_rng": "round_client_epoch_reset_v1",
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0
+    },
+    "max_grad_norm": 5,
+    "train_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+    "initialization_archive_sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+    "input_archive_sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351"
+  },
+  "pairing_sha256": {
+    "LOADED_INITIALIZATION.json": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097",
+    "audit_trace_c0.jsonl": "fa3325d63a79abbe4277b85d4aa325ee99e6295cfc47227c7a5b709b3df5e164",
+    "audit_trace_c1.jsonl": "a3bfde99a5159e4146dc04df0d729b1cbf70f23b04ed7b59d767077ac49c988b",
+    "audit_trace_c2.jsonl": "896d8c4e8d331f804ce799aedc35547700c83ba1787014b2ad41e87e390bafd5",
+    "audit_trace_c3.jsonl": "7b7af8f82785b2ac7c8f2cf512aef054df50c1d5b5a245af17ccb515ff95095d",
+    "exposure_trace.jsonl": "b8225fc0861bb0cc6703e369dece66401d895580dc0a47e927a45d1592a44fe2",
+    "local_batch_trace.jsonl": "34207fab8bfaad056db97eccd834bbd874f0e901eeb1f4b3ad5ec4f451ed97f8",
+    "public_trace.jsonl": "6ab4ab53380dfb62e8f9df0a8beb7556033e619575dd3d4d754bc4d2fa3ea86d"
+  },
+  "environment_except_uuid": {
+    "gpu_name": "Tesla V100S-PCIE-32GB",
+    "gpu_memory": 34072559616,
+    "compute_capability": [
+      7,
+      0
+    ],
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "python": "3.10.13",
+    "os": "22.04",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "pillow": "10.1.0",
+    "nvidia_driver": "570.124.06",
+    "python_packages_sha256": "aca50a5f59707843128e6b292bd7025e80f23ec149b39b6e6cf7a3cec589192b"
+  },
+  "resources": {
+    "image": "ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0",
+    "expected_torch": "2.1.0+cu118",
+    "expected_torchvision": "0.16.0+cu118",
+    "gpu_hours_limit": 6
+  },
+  "evaluation": {
+    "provenance": "HOLD_DEV_PROVENANCE",
+    "batch": 64,
+    "deterministic": true,
+    "tf32": false,
+    "fp32": true,
+    "model_views": [
+      1000,
+      15000,
+      15000
+    ],
+    "total": 124000,
+    "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+    "history_bundle_sha256": "8dabb32b7b856c298fc09cb14a939fb3482ac57c738ab67eaf7cd83d4174c475",
+    "draws_file_sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce",
+    "bootstrap": {
+      "unit": "shared source image",
+      "draws": 2000,
+      "seed": 20261201
+    },
+    "interval": [
+      0.025,
+      0.975
+    ],
+    "source_ids": "a9bcf1818d541a03001bc18bcc3ff96ac33a89ab8e1ee937646162be9bc4cc6e",
+    "row_order": {
+      "clean": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0",
+      "corrupted": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069",
+      "grid": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+    },
+    "phase3a_receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3",
+    "training_acceptance": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652",
+    "results_sha256": "bc3a1d8e817918e3015990eb5289d085b8e6186bdad7acfba0d897d06a69eae6",
+    "primary": "m2 minus rahfl_budget_s1",
+    "references": [
+      "m0",
+      "m1"
+    ],
+    "history_round": 40,
+    "metrics": [
+      "dsa",
+      "clean",
+      "corrupted",
+      "mixed",
+      "operator_grid",
+      "wcca",
+      "cfg"
+    ]
+  },
+  "proposed_only": {
+    "frozen": false,
+    "units": "DSA probability, all accuracy differences in pp",
+    "floor": "M0 S1 pooled Clean, Corrupted, Mixed minus 1 pp each",
+    "pooled_min_pp": -1,
+    "client_clean_mixed_min_pp": -3,
+    "client_dsa_flag_above": 0.02,
+    "continue_if": "technical pass, all floors and protections met, no flags, either DSA or utility path",
+    "dsa_path": "delta DSA <= -0.005 and upper < 0",
+    "utility_path": "DSA upper <= 0.002 and Mixed >= +0.8 pp and Mixed lower > 0",
+    "stop_if": "after technical pass: any floor or utility protection violation, or DSA lower > 0.002",
+    "otherwise": "HOLD; no automatic decision"
+  }
+}

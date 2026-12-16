@@ -1,0 +1,156 @@
+{
+  "checked_base": "d0045ee487f0e27760f4c86162ff9e1a8cf71901",
+  "status": "CPU_PREPARATION_CHECKS_ONLY",
+  "launch_authorized": false,
+  "lock_lf_sha256": "8d63c78c72ce3de422d584d6b8b03a3d42e528c47cc32129f55aa85ff68662eb",
+  "protocol_lf_sha256": "2e534ffd7ebdc37198fd2740c9199dca05183c18c473de2cae2a69a86479609f",
+  "inputs": {
+    "tf_saci_gate1_pilot_training_input.tar.gz": {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_gate1_pilot_20261125/tf_saci_gate1_pilot_training_input.tar.gz",
+      "bytes": 376349019,
+      "sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351"
+    },
+    "tf_saci_stage5a_seed1_initialization.tar.gz": {
+      "path": "C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_stage5a_20261208/tf_saci_stage5a_seed1_initialization.tar.gz",
+      "bytes": 89897296,
+      "sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535"
+    },
+    "phase3a_internal_dev.tar.gz": {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/inputs/phase3a_internal_dev.tar.gz",
+      "bytes": 80937382,
+      "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb"
+    }
+  },
+  "bounds": {
+    "step_patterns": [
+      [
+        0,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        0,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        0,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        0
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "per_round": [
+      109846250704896,
+      109691631882240,
+      110282415067136,
+      110177689849856,
+      110363469205504
+    ],
+    "minimum": 877533055057920,
+    "maximum": 882907753644032,
+    "next_minimum": 987224686940160,
+    "cap": 885677187432448,
+    "terminal": 8
+  },
+  "reproduced_legacy_flops": {
+    "private_f": 1413415289487360,
+    "private_b": 2795246463221760,
+    "dcl_f": 520764784640,
+    "dcl_b": 781147176960,
+    "public_f": 59367363706880,
+    "public_b": 32107481792512,
+    "routing_f": 86972167127040
+  },
+  "historical_unchanged_files": [
+    "RAHFL-master/loss.py",
+    "RAHFL-master/Dataset/dataaug.py",
+    "RAHFL-master/Dataset/augmentations.py",
+    "fedprime/methods/local_prime.py",
+    "fedprime/data/loaders.py",
+    "fedprime/data/strict_fit_audit.py",
+    "fedprime/communication/public_logits.py",
+    "fedprime/models/factory.py",
+    "scripts/run_cle_v2_moderate.py"
+  ],
+  "old_training_commit": "0323f1b4bce13c8f0ff94d142ae2b63cc86098f5",
+  "history_verified_arms": [
+    "m0",
+    "m1",
+    "m2"
+  ],
+  "history_predictions_verified": 12,
+  "history_draws_sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce",
+  "matrix_shape": [
+    2000,
+    1000
+  ],
+  "matrix_sha256": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+  "loader": {
+    "config_matches": true,
+    "fit_rows_32": true,
+    "c0_augmix_batch": [
+      [
+        64,
+        3,
+        32,
+        32
+      ],
+      [
+        64,
+        3,
+        32,
+        32
+      ],
+      [
+        64,
+        3,
+        32,
+        32
+      ],
+      [
+        64,
+        3,
+        32,
+        32
+      ]
+    ],
+    "audit_counts": [
+      1499,
+      1500,
+      1504,
+      1502
+    ],
+    "training": false
+  },
+  "rejected": [
+    "bad_lock",
+    "not_authorized",
+    "missing_output",
+    "missing_dataset",
+    "missing_round",
+    "missing_update",
+    "wrong_cost",
+    "upload_blocks_inference",
+    "tampered_log"
+  ],
+  "synthetic_pack_receipt_roundtrip": true,
+  "production_upload_or_gpu_tested": false,
+  "actual_counts": "not run",
+  "verdict": "AWAIT_JOINT_REVIEW",
+  "limits": "No model training, no new inference. Actual runtime, environment, hooks, full public and audit pairing pending authorized run."
+}

@@ -1,5 +1,5 @@
 {
-  "status": "ENGINEERING_PREPARATION_ONLY",
+  "status": "SCIENTIFIC_PROTOCOL_FROZEN",
   "name": "RAHFL-Budget-S1",
   "baseline": "d0045ee487f0e27760f4c86162ff9e1a8cf71901",
   "historical": {
@@ -208,8 +208,13 @@
       "cfg"
     ]
   },
-  "proposed_only": {
-    "frozen": false,
+  "decision": {
+    "frozen": true,
+    "priority": ["TECHNICAL_HOLD", "STOP", "DIAGNOSTIC_HOLD", "CONTINUE_TO_REVIEW", "HOLD"],
+    "precision": "unrounded point estimates and paired 95% interval bounds",
+    "technical_hold": "required identity, pairing, counts, core budget, inference, numerics or archive evidence fails or is missing",
+    "client_flag_action": "DIAGNOSTIC_HOLD if any client DSA delta exceeds client_dsa_flag_above after stop checks",
+    "scope": "M2 S1 minus RAHFL-Budget-S1 only. Continue means review, never automatic experimentation.",
     "units": "DSA probability, all accuracy differences in pp",
     "floor": "M0 S1 pooled Clean, Corrupted, Mixed minus 1 pp each",
     "pooled_min_pp": -1,

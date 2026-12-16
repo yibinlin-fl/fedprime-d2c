@@ -2,15 +2,15 @@
 
 Updated: 2026-12-16
 
-## 第三章｜RAHFL-Budget-S1 仅限准备
+## 第三章｜RAHFL-Budget-S1 已冻结，执行未授权
 
-[审议报告](../research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [机器草案](../../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [候选卡](../experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。从 d0045ee 准备到代码 24c4a65。按 M2 S1 核心代理上限，所有合法路由都只能完成原 RAHFL 日程前 8 轮。拟复用 3A 预测和重数，新增一臂四端。6 小时有超时风险。等待联合审议判据及作者另行授权。锁关闭，禁止推送、提交任务或自动增加实验。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。
+[冻结记录](../research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [启动卡](../experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。从 d0045ee 准备到代码 24c4a65。按 M2 S1 核心代理上限，所有合法路由都只能完成原 RAHFL 日程前 8 轮。拟复用 3A 预测和重数，新增一臂四端。审议版本 2ab1751。GPT 复算五种路由后认可终点和原判据，给出有条件 GO。Gemini 历史意见倾向停止扩展，作者仅授权冻结。协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。云端单 V100S，6 小时整任务限时待平台核实，慢情景可能超时。禁止本地 3050 训练或推理。锁关闭，禁止推送、提交任务或自动增加实验。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。
 
 ## 第三章 V1.1｜Seed 0 同评完成
 
 [八模型结果](../research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json)。执行基线 1081266253239396d3ffaed4442ccd7f3e77fd95 已推送，作者提交一次云端推理。CPU 验收与 2,000 次共享源图统计通过。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。
 
-交付 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt，机器结果同根 analysis/cloud_s0/。保留 HOLD_DEV_PROVENANCE 和历史判定。评审后仅准备上方候选对照。
+交付 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt，机器结果同根 analysis/cloud_s0/。保留 HOLD_DEV_PROVENANCE 和历史判定。评审后仅冻结上方对照。
 
 ## CLE-HFL｜Phase 3B 技术 PASS，科学 INCONCLUSIVE_HOLD
 

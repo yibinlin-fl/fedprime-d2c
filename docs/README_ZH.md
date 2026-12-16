@@ -2,7 +2,7 @@
 
 Updated: 2026-12-16
 
-## 第三章有限预算验证（科学冻结，执行未授权，exp/tf-saci）
+## 第三章有限预算验证（科学冻结，单次授权，exp/tf-saci）
 
 - [RAHFL-Budget-S1 冻结记录](research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [OpenI 启动卡](experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。
 

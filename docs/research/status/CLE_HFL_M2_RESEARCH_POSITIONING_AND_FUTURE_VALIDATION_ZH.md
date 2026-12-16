@@ -6,7 +6,7 @@
 
 原 [V1.0 核查](CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md)和候选值只供追溯。V1.1 取代其 §5.3 中要求同轮近似与等预算优势同时成立的提议。保留 Phase 3B 技术 PASS、INCONCLUSIVE_HOLD、3A STOP 和全部历史判定，关闭 B3、B4 及追加归因，最后一次偏置诊断已结束。M2 继续作为主要候选，算法和 λ 不变，论文方法待定。
 
-[S0 末轮同评](CLE_HFL_M2_S0_DEV_RESULTS_ZH.md)已完成。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。同轮独立优势缺少支持。Gemini 此前倾向停止扩展，GPT 复算五种资格情形后给出有条件 GO。保留战略分歧。作者仅批准冻结 [RAHFL-Budget-S1](CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md)。下文为历史候选路线，当前唯一终点为原 40 轮日程的 8 轮前缀。不上完整 40 轮，不以 Dev 选轮，不扩展方法。最低效用、端级防线、继续与停止条件沿用审议版本并正式冻结，未授权训练。
+[S0 末轮同评](CLE_HFL_M2_S0_DEV_RESULTS_ZH.md)已完成。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。同轮独立优势缺少支持。Gemini 此前倾向停止扩展，GPT 复算五种资格情形后初评有条件 GO，作者最新转述为建议 GO。保留战略分歧。作者已批准唯一一次 [RAHFL-Budget-S1](CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md)。下文为历史候选路线，当前唯一终点为原 40 轮日程的 8 轮前缀。不上完整 40 轮，不以 Dev 选轮，不扩展方法。最低效用、端级防线、继续与停止条件沿用审议版本并正式冻结，授权仅限本次预算实验。
 
 ### 四类主张分别判断
 

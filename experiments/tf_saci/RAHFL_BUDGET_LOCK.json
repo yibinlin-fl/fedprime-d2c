@@ -1,5 +1,5 @@
 {
-  "launch_authorized": false,
+  "launch_authorized": true,
   "files": {
     "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json": "e1a2ec02326aace1407cae38dbf3e18ebc1929a3259ced050de69f66a5971d44",
     "experiments/tf_saci/rahfl_budget.py": "b50de202214f0ec0d7c456017ad72dffa44e05a2d3cf103b0efbaef1fb82a802",

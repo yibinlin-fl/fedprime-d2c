@@ -1,6 +1,6 @@
-# RAHFL-Budget-S1｜OpenI 三部分启动卡（科学冻结版）
+# RAHFL-Budget-S1｜OpenI 三部分启动卡（正式授权版）
 
-**协议已冻结，作者尚未授权执行，禁止提交。** 本地准备代码 `24c4a65dff5541407966200c8de9e9f64a8c2055` 未推送。当前 `launch_authorized=false`。作者另行批准并生成授权提交后，须用唯一执行提交和新锁 LF SHA-256 更新本卡，核对 GitHub 与 OpenI 项目分支快照。当前没有正式执行版本。审议版本 `2ab1751d53f9f4c0c51d3320d68257888c19438c`。冻结协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。本轮 GPT 为有条件 GO，Gemini 保留停止扩展意见，作者仅批准本地冻结。
+**作者正式授权唯一一次云端实验，由作者本人提交。** 冻结提交 `911afc14ddcb18e657649de0b6d25a7e7b62b4c9`。当前 `launch_authorized=true`。正式执行提交以本次仅翻转授权位并同步文档的提交为准，提交后核验 GitHub 实际分支并将完整提交写入 `D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/RAHFL_BUDGET_S1_OPENI_AUTHORIZED_ZH.md`。OpenI 项目同步后核对该版本。审议版本 `2ab1751d53f9f4c0c51d3320d68257888c19438c`。冻结协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。作者转述 GPT 最终建议 GO。保留 Gemini 此前倾向停止 M2 扩展的意见。禁止重复提交。
 
 ## 1. 输入数据集
 
@@ -20,7 +20,7 @@ SSA 历史权限为公开，初始化及 Dev 按原授权访问。三个资源�
 | C:/Users/asus/Desktop/FedPRIME-D2C/local_runs/tf_saci_stage5a_20261208/tf_saci_stage5a_seed1_initialization.tar.gz | 89897296 | 644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535 |
 | D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/inputs/phase3a_internal_dev.tar.gz | 80937382 | f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb |
 
-## 2. 唯一正式任务（尚未获准执行）
+## 2. 唯一正式任务（作者本人提交）
 
 | 网页栏位 | 拟填内容 |
 |---|---|
@@ -36,14 +36,14 @@ SSA 历史权限为公开，初始化及 Dev 按原授权访问。三个资源�
 | 模型 | 留空 |
 | 代码分支 | exp/tf-saci，另核对授权版本完整提交 |
 | 启动文件 | scripts/openi_rahfl_budget_s1.py |
-| 声明与提交 | 作者阅读并确认平台声明，批准后本人仅提交一次 |
+| 声明与提交 | 作者阅读并确认平台声明，本人仅提交一次 |
 
 | 运行参数名 | 网页值 | 限制 |
 |---|---|---|
-| source_lock_sha256 | 暂不填 | 正式授权提交产生后，填写其新锁的 64 位 LF SHA-256 |
-| confirm_full | true | 仅正式授权后填写 |
+| source_lock_sha256 | `e00184923121c108b5708d36db4f4879a603d6cc2929490608a3c5993db8f2d9` | 授权锁的 64 位 LF SHA-256 |
+| confirm_full | true | 小写字符串 |
 
-参数名不带 --，清空旧参数。此处 full 指完成唯一预算前缀与同任务评价。当前锁 `experiments/tf_saci/RAHFL_BUDGET_LOCK.json` 的 LF SHA-256 为 `d2ffbe1f60182263e9e323260c0dc82c65093659f0bd0cd16b353e513190526b`，**不可用作正式参数**。
+参数名不带 --，清空旧参数。此处 full 指完成唯一预算前缀与同任务评价。当前锁 `experiments/tf_saci/RAHFL_BUDGET_LOCK.json` 的 LF SHA-256 为 `e00184923121c108b5708d36db4f4879a603d6cc2929490608a3c5993db8f2d9`。不要填冻结前的旧锁或协议指纹。
 
 内部标识为 cle_rahfl_budget_s1，arm 为 rahfl_budget_s1。分区 0、绑定 2、训练 Seed 1，原 40 轮配方只取前 8 轮。单 V100S，Python 3.10.13，Torch 2.1.0+cu118，torchvision 0.16.0+cu118，驱动 570.124.06，除 UUID 外核对 3A 环境指纹与 c2net 可用性。CPU 准备回执仅覆盖本地可验项。禁止用本机 3050 训练或推理。
 
@@ -63,7 +63,7 @@ SSA 历史权限为公开，初始化及 Dev 按原授权访问。三个资源�
 | 分类 / 研究方向 | 计算机视觉 / 图像分类 |
 | 授权许可 | 留空，不新增对外授权 |
 | 简介 | tf-saci-rahfl-budget-s1 的四端第8轮终点、训练状态、配对与算量证据，仅用于授权复核 |
-| 来源任务 | tf-saci-rahfl-budget-s1，任务 ID 和授权提交待执行后登记 |
+| 来源任务 | tf-saci-rahfl-budget-s1，任务 ID 待创建后登记，授权提交见本卡版本记录 |
 | 文件 | cle_rahfl_budget_s1_recovery_outputs.tar.gz |
 | 复用 | 限授权账号搜索 cle-rahfl-budget-s1-export，收藏并选择核验过的版本，按原包 SHA-256 验挂载 |
 

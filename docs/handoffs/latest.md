@@ -2,9 +2,9 @@
 
 Updated: 2026-12-16
 
-## 第三章｜RAHFL-Budget-S1 已冻结，执行未授权
+## 第三章｜RAHFL-Budget-S1 已冻结并授权，待作者提交一次
 
-[冻结记录](../research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [启动卡](../experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。从 d0045ee 准备到代码 24c4a65。按 M2 S1 核心代理上限，所有合法路由都只能完成原 RAHFL 日程前 8 轮。拟复用 3A 预测和重数，新增一臂四端。审议版本 2ab1751。GPT 复算五种路由后认可终点和原判据，给出有条件 GO。Gemini 历史意见倾向停止扩展，作者仅授权冻结。协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。云端单 V100S，6 小时整任务限时待平台核实，慢情景可能超时。禁止本地 3050 训练或推理。锁关闭，禁止推送、提交任务或自动增加实验。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。
+[冻结记录](../research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [启动卡](../experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。从 d0045ee 准备到代码 24c4a65。按 M2 S1 核心代理上限，所有合法路由都只能完成原 RAHFL 日程前 8 轮。拟复用 3A 预测和重数，新增一臂四端。审议版本 2ab1751。GPT 复算五种路由后认可终点和原判据，初评有条件 GO，作者最新转述为建议 GO。Gemini 历史意见倾向停止扩展。作者已授权单次云端实验与实验分支正常推送。协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。云端单 V100S，6 小时整任务限时待平台核实，慢情景可能超时。禁止本地 3050 训练或推理。冻结基线 911afc14ddcb18e657649de0b6d25a7e7b62b4c9，本次锁已开启，执行身份和参数见 `D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/RAHFL_BUDGET_S1_OPENI_AUTHORIZED_ZH.md`。作者自行提交一次，不自动提交或追加。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。
 
 ## 第三章 V1.1｜Seed 0 同评完成
 

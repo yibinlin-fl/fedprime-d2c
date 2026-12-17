@@ -14,6 +14,8 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
+[Seed 1 Grid 缓存诊断](docs/research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md)与[逐端统计](deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)已完成。M2 / RAHFL-Budget 最大概率均值 .6922 / .5114，熵 .8785 / 1.3618 nat。绑定错误类 Top-1 净增 14.074 / 7.913 pp。共同正确参考配对占 24.15%，条件 DSA .120426 / .057519。固定温度改变幅度，决策差异仍在。DSA 衡量定向概率响应，无法单独识别完整捷径依赖或分离置信度的因果贡献。原 STOP 不变，等待评审。
+
 **RAHFL-Budget-S1 四件回传技术 PASS，冻结判据 STOP，等待论文定位联合评审。** [结果报告](docs/research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [配对证据](deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂归档](deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。
 
 作者转述 GPT 复算后建议执行，Gemini 历史意见倾向停止扩展。冻结版本 911afc14ddcb18e657649de0b6d25a7e7b62b4c9，执行 ef7d0ef329e1aa354a1d25b27dbfc8be0a95fb7f。单 V100S 云端训练 8 轮、先回传 Recovery 再隔离推理，至最终上传前约 3 小时。核心代理 878.019 对 M2 的 885.677 TFLOP，通信、曝光和系统耗时不同。124,000 张次通过验收，原 3A 预测和 2,000 次共享抽样已复用。统计字段 AWAIT_JOINT_REVIEW 原样保留。作者确认已保存云端模型，导出副本指纹及有效期待核。D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/ 存放四件原件、统计和 BUDGET_S1_JOINT_REVIEW_ZH.txt。执行锁保留历史状态，一次性授权已使用。

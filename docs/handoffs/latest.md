@@ -4,6 +4,8 @@ Updated: 2026-12-17
 
 ## 第三章｜RAHFL-Budget-S1 回传技术 PASS，按冻结规则 STOP
 
+[Grid 置信度诊断](../research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md) · [四臂统计](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)。R 预测更平坦，四端绑定错误类 Top-1 净增也更低。共同正确子集仍有差距，不能归因于单一机制。未重新推理，原 STOP 不变，待评审。
+
 [结果报告](../research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [回执及判据](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂云端索引](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。执行 ef7d0ef329e1aa354a1d25b27dbfc8be0a95fb7f。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。
 
 唯一任务已用完。作者确认云端已保存，导出副本待独立核验。D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/ 下有 returns、analysis、BUDGET_S1_JOINT_REVIEW_ZH.txt。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。等待作者、GPT、Gemini 讨论论文定位，不追加实验。

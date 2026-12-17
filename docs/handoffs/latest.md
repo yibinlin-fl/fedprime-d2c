@@ -2,6 +2,10 @@
 
 Updated: 2026-12-17
 
+## 第三章｜M3 联合设计 REVISE，等待 GPT 与作者决定
+
+[一次性只读核查](../research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [轻量统计](../../deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。δ=1 的冲突与 Clean 均重比 2.184，未达 2.5，另四项通过。支持内目标纯度 44.66%，覆盖 41.07%。暂不进入 Seed 1 训练，无参数搜索或 GPU 授权，历史判定不变。
+
 ## 第三章｜RAHFL-Budget-S1 回传技术 PASS，按冻结规则 STOP
 
 [Grid 置信度诊断](../research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md) · [四臂统计](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)。R 预测更平坦，四端绑定错误类 Top-1 净增也更低。共同正确子集仍有差距，不能归因于单一机制。未重新推理，原 STOP 不变，待评审。

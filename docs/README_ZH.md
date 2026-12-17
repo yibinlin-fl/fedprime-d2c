@@ -2,6 +2,10 @@
 
 Updated: 2026-12-17
 
+## 第三章 M3（CR-TMS）联合设计 REVISE
+
+- [Seed 1 冻结 fit 偏置可行性核查](research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [分端统计及指纹](../deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。
+
 ## 第三章有限预算验证（回传 PASS，冻结判据 STOP，exp/tf-saci）
 
 - [Seed 1 Grid 预测与 DSA 边界诊断](research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md) · [轻量统计](../deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)。

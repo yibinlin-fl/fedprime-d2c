@@ -14,6 +14,8 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
+**M3（CR-TMS）联合设计评审 REVISE，单次只读筛查未满足全部条件，暂不训练。** [核查报告](docs/research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [统计](deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。在 Seed 1 复用的 33,995 行 M2 fit 缓存上，δ=0 → 1，冲突与 Clean 平均总权重比 1.173 → 2.184，仍低于 2.5。支持内目标纯度 33.34% → 44.66%，目标覆盖 73.33% → 41.07%。C1 缺目标列，C3 Clean 激活仍达 54.01%。未测训练梯度或效用，不追加参数搜索。下一步仅待 GPT 与作者决定是否实施，保留全部历史判定。
+
 [Seed 1 Grid 缓存诊断](docs/research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md)与[逐端统计](deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)已完成。M2 / RAHFL-Budget 最大概率均值 .6922 / .5114，熵 .8785 / 1.3618 nat。绑定错误类 Top-1 净增 14.074 / 7.913 pp。共同正确参考配对占 24.15%，条件 DSA .120426 / .057519。固定温度改变幅度，决策差异仍在。DSA 衡量定向概率响应，无法单独识别完整捷径依赖或分离置信度的因果贡献。原 STOP 不变，等待评审。
 
 **RAHFL-Budget-S1 四件回传技术 PASS，冻结判据 STOP，等待论文定位联合评审。** [结果报告](docs/research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [配对证据](deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂归档](deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。

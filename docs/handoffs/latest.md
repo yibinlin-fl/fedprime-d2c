@@ -1,8 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-17
+Updated: 2026-12-18
 
-## 第三章｜M3 联合设计 REVISE，等待 GPT 与作者决定
+## 第三章｜M3-CR-CST 仅供评审
+
+[CR-CST 零训练报告与四端样例](../../deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](../../deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。四端 M2 供体选择均有富集，但固定 0.5 迁移相对随机只增加 0.53 pp 供体概率，转入供体类少 6/1,000，真类准确率下降 2.60 pp。建议本版不训练，待评审。未解锁 GPU，历史判定不变。
+
+## 第三章｜M3-CR-TMS 保留 REVISE
 
 [一次性只读核查](../research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [轻量统计](../../deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。δ=1 的冲突与 Clean 均重比 2.184，未达 2.5，另四项通过。支持内目标纯度 44.66%，覆盖 41.07%。暂不进入 Seed 1 训练，无参数搜索或 GPU 授权，历史判定不变。
 

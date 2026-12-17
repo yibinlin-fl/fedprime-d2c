@@ -1,6 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-17
+Updated: 2026-12-18
+
+## 第三章 M3-CR-CST（仅 CPU 可行性诊断）
+
+- [CR-CST 零训练报告与四端样例](../deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](../deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。
 
 ## 第三章 M3（CR-TMS）联合设计 REVISE
 

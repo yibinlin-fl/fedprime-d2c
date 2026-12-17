@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-17，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-18，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -14,7 +14,9 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**M3（CR-TMS）联合设计评审 REVISE，单次只读筛查未满足全部条件，暂不训练。** [核查报告](docs/research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [统计](deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。在 Seed 1 复用的 33,995 行 M2 fit 缓存上，δ=0 → 1，冲突与 Clean 平均总权重比 1.173 → 2.184，仍低于 2.5。支持内目标纯度 33.34% → 44.66%，目标覆盖 73.33% → 41.07%。C1 缺目标列，C3 Clean 激活仍达 54.01%。未测训练梯度或效用，不追加参数搜索。下一步仅待 GPT 与作者决定是否实施，保留全部历史判定。
+**M3-CR-CST 已完成一次零训练核查，建议本版不进入 Seed 1 训练，等待评审。** [CR-CST 零训练报告与四端样例](deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。GPT 与 Gemini 优先验证跨端残差引导的单视图跨类频谱迁移。160 组真实曝光哈希匹配，同批异类供体绑定一致率为 M2 70.13%、M1 60.41%、同类随机期望 45.20%。四端冻结 M2 第 40 轮 CPU 检查共 1,000 个 fit 受体，固定幅值混合 0.5。排序相对随机的供体概率 +0.53 pp，转向供体 79 对 85，真类准确率原图 81.7%、随机 55.8%、排序 53.2%。支持供体筛选，额外决策响应与受体语义保持证据不足。未测训练后效应，未授权新实验。
+
+**M3（CR-TMS）联合设计评审 REVISE，单次只读筛查未满足全部条件，暂不训练。** [核查报告](docs/research/status/CLE_HFL_M3_TMS_FEASIBILITY_ZH.md) · [统计](deliverables/cle_hfl_m3_20261217/M3_TMS_FIT.json)。在 Seed 1 复用的 33,995 行 M2 fit 缓存上，δ=0 → 1，冲突与 Clean 平均总权重比 1.173 → 2.184，仍低于 2.5。支持内目标纯度 33.34% → 44.66%，目标覆盖 73.33% → 41.07%。C1 缺目标列，C3 Clean 激活仍达 54.01%。未测训练梯度或效用，不追加参数搜索。CR-TMS 保留 REVISE 及全部历史判定。
 
 [Seed 1 Grid 缓存诊断](docs/research/status/CLE_HFL_GRID_DSA_DIAGNOSTIC_ZH.md)与[逐端统计](deliverables/cle_hfl_rahfl_budget_s1_20261216/GRID_DSA_DIAGNOSTIC.json)已完成。M2 / RAHFL-Budget 最大概率均值 .6922 / .5114，熵 .8785 / 1.3618 nat。绑定错误类 Top-1 净增 14.074 / 7.913 pp。共同正确参考配对占 24.15%，条件 DSA .120426 / .057519。固定温度改变幅度，决策差异仍在。DSA 衡量定向概率响应，无法单独识别完整捷径依赖或分离置信度的因果贡献。原 STOP 不变，等待评审。
 

@@ -1,6 +1,6 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-16，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-17，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
 **第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。联合评审关闭 B3 追加归因，研究重点转向强基线竞争力、成本、安全和泛化。B3-Graph 补验通过，科学归因 INCONCLUSIVE_HOLD。
 
@@ -126,6 +126,6 @@ M2 沿用 AsymHFL-val 联邦蒸馏框架，未启用 RAHFL 的 AugMix、JSD 或 
 
 第三章研究轻量跨客户端捷径抑制。去偏可间接改善损坏分类，无法保证补回受损语义。M2 对严格 Seed 1 M0 的 DSA 约降 31.65%，Corrupted +1.378 pp，Clean 与 Mixed 区间跨零。C1 Clean −3.3 pp 的 STOP 不变。M2 相对 M1 在四端都将偏置能量从 Clean 向 Corrupted 倾斜，B3 方向相反。总 RMS 匹配不能推出梯度匹配。低于均匀参考的 Clean BA 仍可能来自过减或类别反向。仅凭这些 fit 现象不能建立主模型因果机制。
 
-[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)记录 V1.1 联合决策。可靠支持内 M2 四端 Clean 平均 margin 均低于 M1，仅 C3 均值与中位数均为负，未证明梯度机制。归因训练和偏置诊断到此结束。优先路线 B，区分同轮低成本近似、等核心计算优势与最低效用下的权衡，另评路线 A 的同轮独立性能。暂缓互补。四端一次性 FP64 估算 150,480 B 与第四节 FP32 情景分开。[S0 固定末轮同评](CLE_HFL_M2_S0_DEV_RESULTS_ZH.md)已完成。RAHFL 七项汇总点估计占优，M2 的核心训练算量代理较低，等预算性能未测。等待联合评审。
+[长期科研备忘录](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)记录 V1.1 联合决策。可靠支持内 M2 四端 Clean 平均 margin 均低于 M1，仅 C3 均值与中位数均为负，未证明梯度机制。归因训练和偏置诊断到此结束。优先路线 B，区分同轮低成本近似、等核心计算优势与最低效用下的权衡，另评路线 A 的同轮独立性能。暂缓互补。四端一次性 FP64 估算 150,480 B 与第四节 FP32 情景分开。[S0 固定末轮同评](CLE_HFL_M2_S0_DEV_RESULTS_ZH.md)已完成。RAHFL 七项汇总点估计占优，M2 的核心训练算量代理较低，[S1 有限预算实验](CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md)中 M2 的 Mixed 高 13.184 pp，但 DSA 高 .061476，区间下界超过 +.002，按冻结判据 STOP。保留分类收益证据，暂停方法扩展，等待论文定位评审。
 
 [当前证据链](../../../RESEARCH_CURRENT_STATE.md) · [Phase 1](CLE_HFL_CROSS_CLIENT_SHORTCUT_IDENTIFIABILITY_PHASE1_ZH.md) · [Phase 2A](CLE_HFL_CROSS_CLIENT_PHASE2A_VALIDATION_ZH.md) · [Phase 3B 冻结判据](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)

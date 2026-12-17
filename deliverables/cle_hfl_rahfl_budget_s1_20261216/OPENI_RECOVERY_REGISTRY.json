@@ -1,0 +1,162 @@
+{
+  "as_of": "2026-12-17",
+  "policy": "先查同一任务版本的有效云端归档。按权限在我拥有的或搜索所有者和英文名收藏，选准确版本挂载，核文件名、字节和哈希。收藏不赋权，不重复训练，不默认下载模型。未核实字段不能用英文名或任务日期补齐。",
+  "evidence": [
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3a_cloud_eval_20261212/analysis_seed1/ACCEPTANCE.json",
+      "sha256": "a11bbdee466e6caa98159572970a8d67db4056046781a18f87714f05725ad217"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_STATUS.json",
+      "sha256": "a9eb766e3a460b9e9291260c2f8e0de9c5224a4072f3a7493b7776dbc543a6c5"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/PHASE3B_EXECUTION_RECEIPT.json",
+      "sha256": "75c797601cabb42bf10c71aed1d66e9315647de3f61f8b07f84e5486637df29f"
+    },
+    {
+      "path": "D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/returns/cle_rahfl_budget_s1_STATUS.json",
+      "bytes": 33100,
+      "sha256": "3b4e1686611b2fc2c5dc9db116fc25f58fa917fa4955f925071f2a71bf1fb093"
+    }
+  ],
+  "assets": {
+    "m0": {
+      "owner": "yundan",
+      "display_name": "CLE-HFL-复验M0",
+      "english_name": "cle-p3a-m0-s1-export",
+      "task": "tf-saci-phase3a-m0-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+      "source_sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+      "archived_file_sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+      "archive_bytes": 272419477,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 历史经搜索、收藏挂载成功。当前跨账号授权待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "m1": {
+      "owner": "suying",
+      "display_name": "CLE-HFL-复验M1",
+      "english_name": "cle-p3a-m1-s1-export",
+      "task": "tf-saci-phase3a-m1-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m1_s1_recovery_outputs.tar.gz",
+      "source_sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526",
+      "archived_file_sha256": "afa70f2b171a241baace7344f91c68ffd57631e209f7300059f0129577d49526",
+      "archive_bytes": 272404858,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 历史经搜索、收藏挂载成功。当前跨账号授权待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "m2": {
+      "owner": "chujiu",
+      "display_name": "CLE-HFL-复验M2",
+      "english_name": "cle-p3a-m2-s1-export",
+      "task": "tf-saci-phase3a-m2-s1",
+      "task_source": "历史启动卡",
+      "execution_reference": "22c502d2292bafed78b67510bec8e4ab3577ccd9",
+      "source_file": "tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz",
+      "source_sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f",
+      "archived_file_sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f",
+      "archive_bytes": 272406173,
+      "evidence": "作者确认导出，历史 3A 云端推理已读取对应字节。权限与保留期须另核。",
+      "visibility": "待确认",
+      "access": "chujiu 自有，历史推理可读。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认"
+    },
+    "b3_graph": {
+      "owner": "chujiu",
+      "display_name": "CLE-HFL-归因B3",
+      "english_name": "cle-p3b-b3-graph-s1-export",
+      "task": "tf-saci-phase3b-b3-graph-s1",
+      "task_source": "作者确认",
+      "execution_reference": "3efc991b0511cca8b4a6e0f5784d923f7d4582cf",
+      "source_file": "tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
+      "source_sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168",
+      "archived_file_sha256": "待确认",
+      "archive_bytes": "待确认",
+      "evidence": "作者确认已导出。已独立核对补回的 Recovery 与任务 STATUS 同哈希，并检查包内全部成员。云端私有导出副本的实际访问和独立哈希仍待确认。",
+      "visibility": "私有",
+      "access": "chujiu 自有，其他账号先获私有授权。实际读取待核。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认",
+      "category": "计算机视觉",
+      "application": "图像分类",
+      "license_field": "留空",
+      "description": "CLE-HFL Phase 3B B3-Graph Seed 1 正式实验恢复归档，保存第20、30、40轮四端模型权重及训练恢复证据，用于后续科研复核和模型复用。",
+      "local_copy": {
+        "path": "D:/ResearchProjects/FedPRIME-D2C/phase3b_20261214/returns/tf_saci_phase3b_b3_graph_s1_recovery_outputs.tar.gz",
+        "bytes": 272404630,
+        "sha256": "c45b0e4ad96e086caf5b6dd5d17fb8787e157f4aee1662f9d7b72ac23825c168"
+      },
+      "source_bytes": 272404630,
+      "local_recovery_matches_status": true,
+      "local_copy_origin": "作者补回，同任务哈希。未指定来自原任务或导出副本。"
+    },
+    "rahfl_budget_s1": {
+      "owner": "chujiu",
+      "display_name": "CLE-HFL-预算RAHFL-S1",
+      "english_name": "cle-rahfl-budget-s1-export",
+      "task": "tf-saci-rahfl-budget-s1",
+      "task_source": "授权卡与作者任务截图，任务 ID 待核",
+      "execution_reference": "ef7d0ef329e1aa354a1d25b27dbfc8be0a95fb7f",
+      "source_file": "cle_rahfl_budget_s1_recovery_outputs.tar.gz",
+      "source_sha256": "80d2a67db6f1244b9b5a7ccc30c7627e4304285fcabe176c0d990b357e360ee1",
+      "source_bytes": 186282812,
+      "archived_file_sha256": "待确认",
+      "archive_bytes": "待确认",
+      "visibility": "待确认",
+      "planned_visibility": "私有",
+      "evidence": "作者确认已在云端保存。账号与中英文名沿用授权卡，实际导出目的地和权限待网页核对。源包字节与 SHA-256 取自已验 STATUS，未下载权重、未独立验导出副本。",
+      "access": "优先从 chujiu 授权归档按英文名查找，核版本及源包哈希后挂载。其他账号先核权限。",
+      "task_id": "待确认",
+      "resource_id": "待确认",
+      "dataset_url": "待确认",
+      "version": "待确认",
+      "archive_time": "待确认",
+      "expires_at": "待确认",
+      "current_mount_verified": "待确认",
+      "task_result_expiry": "待确认",
+      "round": 8,
+      "checkpoints_sha256": {
+        "client_0.pt": "a1f24a2cf573535ade6e3f52b92798ef432bff3353f35fa2e44f3b379dcb08a8",
+        "client_1.pt": "a5a500f39e14b35dbf0f92ca3f904d3a97684e9571db71cbebac2ac5ea003080",
+        "client_2.pt": "8a078ebd8a6c2718eb91c2702215611abbb648435bb7c6858cb2e4aaf0b4c40d",
+        "client_3.pt": "86ee09147edb9c02c1536d751299d0c99e7e02dcb073452b123c77d0bf80b8e4"
+      }
+    }
+  },
+  "previous_registry": {
+    "path": "deliverables/cle_hfl_phase3b_20261214/OPENI_RECOVERY_REGISTRY.json",
+    "bytes": 6003,
+    "sha256": "4796f420925d53fc6a2af7ed1a23694cc8f5fa456864275c85a589421fd5275c"
+  }
+}

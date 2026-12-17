@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-16，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-17，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -14,9 +14,9 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**RAHFL-Budget-S1 协议及判据已冻结，作者正式授权唯一任务，待本人提交。** 基线 d0045ee487f0e27760f4c86162ff9e1a8cf71901，准备代码 24c4a65dff5541407966200c8de9e9f64a8c2055。按作者转述，GPT 已审阅报告与候选协议并复算五种资格情形，认可第 8 轮及原判据，最初给出 CONDITIONAL_GO，作者最新转述为建议 GO。Gemini 先前倾向停止 M2 扩展，保留分歧。作者已批准解锁、正常推送 exp/tf-saci 及云端单次实验。冻结提交 911afc14ddcb18e657649de0b6d25a7e7b62b4c9。审议版本 2ab1751d53f9f4c0c51d3320d68257888c19438c，冻结协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。为 12 月底初稿收敛，不追加方法。参见[综合报告及冻结止损线](docs/research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md)、[冻结协议](experiments/tf_saci/rahfl_budget_s1.json)、[CPU 回执](deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json)、[正式启动卡](docs/experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。
+**RAHFL-Budget-S1 四件回传技术 PASS，冻结判据 STOP，等待论文定位联合评审。** [结果报告](docs/research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [配对证据](deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂归档](deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。
 
-M2 S1 的 885,677,187,432,448 FLOP 核心代理上限可容纳原 RAHFL-fidelity 日程前 8 轮，合法路由下第 9 轮必超支。只授权训练这一臂并同任务推理四端，复用 3A M0/M1/M2 的正式预测和原 2,000 次抽样，主差值 M2 S1−预算臂。通信、曝光、端到端耗时不匹配。单 V100S 预计 4.6–5.2 小时，上限 6 小时，入口约 5 小时 50 分超时，先回传 Recovery 再隔离推理。慢情景存在超时风险，平台整任务限时待核实。禁止本地 RTX 3050 训练或推理。授权锁已开启，LF SHA-256 为 `e00184923121c108b5708d36db4f4879a603d6cc2929490608a3c5993db8f2d9`。执行提交与推送核验见 `D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/RAHFL_BUDGET_S1_OPENI_AUTHORIZED_ZH.md`。尚未代作者提交任务，无新科研结论。
+作者转述 GPT 复算后建议执行，Gemini 历史意见倾向停止扩展。冻结版本 911afc14ddcb18e657649de0b6d25a7e7b62b4c9，执行 ef7d0ef329e1aa354a1d25b27dbfc8be0a95fb7f。单 V100S 云端训练 8 轮、先回传 Recovery 再隔离推理，至最终上传前约 3 小时。核心代理 878.019 对 M2 的 885.677 TFLOP，通信、曝光和系统耗时不同。124,000 张次通过验收，原 3A 预测和 2,000 次共享抽样已复用。统计字段 AWAIT_JOINT_REVIEW 原样保留。作者确认已保存云端模型，导出副本指纹及有效期待核。D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/ 存放四件原件、统计和 BUDGET_S1_JOINT_REVIEW_ZH.txt。执行锁保留历史状态，一次性授权已使用。
 
 **Phase 3B B3-Graph Seed 1 技术 PASS，科学裁决 INCONCLUSIVE_HOLD。** 补件消除了原 TECHNICAL_HOLD。M2−B3 的 DSA −.022616 [−.024296, −.020950]、Clean +3.450 pp、Mixed +3.229 pp，两条正向路径均通过。但 B3−M0 Clean −3.300 pp、Mixed −2.465 pp 均触发弱对照，真实类别对齐的独立贡献仍未确定。作者、GPT 与 Gemini 已联合评审，保留原判，关闭 B3 追加归因训练。禁止追加置换种子、B4/B5、针对 C1 调参或外推单次置换。
 
@@ -26,7 +26,7 @@ M2 S1 的 885,677,187,432,448 FLOP 核心代理上限可容纳原 RAHFL-fidelity
 
 新窗口最小阅读顺序为本文件 → [当前方法总纲](docs/research/status/CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md) → [V1.1 统一评价结果](docs/research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md)。追溯实现可读 [Phase 3B 协议及 CPU 验收](docs/research/status/CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)。交接导航见 [latest](docs/handoffs/latest.md) 和[文档索引](docs/README_ZH.md)。检查实现时再读[机器协议](experiments/tf_saci/cross_client_phase3b_protocol.json)、[证据索引](deliverables/cle_hfl_phase3b_20261214/CPU_EVIDENCE_INDEX.json)和[源码锁](experiments/tf_saci/PHASE3B_SOURCE_LOCK.json)。
 
-### 第三章收敛 V1.1 · Seed 0 同评技术验收通过，有限预算协议已冻结
+### 第三章收敛 V1.1 · Seed 0 同评技术验收通过，有限预算对照已完成
 
 [本轮同评](docs/research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收索引](deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json)。作者提交，执行基线 1081266253239396d3ffaed4442ccd7f3e77fd95 已推送。V100S 同任务八份末轮权重、248,000 张次、CPU 2,000 次配对统计完成。M2 S0 对旧 RTX 的 Grid 预测类别全同，另两视图命中无翻转，仅此组桥接。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。评审材料在 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt。
 
@@ -46,9 +46,9 @@ M2 相对 M1 已有 DSA 降低和分类效用改善证据。相对历史 PEW+BER
 
 联合评审优先路线 B、保留 A、暂缓 C。四种主张分开评估，即同轮低成本近似、等计算优势、满足最低效用的权衡、同轮独立性能。取消 V1.0 的联合要求，不设新阈值。M2 S1 对 M0 的 DSA 相对降 31.65%，核心算量约增 0.33%。相对历史 R/Aug 的估算节约约 79.82%/62.69%，未证系统加速或严格优势。8.07 轮为历史粗算，当前以前述逐轮上下界为准。原成本账本与评审 TXT 内容一致，仅换行不同。
 
-作者提交前核对平台时限与同步版本。同轮未见整体性能优势，若应用底线无法接受损失且无明确预算价值，建议停止方法扩展。除本次授权外，无额外训练、推送、γ=0、独立启封或第四章授权。保留历史全部 STOP/HOLD。
+当前建议停止 M2 追加实验，保留同轮与等算量问题各自的结论，讨论分类收益和定向风险之间的权衡。无额外训练、推送、γ=0、独立启封或第四章授权。保留历史全部 STOP/HOLD。
 
-[投稿与最小充分证据规范](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)按 RQ1–RQ5 组织证据。新增实验先答七问，优先复用及只读 CPU，区分必要、条件和可选。S0 同评已完成，预算 S1 仅授权一次。γ 针对性与条件性互补仍为储备。
+[投稿与最小充分证据规范](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)按 RQ1–RQ5 组织证据。新增实验先答七问，优先复用及只读 CPU，区分必要、条件和可选。S0 同评已完成，预算 S1 已完成。γ 针对性与条件性互补仍为储备。
 
 ### Phase 3B 任务与回收
 

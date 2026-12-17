@@ -1,16 +1,18 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-16
+Updated: 2026-12-17
 
-## 第三章｜RAHFL-Budget-S1 已冻结并授权，待作者提交一次
+## 第三章｜RAHFL-Budget-S1 回传技术 PASS，按冻结规则 STOP
 
-[冻结记录](../research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [启动卡](../experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。从 d0045ee 准备到代码 24c4a65。按 M2 S1 核心代理上限，所有合法路由都只能完成原 RAHFL 日程前 8 轮。拟复用 3A 预测和重数，新增一臂四端。审议版本 2ab1751。GPT 复算五种路由后认可终点和原判据，初评有条件 GO，作者最新转述为建议 GO。Gemini 历史意见倾向停止扩展。作者已授权单次云端实验与实验分支正常推送。协议 LF SHA-256 为 `b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939`。云端单 V100S，6 小时整任务限时待平台核实，慢情景可能超时。禁止本地 3050 训练或推理。冻结基线 911afc14ddcb18e657649de0b6d25a7e7b62b4c9，本次锁已开启，执行身份和参数见 `D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/RAHFL_BUDGET_S1_OPENI_AUTHORIZED_ZH.md`。作者自行提交一次，不自动提交或追加。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。
+[结果报告](../research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [回执及判据](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂云端索引](../../deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。执行 ef7d0ef329e1aa354a1d25b27dbfc8be0a95fb7f。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。
+
+唯一任务已用完。作者确认云端已保存，导出副本待独立核验。D:/ResearchProjects/FedPRIME-D2C/rahfl_budget_s1_20261216/ 下有 returns、analysis、BUDGET_S1_JOINT_REVIEW_ZH.txt。保留 3A STOP、3B INCONCLUSIVE_HOLD、HOLD_DEV_PROVENANCE。等待作者、GPT、Gemini 讨论论文定位，不追加实验。
 
 ## 第三章 V1.1｜Seed 0 同评完成
 
 [八模型结果](../research/status/CLE_HFL_M2_S0_DEV_RESULTS_ZH.md) · [验收证据](../../deliverables/cle_hfl_m2_s0_dev_20261216/S0_EVIDENCE.json)。执行基线 1081266253239396d3ffaed4442ccd7f3e77fd95 已推送，作者提交一次云端推理。CPU 验收与 2,000 次共享源图统计通过。同轮 M2−RAHFL 的 DSA +.039997、Clean −.600 pp、Corrupted −5.197 pp、Mixed −2.898 pp、WCCA −5.000 pp。C0 Mixed −8.820 pp，四端 DSA 均升高。S0 核心算量代理约少 79.86%，未测等预算优势，未证实系统加速。
 
-交付 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt，机器结果同根 analysis/cloud_s0/。保留 HOLD_DEV_PROVENANCE 和历史判定。评审后仅冻结上方对照。
+交付 D:/ResearchProjects/FedPRIME-D2C/m2_convergence_v11_20261216/S0_JOINT_REVIEW_ZH.txt，机器结果同根 analysis/cloud_s0/。保留 HOLD_DEV_PROVENANCE 和历史判定。后续有限预算结果见上方。
 
 ## CLE-HFL｜Phase 3B 技术 PASS，科学 INCONCLUSIVE_HOLD
 

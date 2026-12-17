@@ -2,6 +2,10 @@
 
 2026-12-16 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。[B3 正式结果](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)因弱对照判为 INCONCLUSIVE_HOLD，RQ3 的独立归因未解决。联合评审决定关闭 B3 归因支线，不补种子，不追溯改判。
 
+## 2026-12-17 有限预算实验完成，待联合评审
+
+[RAHFL-Budget-S1 结果](CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md)技术 PASS。M2 第 40 轮对 RAHFL 第 8 轮（预算利用率 99.1353%），Clean +17.525 pp、Balanced Corrupted +8.843 pp、Mixed +13.184 pp。四端 Mixed 都提高，但 ΔDSA +.061476 [+.059085, +.063692]，下界超过 +.002，单独触发 STOP，优先于四端 ΔDSA 均超过 +.020 的诊断红旗。效用保护线全部通过。 现有数据支持分类效用与捷径风险的权衡。按协议停止追加实验，不用分类收益事后替代风险护栏。下文保留实验前判断。
+
 ## 2026-12-16 收敛 V1.1 · 联合评审决定
 
 原 [V1.0 核查](CLE_HFL_M2_CONVERGENCE_CPU_AUDIT_ZH.md)和候选值只供追溯。V1.1 取代其 §5.3 中要求同轮近似与等预算优势同时成立的提议。保留 Phase 3B 技术 PASS、INCONCLUSIVE_HOLD、3A STOP 和全部历史判定，关闭 B3、B4 及追加归因，最后一次偏置诊断已结束。M2 继续作为主要候选，算法和 λ 不变，论文方法待定。

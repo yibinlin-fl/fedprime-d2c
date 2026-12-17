@@ -1,8 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-16
+Updated: 2026-12-17
 
-## 第三章有限预算验证（科学冻结，单次授权，exp/tf-saci）
+## 第三章有限预算验证（回传 PASS，冻结判据 STOP，exp/tf-saci）
+
+- [正式结果](research/status/CLE_HFL_RAHFL_BUDGET_S1_RESULTS_ZH.md) · [配对证据](../deliverables/cle_hfl_rahfl_budget_s1_20261216/BUDGET_S1_EVIDENCE.json) · [五臂归档](../deliverables/cle_hfl_rahfl_budget_s1_20261216/OPENI_RECOVERY_REGISTRY.json)。
 
 - [RAHFL-Budget-S1 冻结记录](research/status/CLE_HFL_RAHFL_BUDGET_S1_PREP_ZH.md) · [冻结协议](../experiments/tf_saci/rahfl_budget_s1.json) · [CPU 回执](../deliverables/cle_hfl_rahfl_budget_s1_20261216/PREP_CHECKS.json) · [OpenI 启动卡](experiments/current/CLE_HFL_RAHFL_BUDGET_S1_OPENI_ZH.md)。
 

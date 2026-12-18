@@ -14,6 +14,8 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
+**投稿竞争力核查完成，仍停止新增方法训练。** [专项报告](docs/research/status/CLE_HFL_SUBMISSION_COMPETITIVENESS_ZH.md) · [证据](deliverables/cle_hfl_submission_20261218/SUBMISSION_EVIDENCE.json)。可直接用 S1 M0 作 ERM。旧 Axis I 的 CVaR-DRO 和 PEW+GroupDRO 为不同分布下的 40×16，JTT 仅旧筛选。若重开外部验证，专门去偏优先审议 JTT，同曝光优先 CVaR，尚无授权。M2 S1 fit 每端抽 256 张，控制端、竞争类、真类后竞争差 r=+.00387，冲突仅 31 张可用，方向不稳。暂缓 CR-OCD，不能据此推断因果或天花板。
+
 **CR-BTD Seed 1 技术 PASS，科学 STOP。第三章停止新增方法训练，等待作者、GPT 和 Gemini 科研评审。** [正式报告](docs/research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json) · [协议](experiments/tf_saci/cr_btd_s1.json)。执行 27b4412ef60b0954af058d9df2b8dcf811598d10，任务 tf-saci-cr-btd-s1。保留 M2 PoE，端类 Q4 原始半权，归一到端类均值 1。唯一授权已使用，历史锁只作身份凭证。禁止重提、调参、叠加模块或恢复 CR-TMS、CR-CST、纯标量替代路线。
 
 相对 M2，DSA −.019027、绑定错误类 Top-1 净增 −2.947 pp 均达到改善要求且 95% 配对区间上界 < 0。Mixed −1.962 pp 跌破 −.5 pp。按作者与 GPT 已确认的严格 M0 参照，Clean −3.050 pp [−4.250, −1.850] 触发严重效用失效。C3 相对 M2 的 Clean −6.2 pp，汇总马 × shot_noise 由 30/400 降至 8/400。保留全部历史判定和 HOLD_DEV_PROVENANCE。

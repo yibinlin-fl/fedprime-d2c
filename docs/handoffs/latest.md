@@ -2,6 +2,10 @@
 
 Updated: 2026-12-18
 
+## 第三章｜投稿竞争力核查完成，等待论文定位评审
+
+[报告](../research/status/CLE_HFL_SUBMISSION_COMPETITIVENESS_ZH.md) · [机器证据](../../deliverables/cle_hfl_submission_20261218/SUBMISSION_EVIDENCE.json)。M0 S1 可复用。旧三种子 CVaR/PEW+GroupDRO 与当前合同不匹配，旧 JTT 只有筛选。M2 小样本条件竞争差相关 +.004，冲突样本不足，暂缓 CR-OCD。未获新增训练或启封授权，保留全部历史判定。
+
 ## 第三章｜CR-BTD Seed 1 技术 PASS，科学 STOP，停止新增方法训练
 
 [正式报告](../research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](../../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json)。执行 27b4412，唯一授权已用。九项配对、实际权重与正式推理通过。相对 M2 的 DSA −.019027、Top-1 净增 −2.947 pp 达标，但 Mixed −1.962 pp 未通过。相对已确认的严格 M0，Clean −3.050 pp 触发严重效用失效。任务内 Recovery 指纹已核对，云端导出副本待核。不重训、不调参，保留历史判定和 HOLD_DEV_PROVENANCE。等待作者、GPT 与 Gemini 科研评审。

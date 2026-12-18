@@ -2,9 +2,9 @@
 
 Updated: 2026-12-18
 
-## 第三章｜CR-BTD 唯一 Seed 1 准备完成，执行锁关闭
+## 第三章｜CR-BTD Seed 1 技术 PASS，科学 STOP，停止新增方法训练
 
-[准备报告](../research/status/CLE_HFL_CR_BTD_PREP_ZH.md) · [协议](../../experiments/tf_saci/cr_btd_s1.json) · [启动卡](../experiments/current/CLE_HFL_CR_BTD_S1_OPENI_ZH.md)。修订后 GO 限准备。保留 M2 PoE 并对端类内 Q4 半权归一，关闭纯标量替代、CR-TMS 和 CR-CST。四包复用，CPU 五项通过，未推送、未训练。主比较相对 M2，待作者与 GPT 确认 Protocol v2 严重效用防线沿用 M0，再由作者单独授权。科学未达标停止第三章新增方法训练。所有历史 STOP/HOLD 及封存边界不变。
+[正式报告](../research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](../../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json)。执行 27b4412，唯一授权已用。九项配对、实际权重与正式推理通过。相对 M2 的 DSA −.019027、Top-1 净增 −2.947 pp 达标，但 Mixed −1.962 pp 未通过。相对已确认的严格 M0，Clean −3.050 pp 触发严重效用失效。任务内 Recovery 指纹已核对，云端导出副本待核。不重训、不调参，保留历史判定和 HOLD_DEV_PROVENANCE。等待作者、GPT 与 Gemini 科研评审。
 
 ## 第三章｜CR-CST 频谱迁移关闭，保留供体筛选结论
 

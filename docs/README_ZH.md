@@ -2,7 +2,9 @@
 
 Updated: 2026-12-18
 
-## 第三章 CR-BTD（保留 M2 PoE，准备锁关闭）
+## 第三章 CR-BTD（技术 PASS，科学 STOP）
+
+- [正式结果](research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json)。唯一授权已使用，以下启动卡仅作历史记录。
 
 - [准备报告](research/status/CLE_HFL_CR_BTD_PREP_ZH.md) · [三部分启动卡](experiments/current/CLE_HFL_CR_BTD_S1_OPENI_ZH.md) · [机器合同](../experiments/tf_saci/cr_btd_s1.json) · [权重回执](../deliverables/cle_hfl_cr_btd_20261218/BTD_WEIGHT_RECEIPT.json) · [CPU 验收](../deliverables/cle_hfl_cr_btd_20261218/BTD_PREP_CHECKS.json)。
 

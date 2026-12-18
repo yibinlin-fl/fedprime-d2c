@@ -14,9 +14,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**CR-BTD Seed 1 修订后 GO，仅准备。** [准备与筛查](docs/research/status/CLE_HFL_CR_BTD_PREP_ZH.md) · [协议](experiments/tf_saci/cr_btd_s1.json) · [三部分启动卡](docs/experiments/current/CLE_HFL_CR_BTD_S1_OPENI_ZH.md)。关闭 CR-TMS、CR-CST、纯标量替代 PoE。唯一候选保留 M2 PoE，Q4 原始半权，按端类有效行归一后按实际批量取均值。四包复用。33,995 行、15 条回退、160 组历史曝光回放与五项新增 CPU 测试通过。无新训练结果，授权锁关闭，未推送。准备提交另见 D:/ResearchProjects/FedPRIME-D2C/cr_btd_s1_20261218/PREP_VERSION.json。
+**CR-BTD Seed 1 技术 PASS，科学 STOP。第三章停止新增方法训练，等待作者、GPT 和 Gemini 科研评审。** [正式报告](docs/research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json) · [协议](experiments/tf_saci/cr_btd_s1.json)。执行 27b4412ef60b0954af058d9df2b8dcf811598d10，任务 tf-saci-cr-btd-s1。保留 M2 PoE，端类 Q4 原始半权，归一到端类均值 1。唯一授权已使用，历史锁只作身份凭证。禁止重提、调参、叠加模块或恢复 CR-TMS、CR-CST、纯标量替代路线。
 
-主比较相对 M2，ΔDSA ≤ −.015、Δ绑定错误类 Top-1 净增 ≤ −2 pp 且两项 95% 配对区间上界均 < 0，ΔMixed ≥ −.5 pp，另须无 Protocol v2 严重效用失效。待作者与 GPT 确认该条沿用严格 M0，再由作者另行授权。技术异常 HOLD。科学未达标停止第三章新增方法训练，不调参或叠加模块。历史判定及 HOLD_DEV_PROVENANCE 不变。
+相对 M2，DSA −.019027、绑定错误类 Top-1 净增 −2.947 pp 均达到改善要求且 95% 配对区间上界 < 0。Mixed −1.962 pp 跌破 −.5 pp。按作者与 GPT 已确认的严格 M0 参照，Clean −3.050 pp [−4.250, −1.850] 触发严重效用失效。C3 相对 M2 的 Clean −6.2 pp，汇总马 × shot_noise 由 30/400 降至 8/400。保留全部历史判定和 HOLD_DEV_PROVENANCE。
+
+40 轮训练 7,282.04 秒，核心代理 882.723 TFLOP，四端 655,360 次实际曝光与权重指纹、九项配对、12 份云端权重验收回执及 124,000 张次预测通过。原 2,000 次共享源图抽样已核对。数据在 D:/ResearchProjects/FedPRIME-D2C/cr_btd_s1_20261218/ 的 returns 和 analysis/formal。Recovery 源包 272,419,552 字节。chujiu/cle-cr-btd-s1-export 为拟归档位置，平台导出状态与副本有效期待确认，原包 SHA-256 见核心统计。
 
 [原静态核查](docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。M2 Q4 绑定一致纯度 73.50%，覆盖一致 40.53%、冲突 14.12%。模拟绑定一致占比 45.34% → 41.32%，冲突权重保留 106.21%，损坏保留 92.49%，Kish 率 94.23%。关注 C0 冲突误降权、C1 效用、C3 损坏质量。
 

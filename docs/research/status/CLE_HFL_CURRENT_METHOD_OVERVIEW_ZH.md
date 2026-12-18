@@ -6,9 +6,9 @@
 
 ## 一、场景、指标与两章分工
 
-联合评审保留 CR-CST 供体排序证据，关闭频谱迁移、CR-TMS 和纯标量替代 PoE。原 [CR-BTD 模拟](CLE_HFL_CR_BTD_FEASIBILITY_ZH.md)只涉及权重。[修订后唯一 Seed 1 配方](CLE_HFL_CR_BTD_PREP_ZH.md)在 M2 PoE 上叠加固定端类权重，准备完成，未获训练授权。
+联合评审保留 CR-CST 供体排序证据，关闭频谱迁移、CR-TMS 和纯标量替代 PoE。原 [CR-BTD 模拟](CLE_HFL_CR_BTD_FEASIBILITY_ZH.md)只涉及权重。随后唯一一次[正式 Seed 1 筛查](CLE_HFL_CR_BTD_S1_RESULTS_ZH.md)技术 PASS，科学 STOP。相对 M2，DSA −.019027、绑定错误类 Top-1 净增 −2.947 pp，两项改善达标，Grid 置信度同时由 .6922 升至 .7143。Mixed 下降 1.962 pp，且相对严格 M0 的 Clean 下降 3.050 pp，触发效用防线。保留去偏与分类代价的联合证据，停止第三章新增方法训练。
 
-对可靠真类的 OOF 行按端类内 FP64 真类偏置升序，同分按 SHA-256(client:source_id) 排序。零起点 i 的桶号为 1+floor((4i+2)/n)，Q4 取 0.5，其余取 1，再按端类有效行归一到均值 1。回退 b=0、w=1。私有损失 sum(w × CE(z + 0.5 stopgrad(b), y))/B，不按批权重和重除。无新采样、公共损失变化或推理附加项。以相对 M2 的 DSA、绑定错误类 Top-1 净增、Mixed 和相对严格 M0 的严重效用保护筛查，M0 参照待确认。若科学未达标即停止第三章新增方法训练。
+对可靠真类的 OOF 行按端类内 FP64 真类偏置升序，同分按 SHA-256(client:source_id) 排序。零起点 i 的桶号为 1+floor((4i+2)/n)，Q4 取 0.5，其余取 1，再按端类有效行归一到均值 1。回退 b=0、w=1。私有损失 sum(w × CE(z + 0.5 stopgrad(b), y))/B，不按批权重和重除。无新采样、公共损失变化或推理附加项。单种子固定配方不能识别所有重加权方案的优劣或独立泛化。
 
 [M3（CR-TMS）联合设计 REVISE](CLE_HFL_M3_TMS_FEASIBILITY_ZH.md)。拟在 M2 上增加加权竞争项，η=.5，未接入训练。只读筛查中 δ=1 提高了目标纯度，但冲突与 Clean 平均总权重比 2.184 低于 2.5。候选条件未全部满足，M2 保持冻结。
 

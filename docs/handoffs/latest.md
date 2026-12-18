@@ -2,9 +2,13 @@
 
 Updated: 2026-12-18
 
-## 第三章｜M3-CR-CST 仅供评审
+## 第三章｜CR-BTD 零训练核查完成
 
-[CR-CST 零训练报告与四端样例](../../deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](../../deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。四端 M2 供体选择均有富集，但固定 0.5 迁移相对随机只增加 0.53 pp 供体概率，转入供体类少 6/1,000，真类准确率下降 2.60 pp。建议本版不训练，待评审。未解锁 GPU，历史判定不变。
+[CR-BTD 核查](../../docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [核心统计](../../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。固定 M2 Q4 半权、端类均值归一，绑定一致权重减少 8.87%，冲突权重增加 6.21%，损坏权重减少 7.51%。重点审议 C0、C3 风险。未修改训练合同，等待作者与 GPT 决定是否训练一次。
+
+## 第三章｜CR-CST 频谱迁移关闭，保留供体筛选结论
+
+[CR-CST 零训练报告与四端样例](../../deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](../../deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。四端 M2 供体选择均有富集，但固定 0.5 迁移相对随机只增加 0.53 pp 供体概率，转入供体类少 6/1,000，真类准确率下降 2.60 pp。联合讨论决定关闭本版迁移。未解锁 GPU，历史判定不变。
 
 ## 第三章｜M3-CR-TMS 保留 REVISE
 

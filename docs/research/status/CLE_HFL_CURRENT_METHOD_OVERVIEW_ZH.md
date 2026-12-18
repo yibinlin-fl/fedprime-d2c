@@ -1,10 +1,12 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-17，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-18，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
 **第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。联合评审关闭 B3 追加归因，研究重点转向强基线竞争力、成本、安全和泛化。B3-Graph 补验通过，科学归因 INCONCLUSIVE_HOLD。
 
 ## 一、场景、指标与两章分工
+
+联合讨论关闭 CR-CST 频谱迁移，保留跨端残差的供体排序证据。[CR-BTD](CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) 仅模拟在每端可靠类内以真类偏置排序，最高四分位取 0.5，其余取 1，按端类有效行归一化至均值 1，CE 回退恒为 1。未叠加 PoE，未接入正式训练。是否开展唯一一次训练待作者与 GPT 决定。
 
 [M3（CR-TMS）联合设计 REVISE](CLE_HFL_M3_TMS_FEASIBILITY_ZH.md)。拟在 M2 上增加加权竞争项，η=.5，未接入训练。只读筛查中 δ=1 提高了目标纯度，但冲突与 Clean 平均总权重比 2.184 低于 2.5。候选条件未全部满足，M2 保持冻结。
 

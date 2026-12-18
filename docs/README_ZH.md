@@ -2,7 +2,11 @@
 
 Updated: 2026-12-18
 
-## 第三章 M3-CR-CST（仅 CPU 可行性诊断）
+## 第三章 CR-BTD（固定权重 CPU 模拟）
+
+- [CR-BTD 核查](../docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [核心统计](../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。
+
+## 第三章 M3-CR-CST（迁移关闭，保留供体排序证据）
 
 - [CR-CST 零训练报告与四端样例](../deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](../deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。
 

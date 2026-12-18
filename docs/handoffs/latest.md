@@ -2,9 +2,9 @@
 
 Updated: 2026-12-18
 
-## 第三章｜CR-BTD 零训练核查完成
+## 第三章｜CR-BTD 唯一 Seed 1 准备完成，执行锁关闭
 
-[CR-BTD 核查](../../docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [核心统计](../../deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。固定 M2 Q4 半权、端类均值归一，绑定一致权重减少 8.87%，冲突权重增加 6.21%，损坏权重减少 7.51%。重点审议 C0、C3 风险。未修改训练合同，等待作者与 GPT 决定是否训练一次。
+[准备报告](../research/status/CLE_HFL_CR_BTD_PREP_ZH.md) · [协议](../../experiments/tf_saci/cr_btd_s1.json) · [启动卡](../experiments/current/CLE_HFL_CR_BTD_S1_OPENI_ZH.md)。修订后 GO 限准备。保留 M2 PoE 并对端类内 Q4 半权归一，关闭纯标量替代、CR-TMS 和 CR-CST。四包复用，CPU 五项通过，未推送、未训练。主比较相对 M2，待作者与 GPT 确认 Protocol v2 严重效用防线沿用 M0，再由作者单独授权。科学未达标停止第三章新增方法训练。所有历史 STOP/HOLD 及封存边界不变。
 
 ## 第三章｜CR-CST 频谱迁移关闭，保留供体筛选结论
 

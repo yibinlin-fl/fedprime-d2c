@@ -1,0 +1,20 @@
+{
+  "launch_authorized": false,
+  "files": {
+    "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json": "e1a2ec02326aace1407cae38dbf3e18ebc1929a3259ced050de69f66a5971d44",
+    "experiments/tf_saci/cr_btd.py": "5b57a2121d339889bfb1a3bc73944fe2be7b8c4b36a1398b52502b9f1aff1323",
+    "experiments/tf_saci/cr_btd_s1.json": "5db91d2b4c1bc591cd0ee8d19327cf5e0dbdc438f59cc54a96884c690570770c",
+    "experiments/tf_saci/cr_btd_stats.py": "d70d4e3698e56b2a5d18f7ef10e01e5d675fc0c4bcd5b19a0b1384e922fec0d1",
+    "experiments/tf_saci/cr_btd_train.py": "e97b93afa1a2e95d5fc39dd0bd8c2ea1dc9ffaa8bc282facb443d26e063a0e89",
+    "experiments/tf_saci/m2_s0_dev_inputs.json": "c140ad7ce0d125080ee1abbb544a0af1f8199862aeb2649e7eef1d8defe9db54",
+    "experiments/tf_saci/m2_s0_dev_stats.py": "ed2749c29c491e3f0c5c6698130bbef35fe22f3a8c2c9749562d0a0b61d470d5",
+    "experiments/tf_saci/rahfl_budget.py": "b50de202214f0ec0d7c456017ad72dffa44e05a2d3cf103b0efbaef1fb82a802",
+    "experiments/tf_saci/rahfl_budget_s1.json": "b27e8d49d17fb22466ffb5897d43a358e62b0a27028bde15a6b83bf1c4293939",
+    "experiments/tf_saci/rahfl_budget_stats.py": "17b7e65c98d9d49923b785523217956765afd6664bcc78953cace90df362c8f1",
+    "experiments/tf_saci/rahfl_budget_train.py": "396891a91e40eace0aff312d45dc8fa4f7c261d23417bfde281164493f9427cb",
+    "scripts/openi_cr_btd_s1.py": "cf7cc6ce2d7b2532f4e15a677e85274774e47b285f064e4c32dc66cccb37f8c1",
+    "scripts/openi_m2_s0_dev.py": "fbf4c9d50fb13aa02b129c94db7a51a7be797301fe7cb7e2d24be2635aadbc25",
+    "scripts/openi_rahfl_budget_s1.py": "1121e52d56d02d1a4335aabba16166bcf629f1242d94af5d25669a04c6f18b46",
+    "tests/test_cr_btd.py": "6ac0e995a3647b08fdaaaedee6e788c263d60e9bea1b12f5ad2a757db181ce05"
+  }
+}

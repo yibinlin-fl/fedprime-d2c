@@ -14,7 +14,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**CR-BTD 固定候选已完成一次 CPU 核查，待作者与 GPT 决定是否开展唯一一次训练。** [CR-BTD 核查](docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [核心统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。M2 最高四分位的绑定一致纯度为 73.50%，覆盖 40.53% 的一致样本、14.12% 的冲突样本。仅模拟 Q4 权重减半后按端类归一化，不叠加 PoE。绑定一致占比 45.34% → 41.32%，冲突权重保留 106.21%，损坏权重保留 92.49%，Kish 率 94.23%。关注 C0 冲突保护余量和 C3 损坏权重下降。尚无模型效果证据或训练授权。
+**CR-BTD Seed 1 修订后 GO，仅准备。** [准备与筛查](docs/research/status/CLE_HFL_CR_BTD_PREP_ZH.md) · [协议](experiments/tf_saci/cr_btd_s1.json) · [三部分启动卡](docs/experiments/current/CLE_HFL_CR_BTD_S1_OPENI_ZH.md)。关闭 CR-TMS、CR-CST、纯标量替代 PoE。唯一候选保留 M2 PoE，Q4 原始半权，按端类有效行归一后按实际批量取均值。四包复用。33,995 行、15 条回退、160 组历史曝光回放与五项新增 CPU 测试通过。无新训练结果，授权锁关闭，未推送。准备提交另见 D:/ResearchProjects/FedPRIME-D2C/cr_btd_s1_20261218/PREP_VERSION.json。
+
+主比较相对 M2，ΔDSA ≤ −.015、Δ绑定错误类 Top-1 净增 ≤ −2 pp 且两项 95% 配对区间上界均 < 0，ΔMixed ≥ −.5 pp，另须无 Protocol v2 严重效用失效。待作者与 GPT 确认该条沿用严格 M0，再由作者另行授权。技术异常 HOLD。科学未达标停止第三章新增方法训练，不调参或叠加模块。历史判定及 HOLD_DEV_PROVENANCE 不变。
+
+[原静态核查](docs/research/status/CLE_HFL_CR_BTD_FEASIBILITY_ZH.md) · [统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_FIT.json)。M2 Q4 绑定一致纯度 73.50%，覆盖一致 40.53%、冲突 14.12%。模拟绑定一致占比 45.34% → 41.32%，冲突权重保留 106.21%，损坏保留 92.49%，Kish 率 94.23%。关注 C0 冲突误降权、C1 效用、C3 损坏质量。
 
 **联合讨论已关闭 CR-CST 频谱迁移，保留任务 A 的供体排序正面证据。** [CR-CST 零训练报告与四端样例](deliverables/cle_hfl_m3_cr_cst_20261218/CLE_HFL_M3_CR_CST_ZH.html) · [统计与指纹](deliverables/cle_hfl_m3_cr_cst_20261218/CR_CST_FIT.json)。GPT 与 Gemini 优先验证跨端残差引导的单视图跨类频谱迁移。160 组真实曝光哈希匹配，同批异类供体绑定一致率为 M2 70.13%、M1 60.41%、同类随机期望 45.20%。四端冻结 M2 第 40 轮 CPU 检查共 1,000 个 fit 受体，固定幅值混合 0.5。排序相对随机的供体概率 +0.53 pp，转向供体 79 对 85，真类准确率原图 81.7%、随机 55.8%、排序 53.2%。支持供体筛选，额外决策响应与受体语义保持证据不足。未测训练后效应，未授权新实验。
 

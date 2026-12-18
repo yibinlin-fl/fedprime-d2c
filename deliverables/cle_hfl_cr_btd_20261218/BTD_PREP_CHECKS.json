@@ -1,0 +1,76 @@
+{
+  "status": "CPU_PREPARATION_CHECKS_PASS",
+  "base": "3be8bba80d0d019ad950e393e52263420e3fd76d",
+  "launch_authorized": false,
+  "python": "3.11.13",
+  "command": "python -B -m unittest discover -s tests -p test_cr_btd.py -v",
+  "unit_tests": {
+    "test_weighted_gradient_and_m2_reduction": "PASS",
+    "test_ties_and_identity": "PASS",
+    "test_thresholds_and_reference": "PASS",
+    "test_authorization_and_environment": "PASS",
+    "test_recovery_first": "PASS"
+  },
+  "unit_seconds": 1.347,
+  "mock_scope": "environment, upload, multiprocessing and recovery orchestration; real source lock denial verified separately",
+  "actual_cloud_training": false,
+  "actual_cloud_inference": false,
+  "source_lock_lf_sha256": "3f04ed4ff519ec0855af4b2dba90b40f59b60d268d5b7c82832c31bb9e36b848",
+  "protocol_lf_sha256": "5db91d2b4c1bc591cd0ee8d19327cf5e0dbdc438f59cc54a96884c690570770c",
+  "weight_receipt_lf_sha256": "f5bd71393789126d356b92e2c866368aa51d394d79a9a9eb4d07100e9e01441a",
+  "inherited_source_files": 366,
+  "pins": 15,
+  "entry_denies_locked": true,
+  "actual_inputs": {
+    "verified_real_training_inputs": true,
+    "supervised_callback_synthetic_logits": [
+      {
+        "client": 0,
+        "n": 64,
+        "fallback": 3,
+        "gradient_max_abs": 1.862645149230957e-09
+      },
+      {
+        "client": 1,
+        "n": 64,
+        "fallback": 0,
+        "gradient_max_abs": 1.862645149230957e-09
+      },
+      {
+        "client": 2,
+        "n": 64,
+        "fallback": 12,
+        "gradient_max_abs": 1.862645149230957e-09
+      },
+      {
+        "client": 3,
+        "n": 64,
+        "fallback": 0,
+        "gradient_max_abs": 1.862645149230957e-09
+      }
+    ],
+    "CUDA": false,
+    "historical_m2_core_flop": 885677187432448,
+    "pins_match": true
+  },
+  "history": {
+    "m2_grid_net_pp": 14.07420634920635,
+    "m2_net_count": 70934,
+    "paired_source_draws": 2000,
+    "row_order_match": true,
+    "history_pins": true
+  },
+  "paired_trace_targets": [
+    "LOADED_INITIALIZATION.json",
+    "local_batch_trace.jsonl",
+    "exposure_trace.jsonl",
+    "public_trace.jsonl",
+    "phase2a_private_backward.jsonl",
+    "audit_trace_c0.jsonl",
+    "audit_trace_c1.jsonl",
+    "audit_trace_c2.jsonl",
+    "audit_trace_c3.jsonl"
+  ],
+  "verified_m2_compute_reference": true,
+  "author_gpt_review": "Protocol v2 severe uses M0, primary uses M2. Confirm before separate GPU authorization."
+}

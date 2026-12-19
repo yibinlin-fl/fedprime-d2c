@@ -1,6 +1,6 @@
 {
   "arm": "cvar_dro_s1",
-  "launch_authorized": false,
+  "launch_authorized": true,
   "files": {
     "docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",
     "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json": "e1a2ec02326aace1407cae38dbf3e18ebc1929a3259ced050de69f66a5971d44",

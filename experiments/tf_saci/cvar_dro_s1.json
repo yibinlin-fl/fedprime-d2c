@@ -1,0 +1,296 @@
+{
+  "pairing": {
+    "LOADED_INITIALIZATION.json": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097",
+    "local_batch_trace.jsonl": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+    "exposure_trace.jsonl": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+    "public_trace.jsonl": "be1db5e5fc5f9795ec0bc1fa737b6c9ae2d84bed75e7ba7ccf56940dca5cf9f3",
+    "phase2a_private_backward.jsonl": "07ac00fe7784a1efa76a46e1b12cd500c35f5ab4eecccc5d36e0190b20d60bc8",
+    "audit_trace_c0.jsonl": "55d192b020583c0176f8686684baa640c1ddbcb6cf5af38ba806038574778b90",
+    "audit_trace_c1.jsonl": "7842ce8ca7a0bd03fc9ddc9a1602b71d063bdc9062462fc906238ee0d924e563",
+    "audit_trace_c2.jsonl": "f5b910263576550dc503d9ad5ba8c28936eacec272a86c8b96500964d6448004",
+    "audit_trace_c3.jsonl": "0c3428d9410945f18bb234c186d7a15bf7324f03eec826e34ab2e16db17032dd"
+  },
+  "expected_compute": {
+    "backbone_forwards": {
+      "public": 1280,
+      "routing": 960,
+      "private": 10240,
+      "other": 0
+    },
+    "private_exposure_by_client": [
+      163840,
+      163840,
+      163840,
+      163840
+    ],
+    "private_backwards_by_client": [
+      2560,
+      2560,
+      2560,
+      2560
+    ],
+    "backward_evidence": "Completed a checked loss/backward receipt for every client and round"
+  },
+  "resources": {
+    "image": "ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0",
+    "expected_torch": "2.1.0+cu118",
+    "expected_torchvision": "0.16.0+cu118",
+    "gpu_hours_limit": 6,
+    "training_cutoff_s": 18600,
+    "task_guard_s": 21000,
+    "failure_guard_s": 21540
+  },
+  "environment_except_uuid": {
+    "gpu_name": "Tesla V100S-PCIE-32GB",
+    "gpu_memory": 34072559616,
+    "compute_capability": [
+      7,
+      0
+    ],
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "python": "3.10.13",
+    "os": "22.04",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "pillow": "10.1.0",
+    "nvidia_driver": "570.124.06",
+    "python_packages_sha256": "aca50a5f59707843128e6b292bd7025e80f23ec149b39b6e6cf7a3cec589192b"
+  },
+  "cost": {
+    "shapes": [
+      {
+        "backbone": 253427712,
+        "full": 256054272,
+        "backbone_grad": 505085952,
+        "logits_grad": 505096192,
+        "width": 512
+      },
+      {
+        "backbone": 328925184,
+        "full": 331551744,
+        "backbone_grad": 656080896,
+        "logits_grad": 656091136,
+        "width": 512
+      },
+      {
+        "backbone": 39606080,
+        "full": 42530432,
+        "backbone_grad": 79138432,
+        "logits_grad": 79154432,
+        "width": 800
+      },
+      {
+        "backbone": 91142144,
+        "full": 94562816,
+        "backbone_grad": 181399552,
+        "logits_grad": 181425152,
+        "width": 1280
+      }
+    ],
+    "audit": [
+      1499,
+      1500,
+      1504,
+      1502
+    ],
+    "ledger_sha256": "35c03250c6dab67d05e7c71d0ba109950da9a67467b90358933b06e05119fbb8",
+    "unit": "core FLOP, 2 per MAC"
+  },
+  "name": "CLE-HFL V0.12 external",
+  "status": "PROPOSED_REVIEW_REQUIRED",
+  "arm": "cvar_dro_s1",
+  "scenario": "Moderate CLE-v2 Map2",
+  "training": {
+    "partition_seed": 0,
+    "training_seed": 1,
+    "binding_seed": 2,
+    "gamma": 0.9,
+    "alpha": 1,
+    "rho": 0.5,
+    "rounds": 40,
+    "clients": 4,
+    "architectures": [
+      "ResNet10",
+      "ResNet12",
+      "ShuffleNet",
+      "Mobilenetv2"
+    ],
+    "pretrain_epochs": 0,
+    "local_epochs": 1,
+    "private_batch_size": 64,
+    "private_batches_per_client_round": 64,
+    "public_dataset": "CIFAR-100",
+    "public_members": 5000,
+    "public_membership_seed": 0,
+    "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "audit_batch_size": 256,
+    "communication": "asymhfl_val",
+    "fit_loader_seed": 20260910,
+    "paired_local_rng": "round_client_epoch_reset_v1",
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0
+    },
+    "max_grad_norm": 5,
+    "checkpoint_rounds": [
+      20,
+      30,
+      40
+    ],
+    "train_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+    "initialization_archive_sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+    "input_archive_sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351"
+  },
+  "schedule": {
+    "pretrain_epochs": 0,
+    "rounds": 40,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "test_batch_size": 512,
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "max_grad_norm": 5.0,
+    "skip_nonfinite": false,
+    "local_log_interval": 50,
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "max_local_batches": 64,
+    "max_test_batches": null
+  },
+  "fit": {
+    "0": {
+      "rows": 8501,
+      "identity": "9b8f93f41775d262518285e0953dcc85076c4de8089d886308180226cc795900"
+    },
+    "1": {
+      "rows": 8500,
+      "identity": "d446e6230deb5d6af0a9d37771edd35fac3fd5b8b724f3097d5761daf420239b"
+    },
+    "2": {
+      "rows": 8496,
+      "identity": "5fd31bf4441ffe24cd25205073e133f0bb0a210137366987a5f6a53b900ccd39"
+    },
+    "3": {
+      "rows": 8498,
+      "identity": "fef975fd518e9b52195788629208f07ee0178115d5e1531d39e6c39bbe6d3672"
+    }
+  },
+  "method": {
+    "name": "cvar_dro",
+    "tail_fraction": 0.2
+  },
+  "objective": "torch.topk(CE,ceil(.2*B)).values.mean(); no fractional boundary; backend tie identities",
+  "auxiliary": {
+    "stage1_core": 0,
+    "identification_core": 0
+  },
+  "evaluation": {
+    "provenance": "HOLD_DEV_PROVENANCE",
+    "batch": 64,
+    "deterministic": true,
+    "tf32": false,
+    "fp32": true,
+    "model_views": [
+      1000,
+      15000,
+      15000
+    ],
+    "total": 124000,
+    "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+    "history_bundle_sha256": "8dabb32b7b856c298fc09cb14a939fb3482ac57c738ab67eaf7cd83d4174c475",
+    "draws_file_sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce",
+    "bootstrap": {
+      "unit": "shared source image",
+      "draws": 2000,
+      "seed": 20261201
+    },
+    "interval": [
+      0.025,
+      0.975
+    ],
+    "source_ids": "a9bcf1818d541a03001bc18bcc3ff96ac33a89ab8e1ee937646162be9bc4cc6e",
+    "row_order": {
+      "clean": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0",
+      "corrupted": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069",
+      "grid": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+    },
+    "phase3a_receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3",
+    "training_acceptance": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652",
+    "results_sha256": "bc3a1d8e817918e3015990eb5289d085b8e6186bdad7acfba0d897d06a69eae6",
+    "primary": "m2 minus cvar_dro_s1",
+    "references": [
+      "cvar_dro_s1 minus m0"
+    ],
+    "history_round": 40,
+    "metrics": [
+      "dsa",
+      "clean",
+      "corrupted",
+      "mixed",
+      "operator_grid",
+      "wcca",
+      "cfg"
+    ],
+    "matrix_hash_u16_le": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "primary_vector": {
+      "lower": [
+        "dsa",
+        "net_pp"
+      ],
+      "higher": [
+        "clean",
+        "corrupted",
+        "mixed"
+      ]
+    },
+    "supplementary": [
+      "operator_grid",
+      "wcca",
+      "cfg",
+      "A",
+      "B",
+      "C",
+      "B/A",
+      "CHR",
+      "DHS",
+      "(B-C)/A",
+      "A/N",
+      "confidence",
+      "entropy_nat",
+      "positive_pct",
+      "median",
+      "p95",
+      "common_correct",
+      "per_client"
+    ],
+    "paired": "percentile only; rates from draw counts; DSA raw; utility and rates in pp; fixed weights"
+  },
+  "proposal": {
+    "type": "descriptive, no pass gate",
+    "blocks": "orient both primary blocks for benefit to left. Each + if all >=0 with one >0, - if reversed, otherwise 0. Unrounded.",
+    "cases": {
+      "++": "joint gain",
+      "-+": "utility gain at response cost",
+      "+-": "response gain at utility cost",
+      "--": "dominated",
+      "other": "unclear or mixed"
+    },
+    "qualification": "show marginal paired intervals and resource costs separately; no composite score or simultaneous inference"
+  },
+  "expected_error_exposures": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -10,13 +10,17 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 - 第三章研究本地捷径抑制。在固定 HFL 协议下，比较如何降低损坏定向响应以及对 Clean、Mixed、逐端和尾部效用的代价。
 - 第四章研究鲁棒知识迁移。audit 教师资格、逐端路由和公共数据蒸馏属于跨端迁移层。Phase 2B 固定 AsymHFL-val，第三章的干预实验不用于推断新的迁移机制已经有效。
-- 论文 V0.11 的现用方法仍是 PEW+BER。PEW+BER 和 A8 都保留历史保底地位，以及各自已有的科学结论和实验身份。
+- V0.11 历史主方法为 PEW+BER。PEW+BER 和 A8 都保留历史保底地位，以及各自已有的科学结论和实验身份。
 
 ## 2. 当前阶段与唯一优先任务
 
-**DSA 联合评审后续已完成，等待评审，未授权新实验。** [五臂错误转移报告](docs/research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。保留定向概率响应 DSA。M2 对 M0 的 CHR、DHS 均低，对 M1 的 CHR 低 0.94 pp 而 DHS 区间跨零。共同正确参考下 M2 / RAHFL-Budget 的配对 CHR 为 12.50% / 7.46%，旧等权条件转入为 15.51% / 11.18%。CR-BTD 对 M2 的 B/A 低 2.32 pp，但原分类效用失效与 STOP 不变。
+**V0.12 初稿主要方法为 M2，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 名称尚未查重，历史名称、算法与证据不改。按[联合评价 V1.0](docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md)并列报告概率、决策、错误转移、效用和成本，与[定位备忘](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)同步。保留全部历史判定。
 
-**投稿竞争力核查完成，仍停止新增方法训练。** [专项报告](docs/research/status/CLE_HFL_SUBMISSION_COMPETITIVENESS_ZH.md) · [证据](deliverables/cle_hfl_submission_20261218/SUBMISSION_EVIDENCE.json)。可直接用 S1 M0 作 ERM。旧 Axis I 的 CVaR-DRO 和 PEW+GroupDRO 为不同分布下的 40×16，JTT 仅旧筛选。若重开外部验证，专门去偏优先审议 JTT，同曝光优先 CVaR，尚无授权。M2 S1 fit 每端抽 256 张，控制端、竞争类、真类后竞争差 r=+.00387，冲突仅 31 张可用，方向不稳。暂缓 CR-OCD，不能据此推断因果或天花板。
+[双外部基线准备](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)和[CPU 凭证](deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)已完成。CVaR 取最高 13/64，JTT 候选复用 M0 S1 第 20 轮，fit 7,657/33,995 错例固定 20 倍批内加权。两臂各回放 655,360 次曝光，9 项测试通过。只待联合评审识错适配与分组比较规则。锁均关闭，未授权推送或 GPU。停止新增方法，外部基线仅作验证。
+
+**上阶段 DSA 统计。** [五臂错误转移报告](docs/research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。保留定向概率响应 DSA。M2 对 M0 的 CHR、DHS 均低，对 M1 的 CHR 低 0.94 pp 而 DHS 区间跨零。共同正确参考下 M2 / RAHFL-Budget 的配对 CHR 为 12.50% / 7.46%，旧等权条件转入为 15.51% / 11.18%。CR-BTD 对 M2 的 B/A 低 2.32 pp，但原分类效用失效与 STOP 不变。
+
+**投稿竞争力核查完成，仍停止新增方法训练。** [专项报告](docs/research/status/CLE_HFL_SUBMISSION_COMPETITIVENESS_ZH.md) · [证据](deliverables/cle_hfl_submission_20261218/SUBMISSION_EVIDENCE.json)。可直接用 S1 M0 作 ERM。旧 Axis I 的 CVaR-DRO 和 PEW+GroupDRO 为不同分布下的 40×16，JTT 仅旧筛选。M2 S1 fit 每端抽 256 张，控制端、竞争类、真类后竞争差 r=+.00387，冲突仅 31 张可用，方向不稳。关闭 CR-OCD，不能据此推断因果或天花板。
 
 **CR-BTD Seed 1 技术 PASS，科学 STOP。第三章停止新增方法训练，等待作者、GPT 和 Gemini 科研评审。** [正式报告](docs/research/status/CLE_HFL_CR_BTD_S1_RESULTS_ZH.md) · [核心统计](deliverables/cle_hfl_cr_btd_20261218/CR_BTD_S1_EVIDENCE.json) · [协议](experiments/tf_saci/cr_btd_s1.json)。执行 27b4412ef60b0954af058d9df2b8dcf811598d10，任务 tf-saci-cr-btd-s1。保留 M2 PoE，端类 Q4 原始半权，归一到端类均值 1。唯一授权已使用，历史锁只作身份凭证。禁止重提、调参、叠加模块或恢复 CR-TMS、CR-CST、纯标量替代路线。
 

@@ -1,8 +1,12 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-18，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-19，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
-**第三章主要候选为 M2，暂称 Cross-Client Residual Debiasing。** 缩写和论文标题待查新。V0.11 保留 PEW+BER，PEW+BER 和 A8 保留历史保底地位。Phase 3A 原 STOP 有效。联合评审关闭 B3 追加归因，研究重点转向强基线竞争力、成本、安全和泛化。B3-Graph 补验通过，科学归因 INCONCLUSIVE_HOLD。
+**V0.12 初稿主方法为 M2，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
+
+统一采用[联合评价 V1.0](CLE_HFL_EVALUATION_V1_ZH.md)。同源定向概率响应 DSA 与绑定错类 Top-1 净增、A/N、B/A、CHR、DHS、非绑定错误转移、分类效用和尾部风险联合解释。低 DSA 单独不能说明完整因果依赖。参考正确集合随模型而变，另报共同正确覆盖。保留 HOLD_DEV_PROVENANCE。
+
+[双外部对照](CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)只完成 CPU 准备，分别对比动态批内高损失和固定识错强化。创新范围见[定位备忘](CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。CR-OCD、CR-TMS、CR-CST、B3 追加归因与其他新方法开发关闭。
 
 ## 一、场景、指标与两章分工
 

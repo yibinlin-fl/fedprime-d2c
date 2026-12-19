@@ -1,0 +1,443 @@
+{
+  "base": "0155497e0ff26faf446afbd79d81fa12be63a72e",
+  "identification": {
+    "arm": "m0",
+    "round": 20,
+    "archive": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251",
+    "split": "49cbb6cf3b3359e029de0ceddee079f2de4a4db4e5e04084d093c65cb7c24537",
+    "checkpoints": {
+      "client_0.pt": "6701fa142a92f7dfbacd4553b850685f1e8914dbed791573cc88b6531a2c359b",
+      "client_1.pt": "2475f66426c27799a9ea67df5e52ddb5be4f421894057435f98f48e407fad667",
+      "client_2.pt": "c24511335480cd7040a72097c5c987e2d9f5611440d2b9e339330cd2667ac0eb",
+      "client_3.pt": "77644093d920c6d940a713797d2d692ee36996a751e7b1dacf901329dce664f7"
+    },
+    "clients": {
+      "0": {
+        "rows": 8501,
+        "errors": 1991,
+        "identity": "9b8f93f41775d262518285e0953dcc85076c4de8089d886308180226cc795900",
+        "mask": "ff28ce829448832cf9668504898c3cd9735398b46d8b795179338f2f8b514e92",
+        "batches": 133,
+        "seconds": 50.09400000000096
+      },
+      "1": {
+        "rows": 8500,
+        "errors": 1723,
+        "identity": "d446e6230deb5d6af0a9d37771edd35fac3fd5b8b724f3097d5761daf420239b",
+        "mask": "759a8cb4f304020fe1dc5588ed54d1ab0f8af87fc62f01c9f087cfcb2ac2138d",
+        "batches": 133,
+        "seconds": 64.81200000000172
+      },
+      "2": {
+        "rows": 8496,
+        "errors": 1601,
+        "identity": "5fd31bf4441ffe24cd25205073e133f0bb0a210137366987a5f6a53b900ccd39",
+        "mask": "1b17b92abf725983629c68421aa21f0576dc1c50a48e3ac5ab9a1705c9ce2d3c",
+        "batches": 133,
+        "seconds": 31.110000000000582
+      },
+      "3": {
+        "rows": 8498,
+        "errors": 2342,
+        "identity": "fef975fd518e9b52195788629208f07ee0178115d5e1531d39e6c39bbe6d3672",
+        "mask": "1e0c596f6eacaec51f9114fff88968a78347873f4b545719a455c51a5a50f6fa",
+        "batches": 133,
+        "seconds": 54.95400000000154
+      }
+    },
+    "torch": "2.8.0+cu126",
+    "precision": "FP32 CPU, argmax first",
+    "batch": 64,
+    "training": false,
+    "fit_only": true,
+    "file": "cle_jtt_s1_m0_r20_mask.tar.gz",
+    "sha256": "22fbab661113138b587c2711987c6855ed8df8aeab009268d5cda4824ea87cf7",
+    "bytes": 4674,
+    "resource": {
+      "baseline": {
+        "at": "2026-12-19T19:49:29.938241+08:00",
+        "stage": "preflight",
+        "elapsed_seconds": 0.0,
+        "physical_percent": 74.0,
+        "available_mib": 4185.66015625,
+        "process_rss_mib": 498.3203125,
+        "committed_mib": 15425.984375,
+        "commit_limit_mib": 26362.64453125,
+        "gpu_shared_all_adapters_mib": null,
+        "cpu_temperature_c": null,
+        "gpu_dedicated_mib": 0,
+        "gpu_total_mib": 4096,
+        "gpu_temperature_c": 54
+      },
+      "peak": {
+        "physical_percent": 75.7,
+        "process_rss_mib": 821.734375,
+        "committed_mib": 15883.75390625,
+        "gpu_dedicated_mib": 0,
+        "gpu_temperature_c": 61
+      },
+      "target_physical_percent": 75,
+      "elapsed_seconds": 208.31299999999828,
+      "telemetry": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219\\inputs\\cpu.jsonl"
+    }
+  },
+  "mask_file_sha": "22fbab661113138b587c2711987c6855ed8df8aeab009268d5cda4824ea87cf7",
+  "prefix": {
+    "log_sha256": "84aa33f41839cc6fc480395d399a0ee96c229a46593ccc499551e441217660b3",
+    "public_steps_20": [
+      80,
+      4,
+      80,
+      76
+    ],
+    "public_steps_40": [
+      160,
+      12,
+      152,
+      156
+    ],
+    "m0_full": 882723271507968,
+    "parts": {
+      "private_f": 118734727413760,
+      "private_b": 232942290862080,
+      "public_f": 29683681853440,
+      "public_b": 16167097860096,
+      "routing_f": 43486083563520
+    },
+    "identification": 12319681101824
+  },
+  "replay": {
+    "cvar_dro_s1": {
+      "loaded": {
+        "0": "7abec25bdb450527c3fb75471bcef277b579f28706567f91481f5983d3b4048b",
+        "1": "491f80405ae02e1dcf4cd4cb6511cf0cba7c2486f85d2c7b430d5559b06cf943",
+        "2": "e49fbe0a629b4dcef8d5b0a06401e5708b7a9cbd14343a31f5098ecb036fedd2",
+        "3": "8b762890a5aaa0be41a348e9ba70333342637f3b116d421b4bcf32cf060c31d9"
+      },
+      "fresh_adam": 4,
+      "ordered_exposures": 655360,
+      "trace": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+      "expected_error_exposures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scope": "real sampler all rows + first-batch source/label triples; no image pass, training or Adam step"
+    },
+    "jtt_s1": {
+      "loaded": {
+        "0": "7abec25bdb450527c3fb75471bcef277b579f28706567f91481f5983d3b4048b",
+        "1": "491f80405ae02e1dcf4cd4cb6511cf0cba7c2486f85d2c7b430d5559b06cf943",
+        "2": "e49fbe0a629b4dcef8d5b0a06401e5708b7a9cbd14343a31f5098ecb036fedd2",
+        "3": "8b762890a5aaa0be41a348e9ba70333342637f3b116d421b4bcf32cf060c31d9"
+      },
+      "fresh_adam": 4,
+      "ordered_exposures": 655360,
+      "trace": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+      "expected_error_exposures": [
+        38559,
+        33167,
+        30792,
+        44947
+      ],
+      "scope": "real sampler all rows + first-batch source/label triples; no image pass, training or Adam step"
+    }
+  },
+  "resources": {
+    "baseline": {
+      "at": "2026-12-19T19:55:58.579719+08:00",
+      "stage": "read-only",
+      "elapsed_seconds": 0.0,
+      "physical_percent": 67.1,
+      "available_mib": 5297.17578125,
+      "process_rss_mib": 529.5078125,
+      "committed_mib": 15505.63671875,
+      "commit_limit_mib": 26362.64453125,
+      "gpu_shared_all_adapters_mib": null,
+      "cpu_temperature_c": null,
+      "gpu_dedicated_mib": 0,
+      "gpu_total_mib": 4096,
+      "gpu_temperature_c": 51
+    },
+    "peak": {
+      "physical_percent": 68.8,
+      "process_rss_mib": 754.03125,
+      "committed_mib": 15716.4609375,
+      "gpu_dedicated_mib": 0,
+      "gpu_temperature_c": 54
+    },
+    "target_physical_percent": 75,
+    "elapsed_seconds": 10.953000000001339,
+    "telemetry": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219\\cpu\\195556\\monitor.jsonl"
+  },
+  "status": "CPU_TARGETED_PASS_ONLY",
+  "evidence": {
+    "draft": "087625e411fba36dbf32d58d8af52287e4f74c2a7fe977c1a4e35ccdb55f1338",
+    "transitions": "2c2d1258adfafbad49a1c7e2fa41e3b666b04880b758447d83c07c8146067490",
+    "u16_le": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "history": {
+      "m0": {
+        "predictions": 4,
+        "checks": [
+          "ABC",
+          "coverage",
+          "net",
+          "ratios",
+          "unbound",
+          "draft table"
+        ],
+        "receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3"
+      },
+      "m1": {
+        "predictions": 4,
+        "checks": [
+          "ABC",
+          "coverage",
+          "net",
+          "ratios",
+          "unbound",
+          "draft table"
+        ],
+        "receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3"
+      },
+      "m2": {
+        "predictions": 4,
+        "checks": [
+          "ABC",
+          "coverage",
+          "net",
+          "ratios",
+          "unbound",
+          "draft table"
+        ],
+        "receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3"
+      },
+      "rahfl_budget_s1": {
+        "predictions": 4,
+        "checks": [
+          "ABC",
+          "coverage",
+          "net",
+          "ratios",
+          "unbound",
+          "draft table"
+        ],
+        "receipt": "3492e97eed0f5b001ee40d9a45b019ce52bba82d9fd102a0515a6d45561ae0a1"
+      },
+      "cr_btd_s1": {
+        "predictions": 4,
+        "checks": [
+          "ABC",
+          "coverage",
+          "net",
+          "ratios",
+          "unbound",
+          "draft table"
+        ],
+        "receipt": "6a0a7fdf4f8e30e3daf6a73ac49446abe2ce1f02f903f402dfd613d4c51d320a"
+      }
+    },
+    "common_A": 121740,
+    "b3_context_only": "0e31a3cecd5c0bebac3d926f34f210ac6a9703de4823dfaae02226aee2be9767",
+    "packages": {
+      "tf_saci_gate1_pilot_training_input.tar.gz": {
+        "sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351",
+        "bytes": 376349019
+      },
+      "tf_saci_stage5a_seed1_initialization.tar.gz": {
+        "sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+        "bytes": 89897296
+      },
+      "phase3a_internal_dev.tar.gz": {
+        "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+        "bytes": 80937382
+      }
+    }
+  },
+  "scope": "No optimization, GPU execution, live C2NET, real upload or post-return acceptance",
+  "source_locks": {
+    "cvar_dro_s1": {
+      "protocol_lf": "d5aab7dc6a252a1c090d2beadaa50947b2dfcc5eada46cfa5387f3aaac672192",
+      "lock_lf": "d0e7db40d1f710839c2e6540930ff710ce4c604346e892f1d44e5be3bb33fe5f",
+      "files": 24,
+      "launch_authorized": false,
+      "phase3b_files": 366
+    },
+    "jtt_s1": {
+      "protocol_lf": "4bb0967f6a4a0a22a59968f0eb22d82d70fe63ac58bb61907bf1664bcb6c592f",
+      "lock_lf": "5964147fb019908e270bfdc77d544a64fb463a79cee055f58bdbf910ab27efb1",
+      "files": 25,
+      "launch_authorized": false,
+      "phase3b_files": 366
+    }
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -p test_external_s1.py -v",
+    "exit_code": 0,
+    "cpu_only": true,
+    "total": 9,
+    "passed": [
+      "test_cvar_hook_13_value_gradient",
+      "test_erm_limits",
+      "test_identify_and_reject_nonfinite",
+      "test_identity_and_cost",
+      "test_independent_locks_and_environment",
+      "test_jtt_hook_shuffled_20_value_gradient",
+      "test_recovery_must_return_before_inference",
+      "test_tie_and_boundary",
+      "test_weighted_rates_and_zero_support"
+    ],
+    "python": "3.11.13 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 13:03:15) [MSC v.1929 64 bit (AMD64)]",
+    "cloud": "upload, subprocess and environment mocked; source pins and denial checked on disk"
+  },
+  "budget": {
+    "core_unit": "2 FLOP/MAC; analytic proxy not wall time",
+    "scenarios_public_steps": [
+      [
+        0,
+        160,
+        160,
+        160
+      ],
+      [
+        160,
+        0,
+        160,
+        160
+      ],
+      [
+        160,
+        160,
+        0,
+        160
+      ],
+      [
+        160,
+        160,
+        160,
+        0
+      ],
+      [
+        160,
+        160,
+        160,
+        160
+      ]
+    ],
+    "core": [
+      887240400076800,
+      881055647170560,
+      904686974566400,
+      900497965875200,
+      907929140101120
+    ],
+    "main_range": [
+      881055647170560,
+      907929140101120
+    ],
+    "JTT_full": [
+      1334389209825280,
+      1361262702755840
+    ],
+    "JTT_incremental_including_fit": [
+      893375328272384,
+      920248821202944
+    ],
+    "JTT_reused": 441013881552896,
+    "main_upload_B": 3276800,
+    "main_merged_download_B": [
+      2457600,
+      3276800
+    ],
+    "prefix_upload_B": 1638400,
+    "prefix_merged_download_B": 1228800,
+    "historical": {
+      "m0s1": {
+        "estimate_core_TFLOP": 882.723271507968,
+        "measured_seconds": 7315.103455856442,
+        "measured_peak_torch_MiB": 3770.6708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      },
+      "m1s1": {
+        "estimate_core_TFLOP": 885.086404247552,
+        "measured_seconds": 13933.244369411841,
+        "measured_peak_torch_MiB": 3770.6708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      },
+      "m2s1": {
+        "estimate_core_TFLOP": 885.677187432448,
+        "measured_seconds": 14054.644878664054,
+        "measured_peak_torch_MiB": 3771.1708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      }
+    },
+    "estimated_each_GPU_hours": [
+      2.5,
+      5
+    ],
+    "cap_each_GPU_hours": 6
+  },
+  "links": {
+    "legacy_loss_commit": "3cfc525ebb193e38a9174f2880fc3a238e127b17",
+    "historical_runner_last_change": "25850ff1b1a351e6370050a93a77cfa83f87cbe3",
+    "submission_lf": "85461f742b3142700eef283e3068d578f5feea07a25c16dcdc2a3c4f6648ee15",
+    "old_mask_not_reused": [
+      {
+        "client": 0,
+        "fit_evaluated": 8498,
+        "fit_total": 8498,
+        "errors": 1299,
+        "error_rate": 0.15285949635208285,
+        "mask_sha256": "3944481FB4ED9EDF4F97461EE6AFE9E6879F23F01AA59CCC7C70BA1463FF5A9A"
+      },
+      {
+        "client": 1,
+        "fit_evaluated": 8500,
+        "fit_total": 8500,
+        "errors": 2849,
+        "error_rate": 0.3351764705882353,
+        "mask_sha256": "30B6A3690998F1862A3863425751CCC0F22559299ED4690824297F5878E38B6C"
+      },
+      {
+        "client": 2,
+        "fit_evaluated": 8499,
+        "fit_total": 8499,
+        "errors": 2046,
+        "error_rate": 0.24073420402400283,
+        "mask_sha256": "894ACC0700C1E61B4D2D4B237AAFFE135EFC5D3614C371C260D4029172FE1FE3"
+      },
+      {
+        "client": 3,
+        "fit_evaluated": 8497,
+        "fit_total": 8497,
+        "errors": 2013,
+        "error_rate": 0.23690714369777569,
+        "mask_sha256": "00F668FF6A7AF9E0C4754EE676EDF8183C2FE56760C0E106AC1806C4390EDD42"
+      }
+    ],
+    "m0_archive": "C:\\Users\\asus\\Desktop\\FedPRIME-D2C\\outputs\\openi_downloads\\tf_saci_cross_client_phase3a_20261211\\m0\\tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+    "canonical_evaluation_lf": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",
+    "pairing_contract": {
+      "LOADED_INITIALIZATION.json": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097",
+      "local_batch_trace.jsonl": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+      "exposure_trace.jsonl": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+      "public_trace.jsonl": "be1db5e5fc5f9795ec0bc1fa737b6c9ae2d84bed75e7ba7ccf56940dca5cf9f3",
+      "phase2a_private_backward.jsonl": "07ac00fe7784a1efa76a46e1b12cd500c35f5ab4eecccc5d36e0190b20d60bc8",
+      "audit_trace_c0.jsonl": "55d192b020583c0176f8686684baa640c1ddbcb6cf5af38ba806038574778b90",
+      "audit_trace_c1.jsonl": "7842ce8ca7a0bd03fc9ddc9a1602b71d063bdc9062462fc906238ee0d924e563",
+      "audit_trace_c2.jsonl": "f5b910263576550dc503d9ad5ba8c28936eacec272a86c8b96500964d6448004",
+      "audit_trace_c3.jsonl": "0c3428d9410945f18bb234c186d7a15bf7324f03eec826e34ab2e16db17032dd"
+    }
+  },
+  "disk": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219"
+}

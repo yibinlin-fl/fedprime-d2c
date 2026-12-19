@@ -2,6 +2,16 @@
 
 Updated: 2026-12-19
 
+## 第三章 V0.12｜双基线 CPU 准备完成，等联合评审
+
+初稿主方法 M2 暂称 CCRD，名称待查重。先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[联合评价 V1.0](../research/status/CLE_HFL_EVALUATION_V1_ZH.md)、[双基线报告](../research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)与[CPU 凭证](../../deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)。待确认 CVaR 离散上尾、JTT 复用 M0 S1 第 20 轮及 20 倍批内重权、五类比较原则。两锁关闭。未授权 GPU、推送或平台提交。保持历史判定和封存。旧候选定位以下按历史阅读。
+
+### 作者长期论文工作流
+
+逐节写作、交叉评审、统一定稿。GPT 负责科研设计与正文，Gemini 负责独立评审与语言润色，Codex 负责工程、统计、证据核验及 LaTeX 实施。正式论文配图优先基于真实实验数据，使用 Matplotlib、TikZ、SVG 等可复现矢量方案，避免明显生成式 AI 视觉风格。
+
+遇到新方法数学设计、创新性与可发表性判断、指标数学有效性审查、复杂实验协议冻结、投稿前全文模拟审稿，提前提醒作者将网页端 GPT 思考强度切换至「极高」。
+
 ## 第三章｜DSA 五臂错误转移诊断完成
 
 [报告](../research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [统计](../../deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。M2 对 M1 的 CHR 降低，DHS 区间跨零。共同正确配对中 RAHFL-Budget 的 CHR、DHS 仍较低。CR-BTD 总体 B/A 降低，效用损失仍在。原 DSA、历史判定和 HOLD_DEV_PROVENANCE 不变，停止新增训练，等作者、GPT 与 Gemini 评审。

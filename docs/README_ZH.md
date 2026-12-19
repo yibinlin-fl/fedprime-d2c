@@ -2,6 +2,10 @@
 
 Updated: 2026-12-19
 
+## 第三章 V0.12｜联合评价与外部对照
+
+[统一评价规范](research/status/CLE_HFL_EVALUATION_V1_ZH.md) · [双基线准备与预算](research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md) · [CPU 验收](../deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json) · [CVaR 候选](../experiments/tf_saci/cvar_dro_s1.json) · [JTT 候选](../experiments/tf_saci/jtt_s1.json) · [CVaR 卡](experiments/current/CLE_HFL_CVAR_DRO_S1_OPENI_ZH.md) · [JTT 卡](experiments/current/CLE_HFL_JTT_S1_OPENI_ZH.md)。未授权执行。
+
 ## 第三章 DSA 补充诊断
 
 [五臂错误转移与共同正确参考子集](research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](../deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json) · [复算入口](../scripts/analyze_cle_dsa_transitions.py)。

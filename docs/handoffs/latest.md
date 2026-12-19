@@ -1,6 +1,10 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-18
+Updated: 2026-12-19
+
+## 第三章｜DSA 五臂错误转移诊断完成
+
+[报告](../research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [统计](../../deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。M2 对 M1 的 CHR 降低，DHS 区间跨零。共同正确配对中 RAHFL-Budget 的 CHR、DHS 仍较低。CR-BTD 总体 B/A 降低，效用损失仍在。原 DSA、历史判定和 HOLD_DEV_PROVENANCE 不变，停止新增训练，等作者、GPT 与 Gemini 评审。
 
 ## 第三章｜投稿竞争力核查完成，等待论文定位评审
 

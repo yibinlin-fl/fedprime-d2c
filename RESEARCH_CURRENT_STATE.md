@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-18，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-19，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -13,6 +13,8 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 - 论文 V0.11 的现用方法仍是 PEW+BER。PEW+BER 和 A8 都保留历史保底地位，以及各自已有的科学结论和实验身份。
 
 ## 2. 当前阶段与唯一优先任务
+
+**DSA 联合评审后续已完成，等待评审，未授权新实验。** [五臂错误转移报告](docs/research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。保留定向概率响应 DSA。M2 对 M0 的 CHR、DHS 均低，对 M1 的 CHR 低 0.94 pp 而 DHS 区间跨零。共同正确参考下 M2 / RAHFL-Budget 的配对 CHR 为 12.50% / 7.46%，旧等权条件转入为 15.51% / 11.18%。CR-BTD 对 M2 的 B/A 低 2.32 pp，但原分类效用失效与 STOP 不变。
 
 **投稿竞争力核查完成，仍停止新增方法训练。** [专项报告](docs/research/status/CLE_HFL_SUBMISSION_COMPETITIVENESS_ZH.md) · [证据](deliverables/cle_hfl_submission_20261218/SUBMISSION_EVIDENCE.json)。可直接用 S1 M0 作 ERM。旧 Axis I 的 CVaR-DRO 和 PEW+GroupDRO 为不同分布下的 40×16，JTT 仅旧筛选。若重开外部验证，专门去偏优先审议 JTT，同曝光优先 CVaR，尚无授权。M2 S1 fit 每端抽 256 张，控制端、竞争类、真类后竞争差 r=+.00387，冲突仅 31 张可用，方向不稳。暂缓 CR-OCD，不能据此推断因果或天花板。
 

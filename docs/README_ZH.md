@@ -1,6 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-18
+Updated: 2026-12-19
+
+## 第三章 DSA 补充诊断
+
+[五臂错误转移与共同正确参考子集](research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](../deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json) · [复算入口](../scripts/analyze_cle_dsa_transitions.py)。
 
 ## 第三章投稿竞争力核查
 

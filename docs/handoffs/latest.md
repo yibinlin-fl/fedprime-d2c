@@ -1,10 +1,10 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-19
+Updated: 2026-12-20
 
-## 第三章 V0.12｜双基线 CPU 准备完成，等联合评审
+## 第三章 V0.12｜双外部基线技术 PASS，待科学评审
 
-初稿主方法 M2 暂称 CCRD，名称待查重。先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[联合评价 V1.0](../research/status/CLE_HFL_EVALUATION_V1_ZH.md)、[双基线报告](../research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)与[CPU 凭证](../../deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)。待确认 CVaR 离散上尾、JTT 复用 M0 S1 第 20 轮及 20 倍批内重权、五类比较原则。两锁关闭。未授权 GPU、推送或平台提交。保持历史判定和封存。旧候选定位以下按历史阅读。
+先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[联合评价 V1.0](../research/status/CLE_HFL_EVALUATION_V1_ZH.md)、[正式报告](../research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md)及[核心统计](../../deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json)。M2（暂称 CCRD）相对 CVaR-DRO、JTT 的 Mixed 高 17.201、14.701 pp，但 DSA 和绑定错类净增也更高。共同参考正确时 M2 的 CHR 低于 CVaR、高于 JTT。两条授权已用完，作者确认已导出 Recovery，云端文件未独立核验。等作者、GPT 和 Gemini 评审，不新增实验。保留全部历史判定和 HOLD_DEV_PROVENANCE。以下早期安排仅供追溯。
 
 ### 作者长期论文工作流
 

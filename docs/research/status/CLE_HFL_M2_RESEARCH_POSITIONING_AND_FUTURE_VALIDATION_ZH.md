@@ -2,7 +2,7 @@
 
 2026-12-16 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。[B3 正式结果](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)因弱对照判为 INCONCLUSIVE_HOLD，RQ3 的独立归因未解决。联合评审决定关闭 B3 归因支线，不补种子，不追溯改判。
 
-## 2026-12-19 · V0.12 初稿定位与证据边界
+## 2026-12-20 · V0.12 初稿定位与证据边界
 
 暂留题目 *When Corruption Becomes a Label: Diagnosing and Mitigating Class–Corruption Shortcuts in Model-Heterogeneous Federated Learning*。主要方法 M2 暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。发表前仍需重名核查，代码、缓存和版本继续沿用 M2。保留 V0.11 正文。
 
@@ -10,7 +10,7 @@
 
 PEW+BER 为 V0.11 历史主方法和对照，M0 为严格 ERM，M1 为单端消融，B3-Graph 限定对齐归因，CR-BTD 展示响应与效用代价。RAHFL-Full 指完整鲁棒强基线的项目 fidelity 实现，RAHFL-Budget 仅为近核心算量参照。保留全部 STOP/HOLD、SCREENING_PASS、INCONCLUSIVE_HOLD 及 HOLD_DEV_PROVENANCE。关闭 CR-TMS、CR-CST、CR-OCD 与其他新方法开发。
 
-采用[联合评价 V1.0](CLE_HFL_EVALUATION_V1_ZH.md)。[CVaR-DRO 和 JTT](CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)完成候选准备。比较正常效用与定向响应，成本独立报告。仅等待审议，不预设 M2 优于外部方法。后文为分阶段历史记录。
+采用[联合评价 V1.0](CLE_HFL_EVALUATION_V1_ZH.md)。[CVaR-DRO 和 JTT 正式结果](CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md)支持保留分类效用与定向抑制的权衡表述。M2 比两者 Mixed 分别高 17.201、14.701 pp，但 DSA 及绑定错类净增均更高。CVaR 的低 DSA 并未对应较低的共同参考正确条件下绑定错类转入率，JTT 在该项仍领先。核心计算代理下，M2 与 CVaR 接近，较含识错阶段的完整 JTT 低约 33.81%，未计 M2 离线构造，不能推断真实加速。单种子内部 Dev 结果不支持普遍优势。等待联合评审。后文为分阶段历史记录。
 
 ## 2026-12-17 有限预算实验完成，待联合评审
 

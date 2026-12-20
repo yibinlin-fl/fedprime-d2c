@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-19，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-20，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -16,7 +16,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 **V0.12 初稿主要方法为 M2，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 名称尚未查重，历史名称、算法与证据不改。按[联合评价 V1.0](docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md)并列报告概率、决策、错误转移、效用和成本，与[定位备忘](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)同步。保留全部历史判定。
 
-[双外部基线准备](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md)和[CPU 凭证](deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)已完成。CVaR 取最高 13/64，JTT 候选复用 M0 S1 第 20 轮，fit 7,657/33,995 错例固定 20 倍批内加权。两臂各回放 655,360 次曝光，9 项测试通过。只待联合评审识错适配与分组比较规则。锁均关闭，未授权推送或 GPU。停止新增方法，外部基线仅作验证。
+**2026-12-20 双外部基线技术验收 PASS。** [正式报告](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md) · [核心统计](deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json) · [事前设计](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md) · [准备凭证](deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)。正式执行 `b4e75fd5c8d8300afb6a5fc95cece8be67c518d2`。CVaR-DRO 批内 top-13/64，JTT 复用 M0 S1 第 20 轮 7,657/33,995 错例掩码，重置后 20 倍批内归一化加权。各完成 40 轮主训练和 124,000 张次推理。四组比较共享原 2,000 次源图抽样。CPU 保护退出记录保留，逐类 Mixed 键名兼容处理后已从预测独立核对。
+
+M2 对 CVaR-DRO / JTT 的 Mixed 高 17.201 / 14.701 pp，但 DSA 高 .070390 / .058167，绑定错类净增高 .560 / 5.159 pp。两项主比较均为 −+。共同正确参考下的 CHR 差为 −2.426 / +1.709 pp。描述性比较不新增科学 PASS 或 STOP。待作者、GPT 与 Gemini 评审，停止自动实验。
+
+作者确认两项 Recovery 已云端归档。按启动卡登记 chujiu / `cle-cvar-dro-s1-export` 与 suying / `cle-jtt-s1-export`。两臂 STATUS 的包大小和指纹见核心统计，实际归档名称、资源 ID、链接、权限、期限及云端字节一致性待核。两项授权已用完，不自动复用执行锁。
 
 **上阶段 DSA 统计。** [五臂错误转移报告](docs/research/status/CLE_HFL_DSA_TRANSITIONS_2026_12_19_ZH.md) · [核心统计](deliverables/cle_hfl_dsa_transitions_20261219/DSA_TRANSITIONS.json)。保留定向概率响应 DSA。M2 对 M0 的 CHR、DHS 均低，对 M1 的 CHR 低 0.94 pp 而 DHS 区间跨零。共同正确参考下 M2 / RAHFL-Budget 的配对 CHR 为 12.50% / 7.46%，旧等权条件转入为 15.51% / 11.18%。CR-BTD 对 M2 的 B/A 低 2.32 pp，但原分类效用失效与 STOP 不变。
 

@@ -1,10 +1,12 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-19
+Updated: 2026-12-20
 
 ## 第三章 V0.12｜联合评价与外部对照
 
-[统一评价规范](research/status/CLE_HFL_EVALUATION_V1_ZH.md) · [双基线准备与预算](research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md) · [CPU 验收](../deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json) · [CVaR 候选](../experiments/tf_saci/cvar_dro_s1.json) · [JTT 候选](../experiments/tf_saci/jtt_s1.json) · [CVaR 卡](experiments/current/CLE_HFL_CVAR_DRO_S1_OPENI_ZH.md) · [JTT 卡](experiments/current/CLE_HFL_JTT_S1_OPENI_ZH.md)。未授权执行。
+[双外部基线正式结果](research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md) · [核心统计](../deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json) · [CPU 回收入口](../scripts/score_external_s1_returns.py)。两臂均通过技术验收，等待科学评审。
+
+[统一评价规范](research/status/CLE_HFL_EVALUATION_V1_ZH.md) · [双基线准备与预算](research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md) · [CPU 验收](../deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json) · [CVaR 协议](../experiments/tf_saci/cvar_dro_s1.json) · [JTT 协议](../experiments/tf_saci/jtt_s1.json) · [CVaR 卡](experiments/current/CLE_HFL_CVAR_DRO_S1_OPENI_ZH.md) · [JTT 卡](experiments/current/CLE_HFL_JTT_S1_OPENI_ZH.md)。
 
 ## 第三章 DSA 补充诊断
 

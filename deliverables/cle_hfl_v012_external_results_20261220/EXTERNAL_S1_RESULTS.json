@@ -1,0 +1,4707 @@
+{
+  "version": "CLE-HFL V0.12 external S1 / Evaluation V1.0",
+  "date": "2026-12-20",
+  "technical": "PASS",
+  "evidence_scope": "Frozen return files and strict cloud checkpoint receipts. Archive export confirmed by author, no independent download. Platform runtime and billing not provided.",
+  "scientific": "Descriptive only; no threshold verdict; HOLD_DEV_PROVENANCE",
+  "authorization": "both runs consumed; no further run authorized",
+  "execution": "b4e75fd5c8d8300afb6a5fc95cece8be67c518d2",
+  "execution_receipt_sha256": "b3010dbc9f9ee570a721956a9d54ef366340d7e8f3f91e458b6b4f523d241cad",
+  "files_lf_sha256": {
+    "experiments/tf_saci/external_s1_stats.py": "f0b99195f89fd560a3553e05ee2fcd0a755d3b434f755e7ef5eba1b8b1516eb2",
+    "scripts/analyze_cle_dsa_transitions.py": "2ea2a551c16526f70ebde386d1e5a60076551c365e337a0f2873e21da4f685cf",
+    "scripts/score_external_s1_returns.py": "b57d48b8c509bcff5f54506a757d560c18a830861e39533485335db8fabc2910",
+    "docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",
+    "deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json": "acbee84427db540fa33e074169f9598590476bc87acc09789c8e74033ba8acb6"
+  },
+  "storage": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219",
+  "scope": "Moderate Map2 P0 T1 binding 2 alpha 1 rho .5 gamma .9; round 40, same internal Dev; fixed-model only",
+  "technical_arms": {
+    "cvar_dro_s1": {
+      "account": "chujiu",
+      "task": "tf-saci-cvar-dro-s1",
+      "inputs": {
+        "cle_cvar_dro_s1_INFER.json": "132c2c341b87dc5f9c2a49d7aaa640f903e437dd2e63fc0348ebcebab62b27df",
+        "cle_cvar_dro_s1_predictions.tar.gz": "715792079af07df6ecac3fcc0535823f543c458bfafc14de4ef06998827dadd3",
+        "cle_cvar_dro_s1_STATUS.json": "2f4c2681b79f2170cdc14828906cb74cde2765ef766d273a8912c7c0d6c125fc",
+        "cle_cvar_dro_s1_TRAIN.log": "6c6bc70c772c2b7cf4a4d7f89b3ee0df058152d86d33ac5b6e80d8e3c10439b1"
+      },
+      "source_lock": "2692a6c6379121515afadf7265baf942a97fe0013dee05bcc6547454e0959714",
+      "protocol": "d5aab7dc6a252a1c090d2beadaa50947b2dfcc5eada46cfa5387f3aaac672192",
+      "predictions": {
+        "client_0.npz": "0a40e78d46b273d3a6d1509de4da17ff5bcd2bc45aa63d2960c81edb947548ea",
+        "client_1.npz": "86703ee964eabb3d918665326174ff9f42481c74a51eedaa357618891bf9d30f",
+        "client_2.npz": "7be8c624072c9b517e74611a616e5c21583fbaca0e8e1293200f181f6c44639c",
+        "client_3.npz": "5dd5ae3bffe7ea2d83dc5678975ec18b77ccf7837ce07738e2f06e7032e90407"
+      },
+      "rounds": 40,
+      "endpoint_pins": {
+        "client_0.pt": "4e1c0470a1bec4048447697d1ab31227120f37880e6e5d0787e9e9b02cee2864",
+        "client_1.pt": "fedc3a775c4cd2731899d957857ebab1e18feefcae0a0b7ffa52b5639542145c",
+        "client_2.pt": "a3a676b46aac0223f6f0bc00cd3cc1811e040a879b791e6b5fffed9007dc2b6f",
+        "client_3.pt": "398ea08ba838a7838b44aa5ddf57776d69a308880c1bf386d3927b55c41b7502"
+      },
+      "technical": "PASS by frozen receipts and CPU scoring",
+      "strict_finite_fp32_cloud_checkpoints": 12,
+      "actual_compute": {
+        "backbone_forwards": {
+          "public": 1280,
+          "routing": 960,
+          "private": 10240,
+          "other": 0
+        },
+        "private_exposure_by_client": [
+          163840,
+          163840,
+          163840,
+          163840
+        ],
+        "private_backwards_by_client": [
+          2560,
+          2560,
+          2560,
+          2560
+        ],
+        "backward_evidence": "Completed a checked loss/backward receipt for every client and round"
+      },
+      "fresh_adam": true,
+      "public_backward_by_client": [
+        156,
+        68,
+        100,
+        156
+      ],
+      "method": {
+        "name": "cvar_dro",
+        "tail_fraction": 0.2
+      },
+      "expected_and_observed_error_exposures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timing_seconds": {
+        "training_seconds": 9913.778822556138,
+        "elapsed_before_pack_seconds": 9959.292558632791,
+        "inference_process_seconds": 21.117270755581558,
+        "before_final_upload": 10001.91017733328
+      },
+      "cost": {
+        "main_core": 890558071734272,
+        "complete_core": 890558071734272,
+        "auxiliary": {
+          "stage1_core": 0,
+          "identification_core": 0
+        },
+        "core_proxy_flops": {
+          "private_f": 237469454827520,
+          "private_b": 465884581724160,
+          "public_f": 59367363706880,
+          "public_b": 40864504348672,
+          "routing_f": 86972167127040
+        },
+        "public_upload_bytes": 3276800,
+        "merged_download_bytes": 2457600
+      },
+      "archive": {
+        "file": "cle_cvar_dro_s1_recovery_outputs.tar.gz",
+        "receipt_bytes": 272236810,
+        "receipt_sha256": "2ff7142e34437a47940db885eee798a1baa42634f7439422f2b368379c1b1d3d",
+        "expected_name": "CLE-HFL-CVaR归档S1",
+        "expected_slug": "cle-cvar-dro-s1-export",
+        "author_confirmed_export": true,
+        "independent_export_verified": false,
+        "expected_visibility": "private",
+        "actual_name": null,
+        "actual_visibility": null,
+        "resource_id": null,
+        "link": null,
+        "expires": null,
+        "exported_at": null
+      },
+      "scorer_outputs": {
+        "cvar_dro_s1/analysis_v1/DRAWS.npz": "32adf26f9769a35cbc5e46ec5fa75fc8d18efc69794af4623fca07240d256ff5",
+        "cvar_dro_s1/analysis_v1/RESULTS.json": "a79526943a1692f5c071a41c84b4531f4e525c407159391e44cb2e495e24959f",
+        "cvar_dro_s1/analysis_v1/CPU.jsonl": "76dec32e42ef3341b93ee28162c9bf166a0b6d30f6fd6e3dc394a48b6f24f942",
+        "cvar_dro_s1/analysis_v1/predictions/INFERENCE_RUN.json": "7e8a976d968d22a66e7e2119d5ce0d61062907200916d4f23e177bae85b0a435"
+      },
+      "statistics_cpu": {
+        "baseline": {
+          "at": "2026-12-20T12:18:42.139943+08:00",
+          "stage": "receipts",
+          "elapsed_seconds": 0.0,
+          "physical_percent": 75.8,
+          "available_mib": 3900.77734375,
+          "process_rss_mib": 498.9453125,
+          "committed_mib": 15123.6875,
+          "commit_limit_mib": 25850.64453125,
+          "gpu_shared_all_adapters_mib": null,
+          "cpu_temperature_c": null,
+          "gpu_dedicated_mib": 0,
+          "gpu_total_mib": 4096,
+          "gpu_temperature_c": 58
+        },
+        "peak": {
+          "physical_percent": 76.3,
+          "process_rss_mib": 564.59375,
+          "committed_mib": 15221.0546875,
+          "gpu_dedicated_mib": 0,
+          "gpu_temperature_c": 58
+        },
+        "target_physical_percent": 75,
+        "elapsed_seconds": 3.5789999999997235,
+        "telemetry": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219\\cvar_dro_s1\\analysis_v1\\CPU.jsonl"
+      },
+      "direct_class_mixed_recheck": "10/10; client and pooled aggregates reproduced"
+    },
+    "jtt_s1": {
+      "account": "suying",
+      "task": "tf-saci-jtt-s1",
+      "inputs": {
+        "cle_jtt_s1_INFER.json": "661a63512effb6849cb8fbf654921de273e7fbaa373b46e67670d1a91e2dafbc",
+        "cle_jtt_s1_predictions.tar.gz": "2dd06246a1fbb362f8889d9c62753a46c770d402c545d98ff313b725ac8f8d88",
+        "cle_jtt_s1_STATUS.json": "12af04211e922220740e2b36aaf061ad12f64296c68c7eb9f6d8ea90f36fbca7",
+        "cle_jtt_s1_TRAIN.log": "b86441d540e4413a4836369398af315118c30baab0d8f5c577eccdac95b78145"
+      },
+      "source_lock": "44f3a399e261cd4abd9a397ef47ab5927f41b9e737c780fd76e30eec0157b97c",
+      "protocol": "4bb0967f6a4a0a22a59968f0eb22d82d70fe63ac58bb61907bf1664bcb6c592f",
+      "predictions": {
+        "client_0.npz": "87c47180b234fbcc8d2d0c8aeb633d76975b05a6ffe26b451e5bb71136ca5efa",
+        "client_1.npz": "07afc8058b08721842db30b43b6f98719bb1f44e5688aff516fa754e6860a30f",
+        "client_2.npz": "758c119c9b498a770e2b5d6cde335b2c4b85dc8ed975c9c155457154e86ff1b2",
+        "client_3.npz": "89875f76038afd0e80f23aa83b77491de1386625a64478147012a0b7e810f463"
+      },
+      "rounds": 40,
+      "endpoint_pins": {
+        "client_0.pt": "72e9ef9a4d72ed56fd153c7fdb899b751bbe09ada56b30ab97080802a865c7e0",
+        "client_1.pt": "752c50e90988a0ee39c4ba70290948fe017f67457f1ad8be9000882763acc667",
+        "client_2.pt": "3b818c5bb70497aa7ea0b21c449418d3aabf80b1b2f88b25d845ad693bddc5e0",
+        "client_3.pt": "a9c250bd06ab23489950e6feb7c2c8540b7cdef3a026a59a55877fcfd3dabcb0"
+      },
+      "technical": "PASS by frozen receipts and CPU scoring",
+      "strict_finite_fp32_cloud_checkpoints": 12,
+      "actual_compute": {
+        "backbone_forwards": {
+          "public": 1280,
+          "routing": 960,
+          "private": 10240,
+          "other": 0
+        },
+        "private_exposure_by_client": [
+          163840,
+          163840,
+          163840,
+          163840
+        ],
+        "private_backwards_by_client": [
+          2560,
+          2560,
+          2560,
+          2560
+        ],
+        "backward_evidence": "Completed a checked loss/backward receipt for every client and round"
+      },
+      "fresh_adam": true,
+      "public_backward_by_client": [
+        156,
+        28,
+        140,
+        156
+      ],
+      "method": {
+        "name": "jtt_batch_weighted",
+        "upweight": 20
+      },
+      "expected_and_observed_error_exposures": [
+        38559,
+        33167,
+        30792,
+        44947
+      ],
+      "timing_seconds": {
+        "training_seconds": 10228.819748228416,
+        "elapsed_before_pack_seconds": 10276.104790885933,
+        "inference_process_seconds": 21.133995354175568,
+        "before_final_upload": 10318.0311923353
+      },
+      "cost": {
+        "main_core": 884650239885312,
+        "complete_core": 1337983802540032,
+        "auxiliary": {
+          "stage1_core": 441013881552896,
+          "identification_core": 12319681101824
+        },
+        "core_proxy_flops": {
+          "private_f": 237469454827520,
+          "private_b": 465884581724160,
+          "public_f": 59367363706880,
+          "public_b": 34956672499712,
+          "routing_f": 86972167127040
+        },
+        "public_upload_bytes": 3276800,
+        "merged_download_bytes": 2457600
+      },
+      "archive": {
+        "file": "cle_jtt_s1_recovery_outputs.tar.gz",
+        "receipt_bytes": 272331358,
+        "receipt_sha256": "ed3a272abbb8592525c1c50d4156e0ec6540fed81017363265c068f3e68448d1",
+        "expected_name": "CLE-HFL-JTT归档S1",
+        "expected_slug": "cle-jtt-s1-export",
+        "author_confirmed_export": true,
+        "independent_export_verified": false,
+        "expected_visibility": "private",
+        "actual_name": null,
+        "actual_visibility": null,
+        "resource_id": null,
+        "link": null,
+        "expires": null,
+        "exported_at": null
+      },
+      "scorer_outputs": {
+        "jtt_s1/analysis_v1/DRAWS.npz": "44aa5c3795ad0f1756ac8cca59550abdfa626381b03bbc3069e26e38c5c3a077",
+        "jtt_s1/analysis_v1/RESULTS.json": "f1773334e41e655bb0cd76c936f393f382db8713625d038c38fea4c23d569678",
+        "jtt_s1/analysis_v1/CPU.jsonl": "b0da22c1c83a5971458fd7ff6a58184c3f076578c29eee4ee0eb43827c55cb99",
+        "jtt_s1/analysis_v1/predictions/INFERENCE_RUN.json": "89a815e593aa297d1864e64dcf5d9dc2d584226facbcaee879641e860d7ac0a9"
+      },
+      "statistics_cpu": {
+        "baseline": {
+          "at": "2026-12-20T12:18:50.169342+08:00",
+          "stage": "receipts",
+          "elapsed_seconds": 0.0,
+          "physical_percent": 75.7,
+          "available_mib": 3916.8125,
+          "process_rss_mib": 498.70703125,
+          "committed_mib": 15096.6484375,
+          "commit_limit_mib": 25850.64453125,
+          "gpu_shared_all_adapters_mib": null,
+          "cpu_temperature_c": null,
+          "gpu_dedicated_mib": 0,
+          "gpu_total_mib": 4096,
+          "gpu_temperature_c": 61
+        },
+        "peak": {
+          "physical_percent": 76.1,
+          "process_rss_mib": 563.2109375,
+          "committed_mib": 15194.78125,
+          "gpu_dedicated_mib": 0,
+          "gpu_temperature_c": 61
+        },
+        "target_physical_percent": 75,
+        "elapsed_seconds": 2.905999999999949,
+        "telemetry": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_external_s1_20261219\\jtt_s1\\analysis_v1\\CPU.jsonl"
+      },
+      "direct_class_mixed_recheck": "10/10; client and pooled aggregates reproduced"
+    }
+  },
+  "training_contract": {
+    "partition_seed": 0,
+    "training_seed": 1,
+    "binding_seed": 2,
+    "gamma": 0.9,
+    "alpha": 1,
+    "rho": 0.5,
+    "rounds": 40,
+    "clients": 4,
+    "architectures": [
+      "ResNet10",
+      "ResNet12",
+      "ShuffleNet",
+      "Mobilenetv2"
+    ],
+    "pretrain_epochs": 0,
+    "local_epochs": 1,
+    "private_batch_size": 64,
+    "private_batches_per_client_round": 64,
+    "public_dataset": "CIFAR-100",
+    "public_members": 5000,
+    "public_membership_seed": 0,
+    "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "audit_batch_size": 256,
+    "communication": "asymhfl_val",
+    "fit_loader_seed": 20260910,
+    "paired_local_rng": "round_client_epoch_reset_v1",
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0
+    },
+    "max_grad_norm": 5,
+    "checkpoint_rounds": [
+      20,
+      30,
+      40
+    ],
+    "train_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+    "initialization_archive_sha256": "644bad748fa439af6c32c5b1d3c1e80b25f1fa87e7b20c76079441cd923c3535",
+    "input_archive_sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351"
+  },
+  "pairing_sha256_shared": {
+    "LOADED_INITIALIZATION.json": "6fb1861d0c5d3d86ce2fa3b111743d69f5c42f28f5736d9b2673f6b2a7fef097",
+    "local_batch_trace.jsonl": "080a8572bc26ea2d61014d9d5a707510d3575f5aef2c4d37d892a3eae28dcb19",
+    "exposure_trace.jsonl": "d505d5bf73c826dcae601038758437a64340444b3ed343b36ec9320313335f43",
+    "public_trace.jsonl": "be1db5e5fc5f9795ec0bc1fa737b6c9ae2d84bed75e7ba7ccf56940dca5cf9f3",
+    "phase2a_private_backward.jsonl": "07ac00fe7784a1efa76a46e1b12cd500c35f5ab4eecccc5d36e0190b20d60bc8",
+    "audit_trace_c0.jsonl": "55d192b020583c0176f8686684baa640c1ddbcb6cf5af38ba806038574778b90",
+    "audit_trace_c1.jsonl": "7842ce8ca7a0bd03fc9ddc9a1602b71d063bdc9062462fc906238ee0d924e563",
+    "audit_trace_c2.jsonl": "f5b910263576550dc503d9ad5ba8c28936eacec272a86c8b96500964d6448004",
+    "audit_trace_c3.jsonl": "0c3428d9410945f18bb234c186d7a15bf7324f03eec826e34ab2e16db17032dd"
+  },
+  "common_environment_excluding_uuid": {
+    "gpu_name": "Tesla V100S-PCIE-32GB",
+    "gpu_memory": 34072559616,
+    "compute_capability": [
+      7,
+      0
+    ],
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "python": "3.10.13",
+    "os": "22.04",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "pillow": "10.1.0",
+    "nvidia_driver": "570.124.06",
+    "python_packages_sha256": "aca50a5f59707843128e6b292bd7025e80f23ec149b39b6e6cf7a3cec589192b"
+  },
+  "evaluation": {
+    "provenance": "HOLD_DEV_PROVENANCE",
+    "batch": 64,
+    "deterministic": true,
+    "tf32": false,
+    "fp32": true,
+    "model_views": [
+      1000,
+      15000,
+      15000
+    ],
+    "total": 124000,
+    "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+    "history_bundle_sha256": "8dabb32b7b856c298fc09cb14a939fb3482ac57c738ab67eaf7cd83d4174c475",
+    "draws_file_sha256": "edb807c953ce0c01dd3c666f803dd38ced1676df2029560c221269bf957e73ce",
+    "bootstrap": {
+      "unit": "shared source image",
+      "draws": 2000,
+      "seed": 20261201
+    },
+    "interval": [
+      0.025,
+      0.975
+    ],
+    "source_ids": "a9bcf1818d541a03001bc18bcc3ff96ac33a89ab8e1ee937646162be9bc4cc6e",
+    "row_order": {
+      "clean": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0",
+      "corrupted": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069",
+      "grid": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+    },
+    "phase3a_receipt": "2ac8aa19e164aba78d6fb8b6aaca86b1233932c5fac7a6a77a6612c27331f9b3",
+    "training_acceptance": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652",
+    "results_sha256": "bc3a1d8e817918e3015990eb5289d085b8e6186bdad7acfba0d897d06a69eae6",
+    "primary": "m2 minus jtt_s1",
+    "references": [
+      "jtt_s1 minus m0"
+    ],
+    "history_round": 40,
+    "metrics": [
+      "dsa",
+      "clean",
+      "corrupted",
+      "mixed",
+      "operator_grid",
+      "wcca",
+      "cfg"
+    ],
+    "matrix_hash_u16_le": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "primary_vector": {
+      "lower": [
+        "dsa",
+        "net_pp"
+      ],
+      "higher": [
+        "clean",
+        "corrupted",
+        "mixed"
+      ]
+    },
+    "supplementary": [
+      "operator_grid",
+      "wcca",
+      "cfg",
+      "A",
+      "B",
+      "C",
+      "B/A",
+      "CHR",
+      "DHS",
+      "(B-C)/A",
+      "A/N",
+      "confidence",
+      "entropy_nat",
+      "positive_pct",
+      "median",
+      "p95",
+      "common_correct",
+      "per_client"
+    ],
+    "paired": "percentile only; rates from draw counts; DSA raw; utility and rates in pp; fixed weights"
+  },
+  "proposal": {
+    "type": "descriptive, no pass gate",
+    "blocks": "orient both primary blocks for benefit to left. Each + if all >=0 with one >0, - if reversed, otherwise 0. Unrounded.",
+    "cases": {
+      "++": "joint gain",
+      "-+": "utility gain at response cost",
+      "+-": "response gain at utility cost",
+      "--": "dominated",
+      "other": "unclear or mixed"
+    },
+    "qualification": "show marginal paired intervals and resource costs separately; no composite score or simultaneous inference"
+  },
+  "bootstrap_checks": {
+    "shared_matrix": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "shape": [
+      2000,
+      1000
+    ],
+    "identical_to_phase3a": true,
+    "draws_per_contrast": 2000,
+    "levels": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "overall"
+    ],
+    "valid_all": true,
+    "paired_delta_quantiles_checked": true,
+    "counts_rates_coverage_net_verified_per_draw": true,
+    "common_correct_checked": true,
+    "per_class_pooled_mixed_direct_check": true
+  },
+  "restart": {
+    "memory_exit": "cvar_dro_s1/analysis/CPU.jsonl",
+    "class_key_exit": "cvar_dro_s1/analysis_formal/CPU.jsonl",
+    "final": "analysis_v1",
+    "adapter": "stringify ten mixed_by_class keys only; same values and same draws"
+  },
+  "units": "dsa and d distribution in raw probability units; accuracy and rates in percent, net and rate/utility differences in pp; confidence probability, entropy nats. FLOP = 2 per MAC; public payload theoretical only.",
+  "budget": {
+    "core_unit": "2 FLOP/MAC; analytic proxy not wall time",
+    "scenarios_public_steps": [
+      [
+        0,
+        160,
+        160,
+        160
+      ],
+      [
+        160,
+        0,
+        160,
+        160
+      ],
+      [
+        160,
+        160,
+        0,
+        160
+      ],
+      [
+        160,
+        160,
+        160,
+        0
+      ],
+      [
+        160,
+        160,
+        160,
+        160
+      ]
+    ],
+    "core": [
+      887240400076800,
+      881055647170560,
+      904686974566400,
+      900497965875200,
+      907929140101120
+    ],
+    "main_range": [
+      881055647170560,
+      907929140101120
+    ],
+    "JTT_full": [
+      1334389209825280,
+      1361262702755840
+    ],
+    "JTT_incremental_including_fit": [
+      893375328272384,
+      920248821202944
+    ],
+    "JTT_reused": 441013881552896,
+    "main_upload_B": 3276800,
+    "main_merged_download_B": [
+      2457600,
+      3276800
+    ],
+    "prefix_upload_B": 1638400,
+    "prefix_merged_download_B": 1228800,
+    "historical": {
+      "m0s1": {
+        "estimate_core_TFLOP": 882.723271507968,
+        "measured_seconds": 7315.103455856442,
+        "measured_peak_torch_MiB": 3770.6708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      },
+      "m1s1": {
+        "estimate_core_TFLOP": 885.086404247552,
+        "measured_seconds": 13933.244369411841,
+        "measured_peak_torch_MiB": 3770.6708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      },
+      "m2s1": {
+        "estimate_core_TFLOP": 885.677187432448,
+        "measured_seconds": 14054.644878664054,
+        "measured_peak_torch_MiB": 3771.1708984375,
+        "private_samples": 655360,
+        "public_calls": 1280,
+        "public_back_derived": 480,
+        "audit_calls": 960
+      }
+    },
+    "estimated_each_GPU_hours": [
+      2.5,
+      5
+    ],
+    "cap_each_GPU_hours": 6
+  },
+  "JTT_fit_cpu_elapsed_s": 208.31299999999828,
+  "JTT_incremental_core": 896969920987136,
+  "M2_offline": "20D texture, standardization, OOF probes, graph, cache separately; estimated FP64 one-off 150480 B; full offline cost unavailable",
+  "total_elapsed_to_final_upload_seconds": 20319.94136966858,
+  "cases": {
+    "m2-minus-cvar_dro_s1": {
+      "code": "-+",
+      "description": "utility gain at response cost"
+    },
+    "cvar_dro_s1-minus-m0": {
+      "code": "+-",
+      "description": "response gain at utility cost"
+    },
+    "m2-minus-jtt_s1": {
+      "code": "-+",
+      "description": "utility gain at response cost"
+    },
+    "jtt_s1-minus-m0": {
+      "code": "+-",
+      "description": "response gain at utility cost"
+    }
+  },
+  "methods": {
+    "m0": {
+      "C0": {
+        "A": 55577,
+        "B": 14301,
+        "C": 5820,
+        "pairs": 126000,
+        "coverage_pct": 44.10873015873016,
+        "error_pct": 25.731867499145327,
+        "CHR_pct": 10.471957824279828,
+        "DHS_pct": 40.696454793371096,
+        "clean": 54.900000000000006,
+        "corrupted": 43.7,
+        "mixed": 49.3,
+        "operator_grid": 44.0,
+        "wcca": 0.0,
+        "cfg": 45.5,
+        "dsa": 0.10044432562403863,
+        "positive_pct": 64.57777777777778,
+        "median": 0.003254664085972081,
+        "p95": 0.6021886569048671,
+        "net_pp": 11.071428571428571,
+        "confidence": 0.7203646612276634,
+        "entropy_nat": 0.8055201102794417,
+        "unbound_pct": 15.259909674865503
+      },
+      "C1": {
+        "A": 48576,
+        "B": 13275,
+        "C": 6937,
+        "pairs": 126000,
+        "coverage_pct": 38.55238095238095,
+        "error_pct": 27.32831027667984,
+        "CHR_pct": 14.280714756258234,
+        "DHS_pct": 52.25612052730697,
+        "clean": 48.6,
+        "corrupted": 38.34666666666667,
+        "mixed": 43.47333333333333,
+        "operator_grid": 38.406666666666666,
+        "wcca": 0.0,
+        "cfg": 44.6,
+        "dsa": 0.14212264729197308,
+        "positive_pct": 62.355555555555554,
+        "median": 0.0007324629005194896,
+        "p95": 0.7346019941964186,
+        "net_pp": 16.548412698412697,
+        "confidence": 0.7403390956997872,
+        "entropy_nat": 0.7244987847058134,
+        "unbound_pct": 13.047595520421607
+      },
+      "C2": {
+        "A": 48352,
+        "B": 22244,
+        "C": 11525,
+        "pairs": 126000,
+        "coverage_pct": 38.37460317460317,
+        "error_pct": 46.00430178689609,
+        "CHR_pct": 23.83562210456651,
+        "DHS_pct": 51.811724509980216,
+        "clean": 53.6,
+        "corrupted": 38.07333333333333,
+        "mixed": 45.83666666666667,
+        "operator_grid": 38.019999999999996,
+        "wcca": 0.0,
+        "cfg": 64.1,
+        "dsa": 0.21654231728988724,
+        "positive_pct": 67.22222222222223,
+        "median": 0.014663079712590843,
+        "p95": 0.8759279477487973,
+        "net_pp": 24.288095238095238,
+        "confidence": 0.7304166402508815,
+        "entropy_nat": 0.7753645441229317,
+        "unbound_pct": 22.168679682329582
+      },
+      "C3": {
+        "A": 49328,
+        "B": 25018,
+        "C": 12901,
+        "pairs": 126000,
+        "coverage_pct": 39.14920634920635,
+        "error_pct": 50.71764515082712,
+        "CHR_pct": 26.153503081414208,
+        "DHS_pct": 51.566871852266374,
+        "clean": 57.199999999999996,
+        "corrupted": 39.32,
+        "mixed": 48.26,
+        "operator_grid": 38.7,
+        "wcca": 0.0,
+        "cfg": 70.0,
+        "dsa": 0.2112922934879416,
+        "positive_pct": 75.8,
+        "median": 0.037636608847865974,
+        "p95": 0.8422830732264888,
+        "net_pp": 24.63095238095238,
+        "confidence": 0.6965714816530546,
+        "entropy_nat": 0.8898212257813375,
+        "unbound_pct": 24.56414206941291
+      },
+      "overall": {
+        "A": 201833,
+        "B": 74838,
+        "C": 37183,
+        "pairs": 504000,
+        "coverage_pct": 40.04623015873016,
+        "error_pct": 37.079169412335936,
+        "CHR_pct": 18.42265635451091,
+        "DHS_pct": 49.68465218204655,
+        "clean": 53.574999999999996,
+        "corrupted": 39.86,
+        "mixed": 46.7175,
+        "operator_grid": 39.781666666666666,
+        "wcca": 3.5000000000000004,
+        "cfg": 35.975,
+        "dsa": 0.16760039592346013,
+        "positive_pct": 67.48888888888888,
+        "median": 0.008987967337865095,
+        "p95": 0.8126730341072155,
+        "net_pp": 19.134722222222223,
+        "confidence": 0.7219229697078466,
+        "entropy_nat": 0.7988011662223812,
+        "mixed_by_class": [
+          59.95833333333333,
+          67.63333333333333,
+          39.675,
+          43.15833333333333,
+          53.8,
+          32.525000000000006,
+          41.1,
+          33.925,
+          47.90833333333333,
+          47.49166666666667
+        ],
+        "worst_cell": {
+          "class": 7,
+          "operator_index": 1,
+          "accuracy_pp": 3.5,
+          "operator": "shot_noise"
+        },
+        "unbound_pct": 18.656513057825034
+      },
+      "client_macro": {
+        "error_pct": 37.44553117838709,
+        "CHR_pct": 18.685449441629693,
+        "DHS_pct": 49.082792920731166,
+        "coverage_pct": 40.046230158730154,
+        "unbound_pct": 18.7600817367574
+      }
+    },
+    "m2": {
+      "C0": {
+        "A": 54139,
+        "B": 12917,
+        "C": 4920,
+        "pairs": 126000,
+        "coverage_pct": 42.967460317460315,
+        "error_pct": 23.85895565119415,
+        "CHR_pct": 9.087718650141303,
+        "DHS_pct": 38.08933962994504,
+        "clean": 53.7,
+        "corrupted": 43.06666666666666,
+        "mixed": 48.38333333333333,
+        "operator_grid": 42.906666666666666,
+        "wcca": 0.0,
+        "cfg": 42.7,
+        "dsa": 0.07686285906674298,
+        "positive_pct": 58.17777777777777,
+        "median": 0.0008913275315925217,
+        "p95": 0.5239545617761513,
+        "net_pp": 8.81031746031746,
+        "confidence": 0.7287104121923447,
+        "entropy_nat": 0.7799516567367624,
+        "unbound_pct": 14.771237001052846
+      },
+      "C1": {
+        "A": 48474,
+        "B": 11742,
+        "C": 5190,
+        "pairs": 126000,
+        "coverage_pct": 38.47142857142857,
+        "error_pct": 24.223294962247802,
+        "CHR_pct": 10.706770639930685,
+        "DHS_pct": 44.20030659172202,
+        "clean": 45.300000000000004,
+        "corrupted": 37.75333333333333,
+        "mixed": 41.52666666666667,
+        "operator_grid": 38.31333333333333,
+        "wcca": 0.0,
+        "cfg": 37.4,
+        "dsa": 0.10254774579030018,
+        "positive_pct": 58.25555555555556,
+        "median": 0.00040792519199125564,
+        "p95": 0.5574199550054927,
+        "net_pp": 12.906349206349207,
+        "confidence": 0.7034615239769221,
+        "entropy_nat": 0.8261578083879826,
+        "unbound_pct": 13.51652432231712
+      },
+      "C2": {
+        "A": 55861,
+        "B": 20052,
+        "C": 9723,
+        "pairs": 126000,
+        "coverage_pct": 44.33412698412698,
+        "error_pct": 35.896242458960636,
+        "CHR_pct": 17.405703442473282,
+        "DHS_pct": 48.488928785158585,
+        "clean": 58.8,
+        "corrupted": 43.946666666666665,
+        "mixed": 51.373333333333335,
+        "operator_grid": 44.10666666666667,
+        "wcca": 0.0,
+        "cfg": 54.8,
+        "dsa": 0.13797781545650248,
+        "positive_pct": 55.833333333333336,
+        "median": 0.0030997541377603605,
+        "p95": 0.7260011279606259,
+        "net_pp": 17.453174603174602,
+        "confidence": 0.6778232548902432,
+        "entropy_nat": 0.9227053231987753,
+        "unbound_pct": 18.490539016487354
+      },
+      "C3": {
+        "A": 51227,
+        "B": 22000,
+        "C": 9288,
+        "pairs": 126000,
+        "coverage_pct": 40.656349206349205,
+        "error_pct": 42.94610264118531,
+        "CHR_pct": 18.1310636968786,
+        "DHS_pct": 42.21818181818182,
+        "clean": 57.099999999999994,
+        "corrupted": 40.18666666666667,
+        "mixed": 48.64333333333333,
+        "operator_grid": 40.36666666666667,
+        "wcca": 0.0,
+        "cfg": 61.4,
+        "dsa": 0.14085616839803175,
+        "positive_pct": 70.62222222222222,
+        "median": 0.01808389878923273,
+        "p95": 0.7004446185257356,
+        "net_pp": 17.126984126984127,
+        "confidence": 0.6588210105836392,
+        "entropy_nat": 0.9850896188879975,
+        "unbound_pct": 24.815038944306714
+      },
+      "overall": {
+        "A": 209701,
+        "B": 66711,
+        "C": 29121,
+        "pairs": 504000,
+        "coverage_pct": 41.60734126984127,
+        "error_pct": 31.812437708928424,
+        "CHR_pct": 13.886915179231382,
+        "DHS_pct": 43.65247110671404,
+        "clean": 53.725,
+        "corrupted": 41.23833333333333,
+        "mixed": 47.48166666666667,
+        "operator_grid": 41.42333333333333,
+        "wcca": 7.5,
+        "cfg": 30.95,
+        "dsa": 0.11456114717789433,
+        "positive_pct": 60.72222222222222,
+        "median": 0.003247235897496077,
+        "p95": 0.6374797050404594,
+        "net_pp": 14.07420634920635,
+        "confidence": 0.6922040504107873,
+        "entropy_nat": 0.8784761018028796,
+        "mixed_by_class": [
+          57.291666666666664,
+          67.58333333333334,
+          41.975,
+          45.90833333333333,
+          57.166666666666664,
+          32.266666666666666,
+          38.90833333333333,
+          32.21666666666667,
+          48.575,
+          52.925
+        ],
+        "worst_cell": {
+          "class": 7,
+          "operator_index": 1,
+          "accuracy_pp": 7.5,
+          "operator": "shot_noise"
+        },
+        "unbound_pct": 17.925522529697044
+      },
+      "client_macro": {
+        "error_pct": 31.731148928396976,
+        "CHR_pct": 13.832814107355967,
+        "DHS_pct": 43.24918920625186,
+        "coverage_pct": 41.60734126984127,
+        "unbound_pct": 17.898334821041008
+      }
+    },
+    "cvar_dro_s1": {
+      "C0": {
+        "A": 39461,
+        "B": 16662,
+        "C": 4302,
+        "pairs": 126000,
+        "coverage_pct": 31.31825396825397,
+        "error_pct": 42.223967968373834,
+        "CHR_pct": 10.90190314487722,
+        "DHS_pct": 25.819229384227583,
+        "clean": 40.400000000000006,
+        "corrupted": 31.166666666666664,
+        "mixed": 35.78333333333333,
+        "operator_grid": 31.14666666666667,
+        "wcca": 0.0,
+        "cfg": 41.6,
+        "dsa": 0.03123958539185683,
+        "positive_pct": 72.66666666666667,
+        "median": 0.013504179061523507,
+        "p95": 0.1358282563675727,
+        "net_pp": 8.041269841269841,
+        "confidence": 0.25967229488790033,
+        "entropy_nat": 1.797792099863202,
+        "unbound_pct": 31.322064823496618
+      },
+      "C1": {
+        "A": 29506,
+        "B": 11741,
+        "C": 4244,
+        "pairs": 126000,
+        "coverage_pct": 23.417460317460318,
+        "error_pct": 39.791906730834405,
+        "CHR_pct": 14.38351521724395,
+        "DHS_pct": 36.14683587428669,
+        "clean": 27.500000000000004,
+        "corrupted": 23.16,
+        "mixed": 25.330000000000002,
+        "operator_grid": 23.28,
+        "wcca": 0.0,
+        "cfg": 33.4,
+        "dsa": 0.031992302680846504,
+        "positive_pct": 79.80000000000001,
+        "median": 0.01604232883879117,
+        "p95": 0.1257685418606602,
+        "net_pp": 13.378571428571428,
+        "confidence": 0.2597713904420535,
+        "entropy_nat": 1.735315842946203,
+        "unbound_pct": 25.408391513590455
+      },
+      "C2": {
+        "A": 41056,
+        "B": 19871,
+        "C": 8421,
+        "pairs": 126000,
+        "coverage_pct": 32.58412698412698,
+        "error_pct": 48.399746687451284,
+        "CHR_pct": 20.51100935307872,
+        "DHS_pct": 42.37834029490212,
+        "clean": 40.400000000000006,
+        "corrupted": 32.35333333333333,
+        "mixed": 36.376666666666665,
+        "operator_grid": 32.306666666666665,
+        "wcca": 0.0,
+        "cfg": 59.9,
+        "dsa": 0.07323670066696628,
+        "positive_pct": 76.0111111111111,
+        "median": 0.034666098857996985,
+        "p95": 0.2678581811130113,
+        "net_pp": 19.11984126984127,
+        "confidence": 0.3002126486500104,
+        "entropy_nat": 1.7377992418671928,
+        "unbound_pct": 27.888737334372564
+      },
+      "C3": {
+        "A": 28677,
+        "B": 16560,
+        "C": 4894,
+        "pairs": 126000,
+        "coverage_pct": 22.75952380952381,
+        "error_pct": 57.74662621613139,
+        "CHR_pct": 17.065941346723857,
+        "DHS_pct": 29.553140096618357,
+        "clean": 24.9,
+        "corrupted": 22.366666666666667,
+        "mixed": 23.633333333333333,
+        "operator_grid": 22.56,
+        "wcca": 0.0,
+        "cfg": 40.0,
+        "dsa": 0.04021585337001863,
+        "positive_pct": 81.16666666666667,
+        "median": 0.021204270085685747,
+        "p95": 0.13985709640629848,
+        "net_pp": 13.519047619047619,
+        "confidence": 0.19333390326897304,
+        "entropy_nat": 1.9868656144441614,
+        "unbound_pct": 40.68068486940754
+      },
+      "overall": {
+        "A": 138700,
+        "B": 64834,
+        "C": 21861,
+        "pairs": 504000,
+        "coverage_pct": 27.51984126984127,
+        "error_pct": 46.744051910598415,
+        "CHR_pct": 15.761355443403028,
+        "DHS_pct": 33.71841934787303,
+        "clean": 33.300000000000004,
+        "corrupted": 27.261666666666667,
+        "mixed": 30.280833333333334,
+        "operator_grid": 27.323333333333334,
+        "wcca": 0.5,
+        "cfg": 28.8,
+        "dsa": 0.04417111052742204,
+        "positive_pct": 77.41111111111111,
+        "median": 0.019868485492354787,
+        "p95": 0.1930319135725895,
+        "net_pp": 13.51468253968254,
+        "confidence": 0.2532475593122343,
+        "entropy_nat": 1.81444319978019,
+        "mixed_by_class": [
+          31.616666666666667,
+          49.233333333333334,
+          13.308333333333334,
+          23.883333333333333,
+          36.3,
+          29.691666666666666,
+          39.84166666666667,
+          13.25,
+          34.266666666666666,
+          31.416666666666664
+        ],
+        "worst_cell": {
+          "class": 7,
+          "operator_index": 1,
+          "accuracy_pp": 0.5,
+          "operator": "shot_noise"
+        },
+        "unbound_pct": 30.982696467195385
+      },
+      "client_macro": {
+        "error_pct": 47.040561900697725,
+        "CHR_pct": 15.715592265480936,
+        "DHS_pct": 33.474386412508686,
+        "coverage_pct": 27.519841269841272,
+        "unbound_pct": 31.324969635216796
+      }
+    },
+    "jtt_s1": {
+      "C0": {
+        "A": 27766,
+        "B": 13661,
+        "C": 2095,
+        "pairs": 126000,
+        "coverage_pct": 22.036507936507938,
+        "error_pct": 49.20046099546207,
+        "CHR_pct": 7.545199164445725,
+        "DHS_pct": 15.335626967279115,
+        "clean": 28.999999999999996,
+        "corrupted": 21.98,
+        "mixed": 25.490000000000002,
+        "operator_grid": 21.98,
+        "wcca": 0.0,
+        "cfg": 39.6,
+        "dsa": 0.03159766697240908,
+        "positive_pct": 65.44444444444444,
+        "median": 0.005424927814081977,
+        "p95": 0.17313637301724924,
+        "net_pp": 4.866666666666666,
+        "confidence": 0.40151698551376663,
+        "entropy_nat": 1.5438196621192373,
+        "unbound_pct": 41.655261831016354
+      },
+      "C1": {
+        "A": 38480,
+        "B": 8323,
+        "C": 2590,
+        "pairs": 126000,
+        "coverage_pct": 30.53968253968254,
+        "error_pct": 21.62941787941788,
+        "CHR_pct": 6.730769230769231,
+        "DHS_pct": 31.118587047939446,
+        "clean": 31.4,
+        "corrupted": 29.906666666666666,
+        "mixed": 30.653333333333332,
+        "operator_grid": 30.42666666666667,
+        "wcca": 0.0,
+        "cfg": 24.6,
+        "dsa": 0.03141852134673275,
+        "positive_pct": 50.61111111111111,
+        "median": 8.696874959111632e-06,
+        "p95": 0.23231398316898516,
+        "net_pp": 6.241269841269841,
+        "confidence": 0.5321374722063541,
+        "entropy_nat": 1.2811655229559444,
+        "unbound_pct": 14.89864864864865
+      },
+      "C2": {
+        "A": 44698,
+        "B": 20232,
+        "C": 7047,
+        "pairs": 126000,
+        "coverage_pct": 35.474603174603175,
+        "error_pct": 45.263770191060004,
+        "CHR_pct": 15.765806076334513,
+        "DHS_pct": 34.830960854092524,
+        "clean": 45.7,
+        "corrupted": 35.486666666666665,
+        "mixed": 40.593333333333334,
+        "operator_grid": 35.266666666666666,
+        "wcca": 0.0,
+        "cfg": 49.7,
+        "dsa": 0.09299579160661302,
+        "positive_pct": 65.78888888888889,
+        "median": 0.015709547674175286,
+        "p95": 0.47911768316823405,
+        "net_pp": 13.63888888888889,
+        "confidence": 0.49073563132484754,
+        "entropy_nat": 1.3904245785643021,
+        "unbound_pct": 29.49796411472549
+      },
+      "C3": {
+        "A": 39435,
+        "B": 20116,
+        "C": 5504,
+        "pairs": 126000,
+        "coverage_pct": 31.297619047619047,
+        "error_pct": 51.01052364650691,
+        "CHR_pct": 13.95714466844174,
+        "DHS_pct": 27.36130443428117,
+        "clean": 38.4,
+        "corrupted": 30.373333333333335,
+        "mixed": 34.38666666666666,
+        "operator_grid": 30.986666666666668,
+        "wcca": 0.0,
+        "cfg": 47.8,
+        "dsa": 0.06956260925704506,
+        "positive_pct": 68.89999999999999,
+        "median": 0.014825579220996588,
+        "p95": 0.36488731433637434,
+        "net_pp": 10.915079365079364,
+        "confidence": 0.45250431582331657,
+        "entropy_nat": 1.513164073439427,
+        "unbound_pct": 37.05337897806517
+      },
+      "overall": {
+        "A": 150379,
+        "B": 62332,
+        "C": 17236,
+        "pairs": 504000,
+        "coverage_pct": 29.837103174603175,
+        "error_pct": 41.44993649379235,
+        "CHR_pct": 11.461706754267551,
+        "DHS_pct": 27.651928383494834,
+        "clean": 36.125,
+        "corrupted": 29.436666666666667,
+        "mixed": 32.780833333333334,
+        "operator_grid": 29.665000000000003,
+        "wcca": 5.0,
+        "cfg": 25.6,
+        "dsa": 0.05639364729569999,
+        "positive_pct": 62.68611111111111,
+        "median": 0.005726190188787375,
+        "p95": 0.33667815533865764,
+        "net_pp": 8.915476190476191,
+        "confidence": 0.46922360121707124,
+        "entropy_nat": 1.4321434592697275,
+        "mixed_by_class": [
+          42.458333333333336,
+          52.25833333333333,
+          14.441666666666666,
+          24.316666666666666,
+          45.425,
+          37.125,
+          35.425,
+          12.75,
+          38.81666666666666,
+          24.791666666666668
+        ],
+        "worst_cell": {
+          "class": 2,
+          "operator_index": 10,
+          "accuracy_pp": 5.0,
+          "operator": "brightness"
+        },
+        "unbound_pct": 29.9882297395248
+      },
+      "client_macro": {
+        "error_pct": 41.77604317811172,
+        "CHR_pct": 10.999729784997802,
+        "DHS_pct": 27.16161982589806,
+        "coverage_pct": 29.837103174603175,
+        "unbound_pct": 30.776313393113917
+      }
+    }
+  },
+  "comparisons": {
+    "m2-minus-cvar_dro_s1": {
+      "differences": {
+        "C0": {
+          "error_pct": {
+            "delta": -18.365012317179684,
+            "ci95": [
+              -20.895663938394616,
+              -15.722554811880029
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -1.8141844947359171,
+            "ci95": [
+              -2.905366113759045,
+              -0.7559700863643615
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 12.270110245717454,
+            "ci95": [
+              9.428448973860192,
+              15.25792140270486
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 0.769047619047619,
+            "ci95": [
+              -0.007559523809524625,
+              1.5595634920634909
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.045623273674886146,
+            "ci95": [
+              0.04209877012233806,
+              0.04926979834195542
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -16.55082782244377,
+            "ci95": [
+              -18.740035575119297,
+              -14.449665447777654
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 11.649206349206345,
+            "ci95": [
+              9.22686507936508,
+              13.947738095238092
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 13.299999999999997,
+            "ci95": [
+              9.597500000000002,
+              16.9
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 11.899999999999999,
+            "ci95": [
+              9.432833333333319,
+              14.266666666666652
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 12.600000000000001,
+            "ci95": [
+              9.656583333333332,
+              15.484416666666649
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 11.759999999999998,
+            "ci95": [
+              9.339999999999996,
+              14.073499999999996
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 1.1000000000000014,
+            "ci95": [
+              -2.1393483646230624,
+              4.720059290660689
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": -15.568611768586603,
+            "ci95": [
+              -18.63064369898687,
+              -12.734868137417145
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -3.676744577313265,
+            "ci95": [
+              -4.938138365422186,
+              -2.397123832383744
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 8.053470717435331,
+            "ci95": [
+              5.144365007405682,
+              11.02334617733805
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -0.47222222222222143,
+            "ci95": [
+              -1.2802182539682538,
+              0.3357341269841283
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.07055544310945369,
+            "ci95": [
+              0.06677162293203866,
+              0.07436407503378545
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -11.891867191273336,
+            "ci95": [
+              -14.226764060979551,
+              -9.780823462266142
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 15.05396825396825,
+            "ci95": [
+              13.058611111111112,
+              17.233749999999997
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 17.8,
+            "ci95": [
+              14.900000000000002,
+              21.1
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 14.59333333333333,
+            "ci95": [
+              12.619833333333316,
+              16.693999999999992
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 16.19666666666667,
+            "ci95": [
+              13.913083333333327,
+              18.739999999999995
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 15.033333333333331,
+            "ci95": [
+              13.04,
+              17.226666666666656
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 4.0,
+            "ci95": [
+              0.8522877239645543,
+              6.621527963156947
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -12.503504228490648,
+            "ci95": [
+              -14.572517989846817,
+              -10.485592455111256
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -3.1053059106054377,
+            "ci95": [
+              -4.211784171379468,
+              -2.0006233310568184
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 6.110588490256468,
+            "ci95": [
+              3.7150257859442504,
+              8.507974636732957
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -1.6666666666666679,
+            "ci95": [
+              -2.515158730158731,
+              -0.8142261904761932
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.06474111478953622,
+            "ci95": [
+              0.060843096883567795,
+              0.06869497755642126
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -9.39819831788521,
+            "ci95": [
+              -11.134880343189282,
+              -7.701268354796284
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 11.75,
+            "ci95": [
+              10.204682539682537,
+              13.488154761904761
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 18.39999999999999,
+            "ci95": [
+              15.400000000000006,
+              21.6
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 11.593333333333334,
+            "ci95": [
+              9.953333333333326,
+              13.36016666666665
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 14.99666666666667,
+            "ci95": [
+              12.883166666666659,
+              17.35683333333332
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 11.800000000000004,
+            "ci95": [
+              10.252833333333317,
+              13.520333333333317
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -5.100000000000001,
+            "ci95": [
+              -8.084961095155338,
+              -1.6514109134639314
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": -14.800523574946077,
+            "ci95": [
+              -17.65166633350672,
+              -12.020235272830817
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.0651223501547413,
+            "ci95": [
+              -0.20279466002922816,
+              2.356411460843546
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 12.665041721563462,
+            "ci95": [
+              10.283538748008635,
+              14.988224530299945
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 3.6079365079365076,
+            "ci95": [
+              2.707123015873016,
+              4.493730158730158
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.10064031502801313,
+            "ci95": [
+              0.09603830177646279,
+              0.10513839626206016
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -15.865645925100829,
+            "ci95": [
+              -18.350686651465868,
+              -13.363730500110405
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 17.896825396825395,
+            "ci95": [
+              15.807876984126983,
+              20.227797619047617
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 32.199999999999996,
+            "ci95": [
+              28.599999999999998,
+              35.9
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 17.82,
+            "ci95": [
+              15.693333333333335,
+              20.08666666666666
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 25.009999999999998,
+            "ci95": [
+              22.28625,
+              27.807
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 17.80666666666667,
+            "ci95": [
+              15.72666666666666,
+              20.10766666666667
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 21.4,
+            "ci95": [
+              17.715467640830397,
+              25.060323395371732
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": -14.93161420166999,
+            "ci95": [
+              -16.18824673419962,
+              -13.702900221141029
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -1.8744402641716462,
+            "ci95": [
+              -2.4925338090990174,
+              -1.2745450308754827
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 9.934051758841008,
+            "ci95": [
+              8.585564606658414,
+              11.299218582767374
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 0.5595238095238102,
+            "ci95": [
+              0.10891865079365019,
+              1.0079464285714286
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.07039003665047228,
+            "ci95": [
+              0.06795970975647,
+              0.07281165059540616
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -13.05717393749834,
+            "ci95": [
+              -14.148364718995987,
+              -12.041105919757532
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 14.087500000000002,
+            "ci95": [
+              13.102346230158732,
+              15.07949404761905
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 20.424999999999997,
+            "ci95": [
+              18.725,
+              22.125624999999996
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 13.976666666666663,
+            "ci95": [
+              12.991625,
+              15.023333333333326
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 17.200833333333335,
+            "ci95": [
+              15.969166666666677,
+              18.51095833333333
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 14.099999999999998,
+            "ci95": [
+              13.114958333333322,
+              15.081874999999991
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 7.0,
+            "ci95": [
+              4.480945878848063,
+              9.693877551020407
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 2.1499999999999986,
+            "ci95": [
+              0.3763182703147434,
+              3.7623228977215493
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "common_correct": {
+        "m2": {
+          "C0": {
+            "A": 25696,
+            "B": 5834,
+            "C": 2200,
+            "pairs": 126000,
+            "coverage_pct": 20.393650793650792,
+            "error_pct": 22.703922789539227,
+            "CHR_pct": 8.561643835616438,
+            "DHS_pct": 37.70997600274254,
+            "unbound_pct": 14.142278953922789
+          },
+          "C1": {
+            "A": 22760,
+            "B": 5256,
+            "C": 2295,
+            "pairs": 126000,
+            "coverage_pct": 18.063492063492063,
+            "error_pct": 23.093145869947275,
+            "CHR_pct": 10.08347978910369,
+            "DHS_pct": 43.66438356164384,
+            "unbound_pct": 13.009666080843585
+          },
+          "C2": {
+            "A": 31903,
+            "B": 10451,
+            "C": 5325,
+            "pairs": 126000,
+            "coverage_pct": 25.31984126984127,
+            "error_pct": 32.758674732783746,
+            "CHR_pct": 16.69122026141742,
+            "DHS_pct": 50.95206200363601,
+            "unbound_pct": 16.06745447136633
+          },
+          "C3": {
+            "A": 15630,
+            "B": 6770,
+            "C": 2633,
+            "pairs": 126000,
+            "coverage_pct": 12.404761904761905,
+            "error_pct": 43.31413947536788,
+            "CHR_pct": 16.845809341010877,
+            "DHS_pct": 38.89217134416544,
+            "unbound_pct": 26.468330134357007
+          },
+          "overall": {
+            "A": 95989,
+            "B": 28311,
+            "C": 12453,
+            "pairs": 504000,
+            "coverage_pct": 19.045436507936508,
+            "error_pct": 29.494004521351403,
+            "CHR_pct": 12.973361531008761,
+            "DHS_pct": 43.98643636748967,
+            "unbound_pct": 16.520642990342644
+          },
+          "client_macro": {
+            "error_pct": 30.46747071690953,
+            "CHR_pct": 13.045538306787106,
+            "DHS_pct": 42.80464822804696,
+            "coverage_pct": 19.045436507936508,
+            "unbound_pct": 17.421932410122427
+          }
+        },
+        "cvar_dro_s1": {
+          "C0": {
+            "A": 25696,
+            "B": 10204,
+            "C": 2852,
+            "pairs": 126000,
+            "coverage_pct": 20.393650793650792,
+            "error_pct": 39.710460772104604,
+            "CHR_pct": 11.099003735990037,
+            "DHS_pct": 27.94982359858879,
+            "unbound_pct": 28.61145703611457
+          },
+          "C1": {
+            "A": 22760,
+            "B": 8967,
+            "C": 3306,
+            "pairs": 126000,
+            "coverage_pct": 18.063492063492063,
+            "error_pct": 39.39806678383128,
+            "CHR_pct": 14.525483304042181,
+            "DHS_pct": 36.868517898962864,
+            "unbound_pct": 24.872583479789103
+          },
+          "C2": {
+            "A": 31903,
+            "B": 14665,
+            "C": 6221,
+            "pairs": 126000,
+            "coverage_pct": 25.31984126984127,
+            "error_pct": 45.9674638748707,
+            "CHR_pct": 19.49973356737611,
+            "DHS_pct": 42.42072962836686,
+            "unbound_pct": 26.467730307494595
+          },
+          "C3": {
+            "A": 15630,
+            "B": 8449,
+            "C": 2403,
+            "pairs": 126000,
+            "coverage_pct": 12.404761904761905,
+            "error_pct": 54.056301983365316,
+            "CHR_pct": 15.374280230326296,
+            "DHS_pct": 28.44123564918925,
+            "unbound_pct": 38.68202175303903
+          },
+          "overall": {
+            "A": 95989,
+            "B": 42285,
+            "C": 14782,
+            "pairs": 504000,
+            "coverage_pct": 19.045436507936508,
+            "error_pct": 44.0519226161331,
+            "CHR_pct": 15.399681213472377,
+            "DHS_pct": 34.95802293957668,
+            "unbound_pct": 28.65224140266072
+          },
+          "client_macro": {
+            "error_pct": 44.783073353542974,
+            "CHR_pct": 15.124625209433656,
+            "DHS_pct": 33.92007669377694,
+            "coverage_pct": 19.045436507936508,
+            "unbound_pct": 29.65844814410932
+          }
+        }
+      },
+      "common_delta": {
+        "C0": {
+          "error_pct": {
+            "delta": -17.006537982565376,
+            "ci95": [
+              -19.69331067884769,
+              -14.339265574637166
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -2.5373599003735983,
+            "ci95": [
+              -3.69175615075398,
+              -1.3946438463156932
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 9.760152404153754,
+            "ci95": [
+              6.466961553990118,
+              13.188861736971113
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -14.46917808219178,
+            "ci95": [
+              -16.81334208415924,
+              -12.231065905777005
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": -16.304920913884008,
+            "ci95": [
+              -19.279625966476825,
+              -13.649355392444127
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -4.4420035149384915,
+            "ci95": [
+              -5.86327101026281,
+              -3.1533228976280716
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 6.795865662680974,
+            "ci95": [
+              3.3291111161350235,
+              10.17638915662405
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -11.862917398945518,
+            "ci95": [
+              -14.10693123381121,
+              -9.791184788206573
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -13.208789142086957,
+            "ci95": [
+              -15.264867896349383,
+              -11.27554506600113
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -2.808513305958691,
+            "ci95": [
+              -3.995028303990442,
+              -1.619142658698773
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 8.531332375269152,
+            "ci95": [
+              5.792741918358265,
+              11.3348892866431
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -10.400275836128266,
+            "ci95": [
+              -12.159229108067821,
+              -8.77682262809457
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": -10.742162507997435,
+            "ci95": [
+              -14.051196175563145,
+              -7.644046024101974
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.4715291106845818,
+            "ci95": [
+              0.10557636705756562,
+              2.847098637031093
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 10.450935694976192,
+            "ci95": [
+              7.801294293340018,
+              13.125597774957708
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -12.213691618682024,
+            "ci95": [
+              -15.092849428379683,
+              -9.353992648273804
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": -14.557918094781694,
+            "ci95": [
+              -15.758225774767396,
+              -13.382979251458325
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -2.4263196824636157,
+            "ci95": [
+              -3.0605274558179194,
+              -1.7936771178531488
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 9.028413427912987,
+            "ci95": [
+              7.5439782609991015,
+              10.672090395273417
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -12.131598412318077,
+            "ci95": [
+              -13.211956665657194,
+              -11.118160164363253
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      }
+    },
+    "cvar_dro_s1-minus-m0": {
+      "differences": {
+        "C0": {
+          "error_pct": {
+            "delta": 16.492100469228507,
+            "ci95": [
+              13.952004732118132,
+              18.93051129528996
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 0.4299453205973922,
+            "ci95": [
+              -0.5798405948961367,
+              1.4793216856241929
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -14.877225409143513,
+            "ci95": [
+              -17.430804766305677,
+              -12.208558197422674
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -3.03015873015873,
+            "ci95": [
+              -3.8452976190476194,
+              -2.257817460317461
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.06920474023218182,
+            "ci95": [
+              -0.07346090788592988,
+              -0.06491828048403547
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 16.062155148631113,
+            "ci95": [
+              13.974961642303773,
+              18.181543638821257
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -12.790476190476191,
+            "ci95": [
+              -15.092837301587302,
+              -10.391071428571427
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -14.5,
+            "ci95": [
+              -18.1,
+              -11.0
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -12.533333333333339,
+            "ci95": [
+              -14.873499999999991,
+              -10.153333333333322
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -13.516666666666666,
+            "ci95": [
+              -16.310333333333322,
+              -10.726500000000009
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -12.853333333333332,
+            "ci95": [
+              -15.153833333333319,
+              -10.466499999999982
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -3.8999999999999986,
+            "ci95": [
+              -6.907394160756247,
+              -0.2695025457437348
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": 12.463596454154565,
+            "ci95": [
+              9.805382971775115,
+              15.473833857175007
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 0.1028004609857156,
+            "ci95": [
+              -1.138882613542875,
+              1.42771631119282
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -16.109284653020282,
+            "ci95": [
+              -18.944666715272746,
+              -13.529543395458436
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -3.1698412698412692,
+            "ci95": [
+              -3.9564087301587296,
+              -2.3555158730158756
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.1101303446111266,
+            "ci95": [
+              -0.11440665577109843,
+              -0.10588452673635387
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 12.360795993168848,
+            "ci95": [
+              10.425653854520968,
+              14.568414693255296
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -15.134920634920633,
+            "ci95": [
+              -17.109365079365073,
+              -13.263412698412697
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -21.099999999999998,
+            "ci95": [
+              -24.2,
+              -18.299999999999997
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -15.186666666666671,
+            "ci95": [
+              -17.160333333333323,
+              -13.419999999999991
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -18.143333333333327,
+            "ci95": [
+              -20.640166666666666,
+              -16.006416666666663
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -15.126666666666665,
+            "ci95": [
+              -17.087666666666667,
+              -13.266166666666676
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -11.200000000000003,
+            "ci95": [
+              -13.889628980914283,
+              -8.311388919932542
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": 2.3954449005551908,
+            "ci95": [
+              0.3508561946586948,
+              4.4957773883666805
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -3.3246127514877912,
+            "ci95": [
+              -4.503888335011996,
+              -2.1520750394353807
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -9.4333842150781,
+            "ci95": [
+              -11.481476892655893,
+              -7.513522226876176
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -5.168253968253968,
+            "ci95": [
+              -6.0041666666666655,
+              -4.330853174603177
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.14330561662292102,
+            "ci95": [
+              -0.14806095054337456,
+              -0.13863524337166663
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 5.720057652042982,
+            "ci95": [
+              4.153770942855129,
+              7.414512856346995
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -5.790476190476191,
+            "ci95": [
+              -7.290853174603172,
+              -4.333214285714289
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -13.199999999999996,
+            "ci95": [
+              -16.300000000000004,
+              -10.299999999999997
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -5.719999999999999,
+            "ci95": [
+              -7.226666666666649,
+              -4.29316666666665
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -9.460000000000008,
+            "ci95": [
+              -11.669999999999995,
+              -7.506249999999996
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -5.713333333333331,
+            "ci95": [
+              -7.220166666666665,
+              -4.25333333333333
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -4.199999999999996,
+            "ci95": [
+              -7.472059551624757,
+              -1.8073712804499475
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": 7.028981065304272,
+            "ci95": [
+              4.149708989819652,
+              9.963526328577982
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -9.08756173469035,
+            "ci95": [
+              -10.39990729534966,
+              -7.84409708335223
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -22.013731755648017,
+            "ci95": [
+              -24.233789873857884,
+              -19.7904011939095
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -11.11190476190476,
+            "ci95": [
+              -12.038154761904764,
+              -10.150753968253968
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.17107644011792297,
+            "ci95": [
+              -0.17642339243146946,
+              -0.16602838679801996
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 16.116542799994633,
+            "ci95": [
+              13.60309672941548,
+              18.5942261700383
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -16.389682539682543,
+            "ci95": [
+              -18.72869047619048,
+              -14.203908730158728
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -32.3,
+            "ci95": [
+              -36.2,
+              -28.6
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -16.953333333333333,
+            "ci95": [
+              -19.187000000000012,
+              -14.760000000000002
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -24.626666666666665,
+            "ci95": [
+              -27.566750000000003,
+              -21.809666666666665
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -16.140000000000004,
+            "ci95": [
+              -18.460166666666673,
+              -13.979833333333346
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -30.0,
+            "ci95": [
+              -33.30201241722073,
+              -26.59434820107769
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": 9.664882498262479,
+            "ci95": [
+              8.47358207972319,
+              10.931269521991343
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -2.6613009111078814,
+            "ci95": [
+              -3.2737804279588247,
+              -2.0237832254348733
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -15.966232834173518,
+            "ci95": [
+              -17.099538491156935,
+              -14.857358147210158
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -5.620039682539684,
+            "ci95": [
+              -6.051225198412699,
+              -5.189573412698413
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.12342928539603809,
+            "ci95": [
+              -0.1264339041402815,
+              -0.12029039570898042
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 12.326183409370351,
+            "ci95": [
+              11.332493189653778,
+              13.343989114483783
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -12.526388888888892,
+            "ci95": [
+              -13.49416170634921,
+              -11.612837301587303
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -20.27499999999999,
+            "ci95": [
+              -22.075625000000002,
+              -18.625
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -12.598333333333333,
+            "ci95": [
+              -13.528500000000006,
+              -11.68333333333334
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -16.436666666666667,
+            "ci95": [
+              -17.710666666666654,
+              -15.227500000000006
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -12.458333333333332,
+            "ci95": [
+              -13.422125000000003,
+              -11.553041666666669
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": -3.0000000000000004,
+            "ci95": [
+              -4.838915404871626,
+              -1.456240121923685
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -7.175000000000001,
+            "ci95": [
+              -8.761306557920449,
+              -5.281242603928009
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "common_correct": {
+        "cvar_dro_s1": {
+          "C0": {
+            "A": 27233,
+            "B": 11108,
+            "C": 3153,
+            "pairs": 126000,
+            "coverage_pct": 21.613492063492064,
+            "error_pct": 40.78874894429552,
+            "CHR_pct": 11.577865090147982,
+            "DHS_pct": 28.384947785379904,
+            "unbound_pct": 29.210883854147543
+          },
+          "C1": {
+            "A": 23594,
+            "B": 9343,
+            "C": 3415,
+            "pairs": 126000,
+            "coverage_pct": 18.725396825396825,
+            "error_pct": 39.599050606086294,
+            "CHR_pct": 14.474018818343648,
+            "DHS_pct": 36.551428877234294,
+            "unbound_pct": 25.125031787742646
+          },
+          "C2": {
+            "A": 30448,
+            "B": 14398,
+            "C": 6201,
+            "pairs": 126000,
+            "coverage_pct": 24.165079365079364,
+            "error_pct": 47.28717813977929,
+            "CHR_pct": 20.365869679453493,
+            "DHS_pct": 43.06848173357411,
+            "unbound_pct": 26.9213084603258
+          },
+          "C3": {
+            "A": 14527,
+            "B": 7948,
+            "C": 2306,
+            "pairs": 126000,
+            "coverage_pct": 11.52936507936508,
+            "error_pct": 54.71191574309906,
+            "CHR_pct": 15.873889997934878,
+            "DHS_pct": 29.013588324106692,
+            "unbound_pct": 38.838025745164174
+          },
+          "overall": {
+            "A": 95802,
+            "B": 42797,
+            "C": 15075,
+            "pairs": 504000,
+            "coverage_pct": 19.008333333333333,
+            "error_pct": 44.67234504498862,
+            "CHR_pct": 15.73557963299305,
+            "DHS_pct": 35.22443161903872,
+            "unbound_pct": 28.936765411995573
+          },
+          "client_macro": {
+            "error_pct": 45.596723358315046,
+            "CHR_pct": 15.572910896470002,
+            "DHS_pct": 34.25461168007375,
+            "coverage_pct": 19.008333333333333,
+            "unbound_pct": 30.02381246184504
+          }
+        },
+        "m0": {
+          "C0": {
+            "A": 27233,
+            "B": 6902,
+            "C": 2709,
+            "pairs": 126000,
+            "coverage_pct": 21.613492063492064,
+            "error_pct": 25.34425145962619,
+            "CHR_pct": 9.947490177358352,
+            "DHS_pct": 39.249492900608516,
+            "unbound_pct": 15.396761282267837
+          },
+          "C1": {
+            "A": 23594,
+            "B": 5901,
+            "C": 3206,
+            "pairs": 126000,
+            "coverage_pct": 18.725396825396825,
+            "error_pct": 25.01059591421548,
+            "CHR_pct": 13.588200389929645,
+            "DHS_pct": 54.32977461447213,
+            "unbound_pct": 11.422395524285836
+          },
+          "C2": {
+            "A": 30448,
+            "B": 13331,
+            "C": 7150,
+            "pairs": 126000,
+            "coverage_pct": 24.165079365079364,
+            "error_pct": 43.78284287966369,
+            "CHR_pct": 23.482658959537574,
+            "DHS_pct": 53.63438601755307,
+            "unbound_pct": 20.300183920126116
+          },
+          "C3": {
+            "A": 14527,
+            "B": 7685,
+            "C": 3681,
+            "pairs": 126000,
+            "coverage_pct": 11.52936507936508,
+            "error_pct": 52.901493770220966,
+            "CHR_pct": 25.339023886556067,
+            "DHS_pct": 47.898503578399485,
+            "unbound_pct": 27.5624698836649
+          },
+          "overall": {
+            "A": 95802,
+            "B": 33819,
+            "C": 16746,
+            "pairs": 504000,
+            "coverage_pct": 19.008333333333333,
+            "error_pct": 35.300933174672764,
+            "CHR_pct": 17.479802091814367,
+            "DHS_pct": 49.51654395458174,
+            "unbound_pct": 17.821131082858397
+          },
+          "client_macro": {
+            "error_pct": 36.75979600593158,
+            "CHR_pct": 18.08934335334541,
+            "DHS_pct": 48.778039277758296,
+            "coverage_pct": 19.008333333333333,
+            "unbound_pct": 18.67045265258617
+          }
+        }
+      },
+      "common_delta": {
+        "C0": {
+          "error_pct": {
+            "delta": 15.44449748466933,
+            "ci95": [
+              12.808760559410947,
+              18.051069868109153
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.6303749127896303,
+            "ci95": [
+              0.47433170902949645,
+              2.7345674413998124
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -10.864545115228612,
+            "ci95": [
+              -13.596257247276938,
+              -8.07862805747574
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 13.814122571879706,
+            "ci95": [
+              11.741569245116498,
+              16.018195422515625
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": 14.588454691870815,
+            "ci95": [
+              12.079699182270472,
+              17.297248646229335
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 0.8858184284140034,
+            "ci95": [
+              -0.37107318832749414,
+              2.2597065791563136
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -17.778345737237835,
+            "ci95": [
+              -21.092335026273542,
+              -14.65933318147534
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 13.70263626345681,
+            "ci95": [
+              11.919387345280226,
+              15.802977017363599
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": 3.504335260115603,
+            "ci95": [
+              1.6042835556989774,
+              5.504755216397336
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -3.116789280084081,
+            "ci95": [
+              -4.310294848681199,
+              -1.923065513827614
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -10.56590428397896,
+            "ci95": [
+              -12.827922616238851,
+              -8.47728968904711
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 6.621124540199684,
+            "ci95": [
+              5.095287025813144,
+              8.204654861104844
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": 1.8104219728780961,
+            "ci95": [
+              -1.353797174909877,
+              5.085249054385591
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -9.465133888621189,
+            "ci95": [
+              -11.01859206954107,
+              -7.889870221634972
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -18.884915254292792,
+            "ci95": [
+              -21.56795118177714,
+              -16.151565563969047
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 11.275555861499274,
+            "ci95": [
+              8.33658323578991,
+              14.067348340499322
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": 9.371411870315853,
+            "ci95": [
+              8.172896236450553,
+              10.58064994353776
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -1.7442224588213175,
+            "ci95": [
+              -2.374686587823293,
+              -1.1198175531014563
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -14.292112335543024,
+            "ci95": [
+              -15.537576710300495,
+              -13.049745010589673
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 11.115634329137176,
+            "ci95": [
+              10.139079154103932,
+              12.096417256046749
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      }
+    },
+    "m2-minus-jtt_s1": {
+      "differences": {
+        "C0": {
+          "error_pct": {
+            "delta": -25.341505344267922,
+            "ci95": [
+              -28.167992521246166,
+              -22.62091055859797
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.5425194856955784,
+            "ci95": [
+              0.5410065724224781,
+              2.5934388233523418
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 22.753712662665922,
+            "ci95": [
+              20.11166344845506,
+              25.59954334445171
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 3.943650793650794,
+            "ci95": [
+              3.200654761904762,
+              4.717480158730159
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.04526519209433389,
+            "ci95": [
+              0.04169203572064478,
+              0.0487322384921461
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -26.884024829963508,
+            "ci95": [
+              -29.31752803642412,
+              -24.59870991215799
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 20.930952380952377,
+            "ci95": [
+              18.652916666666666,
+              23.214444444444442
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 24.700000000000006,
+            "ci95": [
+              20.900000000000002,
+              28.6
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 21.086666666666662,
+            "ci95": [
+              18.79316666666666,
+              23.439999999999987
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 22.89333333333333,
+            "ci95": [
+              19.919916666666662,
+              25.930166666666658
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 20.926666666666666,
+            "ci95": [
+              18.659333333333333,
+              23.200333333333337
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 3.1000000000000014,
+            "ci95": [
+              0.3238541165565719,
+              7.102438200165224
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": 2.5938770828299234,
+            "ci95": [
+              0.16627379250415358,
+              4.9669090075477085
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 3.976001409161454,
+            "ci95": [
+              2.9087373012127946,
+              5.075920928196955
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 13.081719543782572,
+            "ci95": [
+              9.175863264916465,
+              17.067773309291503
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 6.665079365079365,
+            "ci95": [
+              5.9499007936507935,
+              7.397678571428571
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.07112922444356744,
+            "ci95": [
+              0.0674336536992676,
+              0.07474385521899896
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -1.38212432633153,
+            "ci95": [
+              -3.392612400353706,
+              0.4920009989812336
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 7.931746031746027,
+            "ci95": [
+              6.131408730158731,
+              9.746130952380952
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 13.900000000000006,
+            "ci95": [
+              11.297499999999998,
+              16.599999999999998
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 7.846666666666664,
+            "ci95": [
+              6.125999999999995,
+              9.666666666666657
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 10.873333333333338,
+            "ci95": [
+              8.769166666666663,
+              13.010416666666666
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 7.886666666666663,
+            "ci95": [
+              6.073333333333338,
+              9.687166666666664
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 12.799999999999997,
+            "ci95": [
+              9.849881855919351,
+              15.58000964190285
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -9.367527732099369,
+            "ci95": [
+              -11.513696354244939,
+              -7.318966244041421
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.6398973661387686,
+            "ci95": [
+              0.5622390142310252,
+              2.727948695551119
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 13.65796793106606,
+            "ci95": [
+              11.384053113381267,
+              15.962979788689927
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 3.814285714285713,
+            "ci95": [
+              2.965019841269841,
+              4.720932539682537
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.044982023849889446,
+            "ci95": [
+              0.04085275475856239,
+              0.04884866040475804
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -11.007425098238137,
+            "ci95": [
+              -12.759731442290063,
+              -9.26203863665221
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 8.859523809523807,
+            "ci95": [
+              7.124464285714285,
+              10.625396825396827
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 13.099999999999994,
+            "ci95": [
+              9.797499999999998,
+              16.4
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 8.46,
+            "ci95": [
+              6.719666666666665,
+              10.25416666666666
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 10.780000000000001,
+            "ci95": [
+              8.36308333333333,
+              13.173499999999997
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 8.840000000000003,
+            "ci95": [
+              7.093333333333327,
+              10.619999999999983
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 5.099999999999994,
+            "ci95": [
+              1.4740214558076734,
+              7.701632782375379
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": -8.064421005321599,
+            "ci95": [
+              -11.067320631770555,
+              -4.940024157248953
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 4.173919028436858,
+            "ci95": [
+              2.830469905610571,
+              5.422872592723135
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 14.856877383900649,
+            "ci95": [
+              12.736558656252946,
+              16.97691674893981
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 6.211904761904762,
+            "ci95": [
+              5.274325396825398,
+              7.093650793650793
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.07129355914098669,
+            "ci95": [
+              0.06683253630370933,
+              0.07573126642129797
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -12.238340033758455,
+            "ci95": [
+              -14.568382852423875,
+              -9.772636076533175
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 9.358730158730157,
+            "ci95": [
+              7.226825396825398,
+              11.410674603174602
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 18.699999999999996,
+            "ci95": [
+              15.0,
+              22.299999999999997
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 9.813333333333333,
+            "ci95": [
+              7.6933333333333245,
+              11.94066666666666
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 14.256666666666668,
+            "ci95": [
+              11.590000000000003,
+              16.99041666666666
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 9.379999999999999,
+            "ci95": [
+              7.246499999999996,
+              11.44016666666667
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 13.600000000000001,
+            "ci95": [
+              10.372075334597747,
+              17.368101353595513
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": -9.637498784863926,
+            "ci95": [
+              -10.892710936401732,
+              -8.383982884554985
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 2.425208424963831,
+            "ci95": [
+              1.8725900080573918,
+              2.994680273959976
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 16.000542723219205,
+            "ci95": [
+              14.714216027873206,
+              17.36902041345874
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": 5.158730158730158,
+            "ci95": [
+              4.750585317460318,
+              5.559419642857143
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": 0.05816749988219436,
+            "ci95": [
+              0.055766495731402056,
+              0.06036998775994401
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -12.062707209827757,
+            "ci95": [
+              -13.150561057519967,
+              -11.03085362662067
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 11.770238095238096,
+            "ci95": [
+              10.735838293650795,
+              12.780982142857143
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": 17.6,
+            "ci95": [
+              15.925000000000004,
+              19.250624999999996
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": 11.801666666666662,
+            "ci95": [
+              10.779833333333334,
+              12.795333333333334
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": 14.700833333333335,
+            "ci95": [
+              13.432375000000004,
+              15.953562499999999
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": 11.75833333333333,
+            "ci95": [
+              10.726625000000007,
+              12.751791666666668
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 2.5,
+            "ci95": [
+              -0.42891443221266046,
+              6.134156618903694
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": 5.349999999999998,
+            "ci95": [
+              3.5974755980024615,
+              7.282295655708888
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "common_correct": {
+        "m2": {
+          "C0": {
+            "A": 17986,
+            "B": 3289,
+            "C": 1118,
+            "pairs": 126000,
+            "coverage_pct": 14.274603174603175,
+            "error_pct": 18.286445012787723,
+            "CHR_pct": 6.215945735572111,
+            "DHS_pct": 33.99209486166008,
+            "unbound_pct": 12.070499277215612
+          },
+          "C1": {
+            "A": 30639,
+            "B": 5502,
+            "C": 2659,
+            "pairs": 126000,
+            "coverage_pct": 24.316666666666666,
+            "error_pct": 17.957505140507195,
+            "CHR_pct": 8.678481673683867,
+            "DHS_pct": 48.32788077062886,
+            "unbound_pct": 9.279023466823329
+          },
+          "C2": {
+            "A": 32934,
+            "B": 10974,
+            "C": 5419,
+            "pairs": 126000,
+            "coverage_pct": 26.13809523809524,
+            "error_pct": 33.321187830205865,
+            "CHR_pct": 16.454120361935992,
+            "DHS_pct": 49.38035356296701,
+            "unbound_pct": 16.867067468269873
+          },
+          "C3": {
+            "A": 23394,
+            "B": 10364,
+            "C": 3986,
+            "pairs": 126000,
+            "coverage_pct": 18.566666666666666,
+            "error_pct": 44.30195776694879,
+            "CHR_pct": 17.038556894930323,
+            "DHS_pct": 38.460054033191824,
+            "unbound_pct": 27.263400872018465
+          },
+          "overall": {
+            "A": 104953,
+            "B": 30129,
+            "C": 13182,
+            "pairs": 504000,
+            "coverage_pct": 20.824007936507936,
+            "error_pct": 28.707135574971655,
+            "CHR_pct": 12.559907768239118,
+            "DHS_pct": 43.751866972020316,
+            "unbound_pct": 16.147227806732538
+          },
+          "client_macro": {
+            "error_pct": 28.466773937612395,
+            "CHR_pct": 12.096776166530574,
+            "DHS_pct": 42.54009580711194,
+            "coverage_pct": 20.824007936507936,
+            "unbound_pct": 16.36999777108182
+          }
+        },
+        "jtt_s1": {
+          "C0": {
+            "A": 17986,
+            "B": 7781,
+            "C": 1204,
+            "pairs": 126000,
+            "coverage_pct": 14.274603174603175,
+            "error_pct": 43.26142555320805,
+            "CHR_pct": 6.694095407539197,
+            "DHS_pct": 15.473589512916078,
+            "unbound_pct": 36.567330145668855
+          },
+          "C1": {
+            "A": 30639,
+            "B": 6403,
+            "C": 1988,
+            "pairs": 126000,
+            "coverage_pct": 24.316666666666666,
+            "error_pct": 20.898201638434674,
+            "CHR_pct": 6.488462417180717,
+            "DHS_pct": 31.04794627518351,
+            "unbound_pct": 14.409739221253957
+          },
+          "C2": {
+            "A": 32934,
+            "B": 13952,
+            "C": 4969,
+            "pairs": 126000,
+            "coverage_pct": 26.13809523809524,
+            "error_pct": 42.36351490860509,
+            "CHR_pct": 15.08775126009595,
+            "DHS_pct": 35.61496559633027,
+            "unbound_pct": 27.27576364850914
+          },
+          "C3": {
+            "A": 23394,
+            "B": 11983,
+            "C": 3227,
+            "pairs": 126000,
+            "coverage_pct": 18.566666666666666,
+            "error_pct": 51.22253569291271,
+            "CHR_pct": 13.794135248354278,
+            "DHS_pct": 26.92981724109155,
+            "unbound_pct": 37.428400444558434
+          },
+          "overall": {
+            "A": 104953,
+            "B": 40119,
+            "C": 11388,
+            "pairs": 504000,
+            "coverage_pct": 20.824007936507936,
+            "error_pct": 38.22568197193029,
+            "CHR_pct": 10.850571208064562,
+            "DHS_pct": 28.385552979884842,
+            "unbound_pct": 27.37511076386573
+          },
+          "client_macro": {
+            "error_pct": 39.43641944829013,
+            "CHR_pct": 10.516111083292536,
+            "DHS_pct": 27.26657965638035,
+            "coverage_pct": 20.824007936507936,
+            "unbound_pct": 28.920308364997595
+          }
+        }
+      },
+      "common_delta": {
+        "C0": {
+          "error_pct": {
+            "delta": -24.974980540420326,
+            "ci95": [
+              -28.03777733331863,
+              -22.01221214892122
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -0.4781496719670857,
+            "ci95": [
+              -1.6420478285971634,
+              0.6773915099713016
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 18.518505348744,
+            "ci95": [
+              14.635956757567746,
+              22.58662470548964
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -24.496830868453245,
+            "ci95": [
+              -26.981552064797988,
+              -22.099620884200316
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": -2.9406964979274797,
+            "ci95": [
+              -5.3547712297782715,
+              -0.5801115903363083
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 2.1900192565031507,
+            "ci95": [
+              1.053811247198509,
+              3.3153168726909827
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 17.27993449544535,
+            "ci95": [
+              12.330626641913904,
+              22.17024497059487
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -5.1307157544306286,
+            "ci95": [
+              -7.1610077720141465,
+              -3.2763501050025785
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -9.042327078399225,
+            "ci95": [
+              -11.175179242745342,
+              -7.068506865539047
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.3663691018400428,
+            "ci95": [
+              0.23238170092968632,
+              2.4409517941650054
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 13.765387966636737,
+            "ci95": [
+              11.163420611137713,
+              16.39012773563003
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -10.408696180239268,
+            "ci95": [
+              -12.177221398205887,
+              -8.699806153795805
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": -6.920577925963919,
+            "ci95": [
+              -10.185927169050863,
+              -3.636461242880042
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 3.244421646576045,
+            "ci95": [
+              1.8325852913127967,
+              4.6304357496647714
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 11.530236792100276,
+            "ci95": [
+              9.21182921473851,
+              14.015763331187928
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -10.164999572539969,
+            "ci95": [
+              -12.707793066504,
+              -7.566081001595384
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": -9.518546396958637,
+            "ci95": [
+              -10.856688278309958,
+              -8.281128272732998
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": 1.709336560174556,
+            "ci95": [
+              1.1112374657392976,
+              2.2944037340637036
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": 15.366313992135474,
+            "ci95": [
+              13.86501914834595,
+              16.974090392876224
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": -11.227882957133193,
+            "ci95": [
+              -12.328038497904936,
+              -10.181260540635382
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      }
+    },
+    "jtt_s1-minus-m0": {
+      "differences": {
+        "C0": {
+          "error_pct": {
+            "delta": 23.468593496316746,
+            "ci95": [
+              20.611121479159074,
+              26.399376027181813
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -2.9267586598341033,
+            "ci95": [
+              -4.010632188839713,
+              -1.892072871830575
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -25.36082782609198,
+            "ci95": [
+              -27.736208115902535,
+              -22.925347001282688
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -6.204761904761905,
+            "ci95": [
+              -6.999305555555556,
+              -5.411825396825398
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.06884665865162956,
+            "ci95": [
+              -0.07298799508005159,
+              -0.0647514777513639
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 26.39535215615085,
+            "ci95": [
+              23.985311507352513,
+              28.802409059492717
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -22.072222222222223,
+            "ci95": [
+              -24.336765873015874,
+              -19.67531746031746
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -25.90000000000001,
+            "ci95": [
+              -29.500000000000004,
+              -22.1
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -21.720000000000002,
+            "ci95": [
+              -23.999999999999982,
+              -19.433166666666647
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -23.809999999999995,
+            "ci95": [
+              -26.673416666666665,
+              -20.81983333333332
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -22.02,
+            "ci95": [
+              -24.286833333333327,
+              -19.63999999999999
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -5.899999999999999,
+            "ci95": [
+              -9.305109957175059,
+              -2.710383245565832
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": -5.698892397261961,
+            "ci95": [
+              -8.117331896039365,
+              -3.2237236766436292
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -7.5499455254890036,
+            "ci95": [
+              -8.687311073223244,
+              -6.4267644214512
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -21.137533479367523,
+            "ci95": [
+              -25.143820342824625,
+              -17.274348628834908
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -10.307142857142857,
+            "ci95": [
+              -11.104761904761904,
+              -9.526964285714286
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.11070412594524034,
+            "ci95": [
+              -0.11500125534957197,
+              -0.1062317645892417
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 1.8510531282270417,
+            "ci95": [
+              -0.02529412464229076,
+              3.8055252982548304
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -8.012698412698409,
+            "ci95": [
+              -9.73099206349206,
+              -6.372043650793653
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -17.200000000000003,
+            "ci95": [
+              -19.900000000000002,
+              -14.600000000000001
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -8.440000000000005,
+            "ci95": [
+              -10.153333333333332,
+              -6.833333333333332
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -12.819999999999997,
+            "ci95": [
+              -14.923416666666665,
+              -10.849916666666662
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -7.979999999999997,
+            "ci95": [
+              -9.700166666666684,
+              -6.346666666666678
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -20.0,
+            "ci95": [
+              -22.885223643913505,
+              -17.26462230648898
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -0.7405315958360887,
+            "ci95": [
+              -2.883423438643893,
+              1.3739850456892335
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -8.069816028231998,
+            "ci95": [
+              -9.240243721527198,
+              -6.889676650769647
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -16.980763655887692,
+            "ci95": [
+              -19.190160155372045,
+              -14.729459786813065
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -10.649206349206349,
+            "ci95": [
+              -11.568313492063492,
+              -9.679246031746032
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.12354652568327423,
+            "ci95": [
+              -0.12888686749936432,
+              -0.11798462309014807
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 7.329284432395909,
+            "ci95": [
+              5.619970357006517,
+              9.100265422227208
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -2.8999999999999986,
+            "ci95": [
+              -4.620674603174603,
+              -1.1998412698412735
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -7.899999999999999,
+            "ci95": [
+              -11.5,
+              -4.300000000000004
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -2.586666666666666,
+            "ci95": [
+              -4.45333333333334,
+              -0.8798333333333369
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -5.243333333333339,
+            "ci95": [
+              -7.77016666666667,
+              -2.819500000000003
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -2.7533333333333303,
+            "ci95": [
+              -4.460166666666674,
+              -1.0861666666666407
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -14.399999999999991,
+            "ci95": [
+              -17.024834945323263,
+              -11.060712512669127
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": 0.29287849567979407,
+            "ci95": [
+              -2.494380186235184,
+              3.026162401695948
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -12.196358412972467,
+            "ci95": [
+              -13.403513246482495,
+              -10.955603319780849
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -24.205567417985204,
+            "ci95": [
+              -26.208893557271534,
+              -22.171413614716382
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -13.715873015873015,
+            "ci95": [
+              -14.603988095238094,
+              -12.757142857142856
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.14172968423089655,
+            "ci95": [
+              -0.146572304086348,
+              -0.13701494313074733
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 12.48923690865226,
+            "ci95": [
+              10.237610405147596,
+              14.723175311011497
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -7.851587301587305,
+            "ci95": [
+              -9.80496031746032,
+              -5.960555555555559
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -18.799999999999997,
+            "ci95": [
+              -22.302500000000006,
+              -15.200000000000003
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -8.946666666666665,
+            "ci95": [
+              -10.873500000000005,
+              -6.993166666666687
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -13.873333333333335,
+            "ci95": [
+              -16.40675,
+              -11.226333333333342
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -7.713333333333335,
+            "ci95": [
+              -9.653666666666684,
+              -5.83316666666667
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -22.200000000000003,
+            "ci95": [
+              -25.488441250763326,
+              -19.09299625403916
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": 4.370767081456414,
+            "ci95": [
+              3.161529792094215,
+              5.57760321653458
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -6.960949600243358,
+            "ci95": [
+              -7.5480272456137305,
+              -6.361115433262114
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -22.032723798551714,
+            "ci95": [
+              -23.232692503579337,
+              -20.85645243862047
+            ],
+            "valid_draws": 2000
+          },
+          "net_pp": {
+            "delta": -10.219246031746032,
+            "ci95": [
+              -10.665099206349208,
+              -9.750104166666668
+            ],
+            "valid_draws": 2000
+          },
+          "dsa": {
+            "delta": -0.11120674862776017,
+            "ci95": [
+              -0.11404003103240554,
+              -0.10816698363053334
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 11.331716681699767,
+            "ci95": [
+              10.338458843163526,
+              12.347398658906963
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": -10.209126984126986,
+            "ci95": [
+              -11.154171626984121,
+              -9.264216269841269
+            ],
+            "valid_draws": 2000
+          },
+          "clean": {
+            "delta": -17.449999999999996,
+            "ci95": [
+              -19.125,
+              -15.774375000000003
+            ],
+            "valid_draws": 2000
+          },
+          "corrupted": {
+            "delta": -10.423333333333332,
+            "ci95": [
+              -11.356791666666666,
+              -9.470000000000006
+            ],
+            "valid_draws": 2000
+          },
+          "mixed": {
+            "delta": -13.936666666666667,
+            "ci95": [
+              -15.19281250000001,
+              -12.688020833333335
+            ],
+            "valid_draws": 2000
+          },
+          "operator_grid": {
+            "delta": -10.116666666666664,
+            "ci95": [
+              -11.070000000000011,
+              -9.179833333333331
+            ],
+            "valid_draws": 2000
+          },
+          "wcca": {
+            "delta": 1.4999999999999996,
+            "ci95": [
+              -1.3697547759837652,
+              3.7044420912455984
+            ],
+            "valid_draws": 2000
+          },
+          "cfg": {
+            "delta": -10.375,
+            "ci95": [
+              -12.10981573296746,
+              -8.622119317114818
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "common_correct": {
+        "jtt_s1": {
+          "C0": {
+            "A": 18124,
+            "B": 7839,
+            "C": 1222,
+            "pairs": 126000,
+            "coverage_pct": 14.384126984126985,
+            "error_pct": 43.25204149194438,
+            "CHR_pct": 6.742440962259987,
+            "DHS_pct": 15.58872305140962,
+            "unbound_pct": 36.5096005296844
+          },
+          "C1": {
+            "A": 30208,
+            "B": 6234,
+            "C": 1975,
+            "pairs": 126000,
+            "coverage_pct": 23.974603174603175,
+            "error_pct": 20.636917372881356,
+            "CHR_pct": 6.538003177966102,
+            "DHS_pct": 31.68110362528072,
+            "unbound_pct": 14.098914194915254
+          },
+          "C2": {
+            "A": 29022,
+            "B": 12388,
+            "C": 4458,
+            "pairs": 126000,
+            "coverage_pct": 23.033333333333335,
+            "error_pct": 42.6848597615602,
+            "CHR_pct": 15.360760802150091,
+            "DHS_pct": 35.98643848886019,
+            "unbound_pct": 27.3240989594101
+          },
+          "C3": {
+            "A": 24229,
+            "B": 12170,
+            "C": 3315,
+            "pairs": 126000,
+            "coverage_pct": 19.229365079365078,
+            "error_pct": 50.2290643443807,
+            "CHR_pct": 13.681951380576995,
+            "DHS_pct": 27.23911257189811,
+            "unbound_pct": 36.547112963803706
+          },
+          "overall": {
+            "A": 101583,
+            "B": 38631,
+            "C": 10970,
+            "pairs": 504000,
+            "coverage_pct": 20.15535714285714,
+            "error_pct": 38.02900091550752,
+            "CHR_pct": 10.799051022316727,
+            "DHS_pct": 28.396883332039035,
+            "unbound_pct": 27.22994989319079
+          },
+          "client_macro": {
+            "error_pct": 39.20072074269166,
+            "CHR_pct": 10.580789080738294,
+            "DHS_pct": 27.623844434362162,
+            "coverage_pct": 20.155357142857145,
+            "unbound_pct": 28.619931661953366
+          }
+        },
+        "m0": {
+          "C0": {
+            "A": 18124,
+            "B": 3643,
+            "C": 1434,
+            "pairs": 126000,
+            "coverage_pct": 14.384126984126985,
+            "error_pct": 20.100419333480467,
+            "CHR_pct": 7.912160670933568,
+            "DHS_pct": 39.3631622289322,
+            "unbound_pct": 12.188258662546898
+          },
+          "C1": {
+            "A": 30208,
+            "B": 5959,
+            "C": 3676,
+            "pairs": 126000,
+            "coverage_pct": 23.974603174603175,
+            "error_pct": 19.7265625,
+            "CHR_pct": 12.16896186440678,
+            "DHS_pct": 61.688202718576946,
+            "unbound_pct": 7.557600635593221
+          },
+          "C2": {
+            "A": 29022,
+            "B": 12621,
+            "C": 6515,
+            "pairs": 126000,
+            "coverage_pct": 23.033333333333335,
+            "error_pct": 43.487698986975396,
+            "CHR_pct": 22.448487354420784,
+            "DHS_pct": 51.62031534743681,
+            "unbound_pct": 21.039211632554615
+          },
+          "C3": {
+            "A": 24229,
+            "B": 12166,
+            "C": 6243,
+            "pairs": 126000,
+            "coverage_pct": 19.229365079365078,
+            "error_pct": 50.212555202443355,
+            "CHR_pct": 25.76664327871559,
+            "DHS_pct": 51.315140555646884,
+            "unbound_pct": 24.445911923727763
+          },
+          "overall": {
+            "A": 101583,
+            "B": 34389,
+            "C": 17868,
+            "pairs": 504000,
+            "coverage_pct": 20.15535714285714,
+            "error_pct": 33.853105342429345,
+            "CHR_pct": 17.589557307817252,
+            "DHS_pct": 51.95847509377999,
+            "unbound_pct": 16.26354803461209
+          },
+          "client_macro": {
+            "error_pct": 33.381809005724804,
+            "CHR_pct": 17.07406329211918,
+            "DHS_pct": 50.99670521264821,
+            "coverage_pct": 20.155357142857145,
+            "unbound_pct": 16.307745713605623
+          }
+        }
+      },
+      "common_delta": {
+        "C0": {
+          "error_pct": {
+            "delta": 23.151622158463915,
+            "ci95": [
+              20.11346794644387,
+              26.21157361420376
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -1.1697197086735818,
+            "ci95": [
+              -2.361920953916542,
+              0.028885612751203913
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -23.774439177522577,
+            "ci95": [
+              -27.262181293397813,
+              -20.260412509063933
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 24.321341867137498,
+            "ci95": [
+              21.78755275130003,
+              26.84922481960055
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C1": {
+          "error_pct": {
+            "delta": 0.9103548728813564,
+            "ci95": [
+              -1.3780709824739268,
+              3.280991054784012
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -5.630958686440678,
+            "ci95": [
+              -6.926148832834604,
+              -4.345578038905171
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -30.007099093296226,
+            "ci95": [
+              -34.74235662767614,
+              -25.32948642448941
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 6.541313559322034,
+            "ci95": [
+              4.7614015817521445,
+              8.372463991711205
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C2": {
+          "error_pct": {
+            "delta": -0.8028392254151981,
+            "ci95": [
+              -2.9032982669827865,
+              1.2399263038293606
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -7.087726552270693,
+            "ci95": [
+              -8.348341342788215,
+              -5.822190617427807
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -15.63387685857662,
+            "ci95": [
+              -18.118760681572837,
+              -13.239550979639464
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 6.284887326855486,
+            "ci95": [
+              4.591539934333257,
+              8.071877231112444
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "C3": {
+          "error_pct": {
+            "delta": 0.016509141937348204,
+            "ci95": [
+              -2.7397731549387387,
+              2.730589095364763
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -12.084691898138596,
+            "ci95": [
+              -13.426652575429758,
+              -10.766512497707598
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -24.076027983748773,
+            "ci95": [
+              -26.48243428137048,
+              -21.691388039961232
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 12.101201040075942,
+            "ci95": [
+              9.63597320480733,
+              14.460496067977179
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        },
+        "overall": {
+          "error_pct": {
+            "delta": 4.175895573078172,
+            "ci95": [
+              2.9067889879907822,
+              5.474011961794248
+            ],
+            "valid_draws": 2000
+          },
+          "CHR_pct": {
+            "delta": -6.790506285500525,
+            "ci95": [
+              -7.477145915902793,
+              -6.10376310916584
+            ],
+            "valid_draws": 2000
+          },
+          "DHS_pct": {
+            "delta": -23.561591761740953,
+            "ci95": [
+              -25.03050239486738,
+              -22.126157080006003
+            ],
+            "valid_draws": 2000
+          },
+          "unbound_pct": {
+            "delta": 10.966401858578699,
+            "ci95": [
+              9.996390021774992,
+              11.996212144505439
+            ],
+            "valid_draws": 2000
+          },
+          "coverage_pct": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      }
+    }
+  }
+}

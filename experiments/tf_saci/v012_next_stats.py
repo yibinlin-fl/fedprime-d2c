@@ -1,4 +1,4 @@
-"""Candidate analysis, no model run. Uses the V1 estimators only after independent receipt acceptance."""
+"""Frozen V0.12 analysis, no model run. Uses the V1 estimators only after independent receipt acceptance."""
 import hashlib
 
 import numpy as np
@@ -34,8 +34,9 @@ def difference_in_differences(records):
     def interval(v):
         return np.quantile(v[1:], [.025, .975])
 
-    return dict(g09=hist[0], g0=zero[0], estimate=diff[0], draws=diff[1:],
-                ci95=interval(diff), valid=len(diff)-1,
+    ci = interval(diff)
+    return dict(supportive=bool(diff[0] >= .010 and ci[0] > 0), g09=hist[0], g0=zero[0], estimate=diff[0], draws=diff[1:],
+                ci95=ci, valid=len(diff)-1,
                 g0_ci95=interval(zero), g09_ci95=interval(hist),
                 g0_draws=zero[1:], g09_draws=hist[1:],
                 absolute={name: dict(dsa=v[0], ci95=interval(v))
@@ -61,7 +62,7 @@ def score_accepted(root, name, receipt, y, operators, binding, weights, guard):
     info, ext, _ = extra(counts,w)
     for level in info:
         levels[level].update(info[level])
-    return dict(levels=levels, response=np.concatenate([response,ext],axis=-1), counts=counts,
+    return dict(arm=name,levels=levels, response=np.concatenate([response,ext],axis=-1), counts=counts,
                 correct=correct, pred=p.argmax(-1), point=point,draws=draws,clients=clients)
 
 
@@ -83,5 +84,57 @@ def compare(left, right, y, binding, weights):
             require(d.shape==(2000,) and np.isfinite(d).all(), "utility draws")
             delta[level][k] = dict(delta=left["levels"][level][k]-right["levels"][level][k],
                                    ci95=np.quantile(d,[.025,.975]).tolist(), valid_draws=len(d))
-    return dict(delta=delta, common_correct=[x[0] for x in common],
+    return dict(left=left["arm"], right=right["arm"], delta=delta, common_correct=[x[0] for x in common],
                 common_delta=tr.contrasts(*sub,tr.RATES+KEYS[-2:]))
+
+
+def _row(delta, level, metric):
+    """Map a complete unrounded V1 contrast to Protocol v2. No macro substitution."""
+    item = delta[level][metric]
+    lo, hi = item["ci95"]
+    require(item["valid_draws"] == 2000 and np.isfinite([item["delta"],lo,hi]).all()
+            and lo <= hi, "invalid paired interval")
+    return dict(delta=item["delta"], source_bootstrap_95=[lo,hi])
+
+
+def safety(result):
+    """CCRD minus strict ERM, both gamma zero. Do not invoke gamma=.9 DSA gates."""
+    from .cross_client_phase3b_decision import severe, UTIL
+    require((result["left"],result["right"]) == (M2,ARMS[0]), "wrong safety contrast")
+    delta = result["delta"]
+    metrics = ("clean","corrupted","mixed")
+    pooled = {k:_row(delta,"overall",k) for k in metrics}
+    local = {k:[_row(delta,f"C{i}",k) for i in range(4)] for k in UTIL}
+    harm = severe(dict(pooled,per_client_intervals=local))
+    warning = {k:[i for i,row in enumerate(local[k]) if row["delta"] < -3] for k in UTIL}
+    ni = all(row["source_bootstrap_95"][0] > -1 for row in pooled.values())
+    deficits = [k for k in metrics if pooled[k]["source_bootstrap_95"][1] < -1]
+    verdict = "SEVERE_HARM" if any(harm.values()) else ("STRONG_NI" if ni else "UNRESOLVED")
+    return dict(verdict=verdict, severe=harm, client_warning=warning, clear_deficit=deficits)
+
+
+def competitiveness(result, *, m2_core=None, jtt5_complete_core=None):
+    """Costs supplied here must be comparable complete-method core estimates."""
+    require((result["left"],result["right"]) == ("m2",JTT), "wrong JTT contrast")
+    keys = ("dsa","net_pp","clean","corrupted","mixed")
+    rows = [_row(result["delta"],"overall",k) for k in keys]
+    dsa,net,clean,corrupt,mixed = rows
+    primary = mixed["delta"] >= 1 and mixed["source_bootstrap_95"][0] > 0
+    ni = all(r["source_bootstrap_95"][0] > -1 for r in (clean,corrupt,mixed))
+    risks = dsa["source_bootstrap_95"][1] < .010 and net["source_bootstrap_95"][1] < 2
+    def sign(v):
+        if min(v) >= 0 and max(v) > 0:
+            return "+"
+        if max(v) <= 0 and min(v) < 0:
+            return "-"
+        return "0"
+    benefits = [r["delta"] * s for r,s in zip(rows,(-1,-1,1,1,1),strict=True)]
+    label = sign(benefits[:2]) + sign(benefits[2:])
+    pareto = "UNDETERMINED"
+    if m2_core is not None and jtt5_complete_core is not None:
+        require(all(np.isfinite(x) and x > 0 for x in (m2_core,jtt5_complete_core)), "core cost")
+        pareto = {"+":"M2","-":"JTT5","0":"NO_STRICT_DOMINANCE"}[
+            sign(benefits+[jtt5_complete_core-m2_core])]
+    return dict(mixed_superior=primary, utility_ni=ni, risk_limits=risks,
+                competitive=primary and ni and risks, descriptive="other" if "0" in label else label,
+                pareto_dominant=pareto)

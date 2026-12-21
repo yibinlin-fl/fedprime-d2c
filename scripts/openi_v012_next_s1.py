@@ -1,4 +1,4 @@
-"""Proposed V0.12 experiments. Each has its own disabled lock. No legacy lock reuse."""
+"""Formal V0.12 experiments. Independent per-arm authorizations. No legacy lock reuse."""
 import argparse
 import csv
 import json

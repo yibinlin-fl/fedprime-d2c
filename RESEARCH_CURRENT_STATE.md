@@ -14,7 +14,9 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**2026-12-21 联合决策与待审项。** 独立投稿质量、原创性和实际竞争力优先，12 月底初稿为弹性目标。[三臂准备报告](docs/research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](docs/experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [协议提案](experiments/tf_saci/v012_next_s1.json) · [CPU 核验](deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。本节新记录优先于下文旧计划。
+**2026-12-21 正式执行授权。** V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](experiments/tf_saci/v012_next_s1.json) LF SHA-256 `2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5`。γ=0 同场景安全性按区间执行，逐端 −3 pp 仅预警，严重损害复用 Protocol v2 效用条款。DiD 仅支持性解释。JTT-5 为强度敏感性对照，Mixed 为唯一优效主终点。拟合授权已耗尽。保留历史 STOP/HOLD、P1 UNRESOLVED 与 HOLD_DEV_PROVENANCE。
+
+**2026-12-21 评审前背景。** 独立投稿质量、原创性和实际竞争力优先，12 月底初稿为弹性目标。[三臂准备报告](docs/research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](docs/experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [协议提案](experiments/tf_saci/v012_next_s1.json) · [CPU 核验](deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。下文为评审前记录，执行授权以本节首条为准。
 
 P1 正式归档 UNRESOLVED。1,152 张有效冲突图，校正错类排名增量 +.002397，区间跨零。原始提高 / 不变 / 下降 363 / 381 / 408，平均接近零仍有双向变化。共享随机数与冲突选择限制参考对照，C0 双图退化无法直接归因于投影，自然语义消减未证实。关闭 fit 追加分析，不做 ΔS，不开发 RW-CCRD。类频均衡、自适应尺度、多尺度特征仅条件性保留。
 

@@ -2,6 +2,10 @@
 
 Updated: 2026-12-21
 
+## 第三章 V0.12｜三臂正式授权
+
+[冻结协议](../experiments/tf_saci/v012_next_s1.json) · [当前交接](handoffs/latest.md)。正式卡与提交凭证在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221`，下列准备卡仅追溯。
+
 ## 第三章 V0.12｜γ=0 离线核验与 JTT-5 独立准备
 
 [本轮报告](research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md) · [折内统计及耗时](../deliverables/cle_hfl_v012_next_20261221/G0_NUMERICAL_AUDIT.json) · [偏置回执](../deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json)。下方三臂准备记录须结合本次勘误及协议修订使用。

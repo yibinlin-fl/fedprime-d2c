@@ -1,5 +1,7 @@
 # CLE-HFL V0.12｜OpenI 三臂草卡（禁止提交）
 
+> 旧卡已停用，以下为准备版历史快照。正式执行仅使用 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md`，不要复制下文参数。
+
 2026-12-21。账号分配及平台信息待核实。输入版本 6f9f9184fff5a188b1a23892de9f8c516df9e3dd，本地准备提交见 D:/ResearchProjects/FedPRIME-D2C/cle_v012_next_20261221/G0_JOINT_REVIEW.txt 首部。γ=0 拟合已用完授权并验收，数据未上传。执行协议尚未冻结，三个独立授权锁均为 false，不得用准备指纹提交。须经联合评审、作者另行授权、远端执行提交和新锁核验后才可操作。
 
 候选机器协议 LF SHA-256 为 17e3e6f6feef5c2e23cd67498fa146bfa3e875c231aea6472222171f9ae2a9a0。各任务目的、单种子局限、评价与止损见[修订报告](../../research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md)。共同规划上限 18 GPU 小时，按历史单价最多 108 积分，未获执行许可。

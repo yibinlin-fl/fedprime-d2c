@@ -1,6 +1,6 @@
 {
   "arm": "jtt5_s1",
-  "launch_authorized": false,
+  "launch_authorized": true,
   "files": {
     "docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",
     "experiments/tf_saci/PHASE3B_SOURCE_LOCK.json": "e1a2ec02326aace1407cae38dbf3e18ebc1929a3259ced050de69f66a5971d44",
@@ -27,10 +27,13 @@
     "scripts/openi_tf_saci_phase3b_entry.py": "86208056eb993c6f10235c3246e73b475bdc2edf6285e106ba9c87df36faf424",
     "scripts/prepare_jtt_s1_mask.py": "3081eb61655924ad77cd15184c12d9f0fa8fd3d97b9af9370acff9db5b19ae49",
     "tests/test_external_s1.py": "3a56bd46dad1b52510f96fa86dcdf2b66d284dae09e94bc21ecfe9a2f4dada8a",
-    "experiments/tf_saci/v012_next_s1.json": "17e3e6f6feef5c2e23cd67498fa146bfa3e875c231aea6472222171f9ae2a9a0",
+    "experiments/tf_saci/v012_next_s1.json": "2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5",
     "experiments/tf_saci/v012_g0_offline.py": "87dd8fa39656a86b6e544d7ec8bdea8dd823531c2e01bc95151631a2dbf5984a",
     "experiments/tf_saci/v012_next.py": "db861daa7f8718712afe1649ae3ca34d88722401ad938c928e2a2caf8dd77e57",
-    "experiments/tf_saci/v012_next_stats.py": "53630613cf87305b561506439bfa1c27be23c5a36a6956aeb21de1db0d79db80",
-    "scripts/openi_v012_next_s1.py": "7afecc088c96b484360a03ddd734380980782e24f444bfb94837a42416ca36f4"
-  }
+    "experiments/tf_saci/v012_next_stats.py": "b8a599251c84949ce52a855ad3958d17265826842469963652103e51bd0c6bcd",
+    "scripts/openi_v012_next_s1.py": "c4136204c484b3def0ad7510ffe1514af5a6893e37b926b2c4b5ab4ca3ac8535"
+  },
+  "authorized_account": "suying",
+  "authorized_runs": 1,
+  "automatic_retry": false
 }

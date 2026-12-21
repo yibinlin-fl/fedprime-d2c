@@ -2,7 +2,11 @@
 
 Updated: 2026-12-21
 
-## 第三章 V0.12｜γ=0 缓存验收完成，判据待审
+## 第三章 V0.12｜正式授权，待作者提交
+
+V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](../../experiments/tf_saci/v012_next_s1.json)。按各 arm 独立回收，保持封存。
+
+### 评审前记录
 
 [离线结果](../research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md) · [启动草卡](../experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [候选协议](../../experiments/tf_saci/v012_next_s1.json) · [机器证据](../../deliverables/cle_hfl_v012_next_20261221/G0_NUMERICAL_AUDIT.json) · [包回执](../../deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json)。本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。禁止重复拟合。待审 G(0)、差中差、效用防线和 Mixed 主终点。JTT-5 可单独申请。三臂均锁定，无新模型结果。P1 UNRESOLVED，不追加诊断。以下为历史背景。
 

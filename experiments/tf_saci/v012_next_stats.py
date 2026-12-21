@@ -31,8 +31,15 @@ def difference_in_differences(records):
         values.append(np.r_[row["dsa"],z])
     hist, zero = values[0]-values[1], values[2]-values[3]
     diff = hist-zero
-    return dict(g09=hist[0],g0=zero[0],estimate=diff[0],draws=diff[1:],
-                ci95=np.quantile(diff[1:],[.025,.975]),valid=len(diff)-1)
+    def interval(v):
+        return np.quantile(v[1:], [.025, .975])
+
+    return dict(g09=hist[0], g0=zero[0], estimate=diff[0], draws=diff[1:],
+                ci95=interval(diff), valid=len(diff)-1,
+                g0_ci95=interval(zero), g09_ci95=interval(hist),
+                g0_draws=zero[1:], g09_draws=hist[1:],
+                absolute={name: dict(dsa=v[0], ci95=interval(v))
+                          for name, v in zip(names, values, strict=True)})
 
 
 def score_accepted(root, name, receipt, y, operators, binding, weights, guard):

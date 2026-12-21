@@ -1,8 +1,8 @@
 # CLE-HFL V0.12｜OpenI 三臂草卡（禁止提交）
 
-2026-12-21。账号分配、任务名、新资产名均为建议，未核实平台实时权限。当前分支仅本地准备。输入 Git 基线 1930ddfc7d7d404ac4f405b10e794ba6f403d502。准备提交见 D:/ResearchProjects/FedPRIME-D2C/cle_v012_next_20261221/JOINT_REVIEW.txt 首部。尚无执行提交。三把准备锁均为 false，严禁把准备指纹填成正式值。先联合评审、确认离线授权与实际资产、冻结协议，再由作者逐臂另行授权，核对新锁及远端完整提交后才可由作者操作。
+2026-12-21。账号分配及平台信息待核实。输入版本 6f9f9184fff5a188b1a23892de9f8c516df9e3dd，本地准备提交见 D:/ResearchProjects/FedPRIME-D2C/cle_v012_next_20261221/G0_JOINT_REVIEW.txt 首部。γ=0 拟合已用完授权并验收，数据未上传。执行协议尚未冻结，三个独立授权锁均为 false，不得用准备指纹提交。须经联合评审、作者另行授权、远端执行提交和新锁核验后才可操作。
 
-候选机器协议 LF SHA-256 为 a55b222ae9645e2a7fd870f6030ffc7cd611e13ece699dc6124b36d797cf8a6d。各任务目的、单种子局限、评价与止损见[准备报告](../../research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md)。共同规划上限 18 GPU 小时，按历史单价最多 108 积分，未获执行许可。
+候选机器协议 LF SHA-256 为 17e3e6f6feef5c2e23cd67498fa146bfa3e875c231aea6472222171f9ae2a9a0。各任务目的、单种子局限、评价与止损见[修订报告](../../research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md)。共同规划上限 18 GPU 小时，按历史单价最多 108 积分，未获执行许可。
 
 ## A · ERM γ=0 · yundan
 
@@ -42,7 +42,7 @@ yundan 登录，核对每个所属账号、英文名、版本、文件大小、I
 |source_lock_sha256|待正式新锁 64 位值，当前留空，不能提交|
 |confirm_full|正式授权后填 true，当前不填|
 
-准备锁 `experiments/tf_saci/ERM_G0_S1_LOCK.json` 的 LF 指纹 `fb28321019b61fc59c72d7510884b00bea30970d58bf7d52874155e450f48bb2` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
+准备锁 `experiments/tf_saci/ERM_G0_S1_LOCK.json` 的 LF 指纹 `d54f51dcf16754830c694db57a4188d744bd095188c9dc6a2f6406694c4bd97e` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
 
 依次确认 `[erm_g0_s1] verified inputs, Seed 1 and V100S`、四端初态加载、`[heartbeat] round 000 start`、round 039 完成、`[erm_g0_s1] Recovery upload call returned; starting isolated Dev`、`[erm_g0_s1] predictions pending CPU verification`。最后一行仅表示待验收。出现 HOLD、超时或回传不全就保留日志、HOLD 和已有产物，禁止自行重启。
 
@@ -84,7 +84,7 @@ chujiu 登录，核对每个所属账号、英文名、版本、文件大小、I
 
 新增训练包拟由 chujiu 建为私有，计算机视觉 / 图像分类，标签 CLE-HFL、Map2、Seed1。简介可填「Moderate Map2 γ=0，保持损坏，训练与 audit 专用，匹配划分 0、独立 Seed 1 初始化」。不自行选择开放许可。仅传上述 G0 原包，授权 yundan 复用。若不支持私有跨号，暂停改排同一授权账号串行，禁止改公开。不可挂 SSA γ=.9 训练包。
 
-**缺件，禁止提交**。拟新增 chujiu / CLE-HFL-CCRD零绑定偏置，英文名 cle-v012-ccrd-g0-bias。私有，计算机视觉 / 图像分类，标签 CCRD、G0。简介「仅限本次 γ=0 同源共享坐标 OOF 四端缓存，按 fit 身份读取」。预定 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\inputs\cle_v012_ccrd_g0_bias.tar.gz`，根目录 client_0.npz 至 client_3.npz。尚未生成，字节数、四端摘要与整包 SHA-256 待独立授权拟合并验收。禁止挂 Phase2B 或 Phase3B 偏置。
+**CPU 数值验收通过，未上传，禁止提交**。拟新增 chujiu / CLE-HFL-CCRD零绑定偏置，英文名 cle-v012-ccrd-g0-bias。私有，计算机视觉 / 图像分类，标签 CCRD、G0。简介「仅限本次 γ=0 同源共享坐标 OOF 四端缓存，按 fit 身份读取」。本地原包 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\inputs\cle_v012_ccrd_g0_bias.tar.gz`，根目录 client_0.npz 至 client_3.npz。2,480,519 B，SHA-256 `4a8a41c4dc8ef25b6e4f93998cde6f404adc18294ca13b3d680b75f7915b5992`，核对[逐端回执](../../../deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json)，仅上传此原包，保持原文件名。禁止挂 Phase2B 或 Phase3B 偏置。
 
 ### 2. 正式任务卡草稿
 
@@ -106,7 +106,7 @@ chujiu 登录，核对每个所属账号、英文名、版本、文件大小、I
 |source_lock_sha256|待正式新锁 64 位值，当前留空，不能提交|
 |confirm_full|正式授权后填 true，当前不填|
 
-准备锁 `experiments/tf_saci/CCRD_G0_S1_LOCK.json` 的 LF 指纹 `2e85b8a93aa80e6b55b5a62c5d1ee35b079de9dd7e2b918f85be5cabe4a43501` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
+准备锁 `experiments/tf_saci/CCRD_G0_S1_LOCK.json` 的 LF 指纹 `e16ad3a8a0be571a6c6efe475a70777803f3a1c6faa21dfafde6adbab3344d7b` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
 
 依次确认 `[ccrd_g0_s1] verified inputs, Seed 1 and V100S`、四端初态加载、`[heartbeat] round 000 start`、round 039 完成、`[ccrd_g0_s1] Recovery upload call returned; starting isolated Dev`、`[ccrd_g0_s1] predictions pending CPU verification`。最后一行仅表示待验收。出现 HOLD、超时或回传不全就保留日志、HOLD 和已有产物，禁止自行重启。
 
@@ -131,6 +131,8 @@ chujiu 登录，核对每个所属账号、英文名、版本、文件大小、I
 云端模型默认不下载。缺严格加载或身份凭证才另取所需文件，导出成功不自动视为完整性验收。
 
 ## C · JTT-5 γ=.9 · suying
+
+独立申请 JTT-5 强度敏感性对照，不依赖 A/B，不需要 γ=0 资产。沿用 M0 R20、7,657 条错例、固定曝光、重新初始化和空 Adam，计入识错及阶段一成本。只申请本臂时 A/B 仍须锁定。
 
 ### 1. 输入数据集卡
 
@@ -169,7 +171,7 @@ suying 登录，核对每个所属账号、英文名、版本、文件大小、I
 |source_lock_sha256|待正式新锁 64 位值，当前留空，不能提交|
 |confirm_full|正式授权后填 true，当前不填|
 
-准备锁 `experiments/tf_saci/JTT5_S1_LOCK.json` 的 LF 指纹 `04922d9a9b8f544f632156dd5ce2eaa12c1d585ccd117a220dbe31b1aaaa58c5` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
+准备锁 `experiments/tf_saci/JTT5_S1_LOCK.json` 的 LF 指纹 `4021d230d84d7e6c481649f2760f1237814372c59111caf2ac5648ceec31ff7f` 仅供审查。核对 Python 3.10.13、torch 2.1.0+cu118、torchvision 0.16.0+cu118、cuDNN 8700、NumPy 1.26.1、驱动 570.124.06 及包清单指纹。18600 秒训练段截止，21000 秒正常截止，21540 秒异常回传截止，均从入口起算，平台限时优先。
 
 依次确认 `[jtt5_s1] verified inputs, Seed 1 and V100S`、四端初态加载、`[heartbeat] round 000 start`、round 039 完成、`[jtt5_s1] Recovery upload call returned; starting isolated Dev`、`[jtt5_s1] predictions pending CPU verification`。最后一行仅表示待验收。出现 HOLD、超时或回传不全就保留日志、HOLD 和已有产物，禁止自行重启。
 

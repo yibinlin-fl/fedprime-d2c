@@ -1,0 +1,105 @@
+{
+  "status": "CPU_NUMERICAL_ACCEPTANCE_PASS",
+  "scope": "gamma00 CCRD only, no GPU grant or upload",
+  "file": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_next_20261221\\inputs\\cle_v012_ccrd_g0_bias.tar.gz",
+  "bytes": 2480519,
+  "sha256": "4a8a41c4dc8ef25b6e4f93998cde6f404adc18294ca13b3d680b75f7915b5992",
+  "pack_wall": 0.05866479999895091,
+  "pack_cpu": 0.046875,
+  "contract": {
+    "partition_seed": 0,
+    "features": "phi_tex",
+    "outer_source_grouped_folds": 5,
+    "probe_l2": 0.01,
+    "min_class_training_rows": 20,
+    "min_peers_per_edge": 2,
+    "poe": {
+      "strength": 0.5,
+      "weight": 1,
+      "public_bias": false,
+      "inference_bias": false
+    },
+    "bias": {
+      "dimensions": 10,
+      "abs_cap": 3,
+      "unsupported_class_value": 0,
+      "unsupported_truth": "whole row zero",
+      "rms_reference": "per client gamma00 Gate0 phi_tex OOF stored bias, approved same-definition A2 extension",
+      "rms_denominator": "all fit rows times all ten classes, including CE fallback",
+      "transform": "center over reliable coordinates; zero mask and unsupported true rows; nonnegative client-arm scalar with direction-preserving row cap; monotone bisection to archived A2 RMS",
+      "infeasible": "stop without releasing caches",
+      "rms_abs_tolerance": 1e-10,
+      "zero_sum_abs_tolerance": 1e-10
+    },
+    "contract": "V012_GAMMA00_CCRD_FIT_ONLY",
+    "base_commit": "6f9f9184fff5a188b1a23892de9f8c516df9e3dd",
+    "gamma": 0,
+    "arm": "ccrd_g0_s1",
+    "max_calls": 20,
+    "shared_moments": "outer train only",
+    "orientation": "local minus equally weighted supported peers",
+    "input_sha256": "ea14477e8a70489e4ccc1c661b3904a4c39a6e13511ee623d29bdd5c35d2e1c1",
+    "sources": {
+      "experiments/tf_saci/v012_g0_offline.py": "87dd8fa39656a86b6e544d7ec8bdea8dd823531c2e01bc95151631a2dbf5984a",
+      "experiments/tf_saci/v012_next.py": "db861daa7f8718712afe1649ae3ca34d88722401ad938c928e2a2caf8dd77e57",
+      "experiments/tf_saci/cross_client_phase2a.py": "c529e86f6de6fcaf06619979af208f032b171d31ff621914872aded6be160152",
+      "experiments/tf_saci/cross_client_phase2a_bias.py": "e90fe9db494b2ee7be282fb866b3eacea1439f838551b1d495b64c073368f90d",
+      "experiments/tf_saci/cross_client_p1_models.py": "94a4fd0b4db542319f19f15e1c689d917ab94d8078164e2e468b6944dc50e5af",
+      "scripts/audit_v012_gamma0.py": "a2e0db5f44a42b54672858a2b6fc9abf57518a778f720ef4a3240158ee207569"
+    }
+  },
+  "contract_sha256": "a3fe014470955d65adfd0311a7179b8d34c8b55a17711ceac4f5a0010f9bd345",
+  "input_sha256": "ea14477e8a70489e4ccc1c661b3904a4c39a6e13511ee623d29bdd5c35d2e1c1",
+  "inputs_file": "D:\\ResearchProjects\\FedPRIME-D2C\\cle_v012_next_20261221\\g0_final\\FIT_INPUTS.json",
+  "input_gamma0_package": "c2e200add95ffc48e05e187a3796db10ba2bf69337177d1aa78817c1ea941397",
+  "clients": {
+    "0": {
+      "file": "client_0.npz",
+      "sha256": "546cc0e7d7b803546a251ec3d9602f5fa55745ee5228633e231f74653d089683",
+      "bias_f64": "a7e3d3977e53fa30a237f636087c027791e781189743dbe9d3e084612f574a58",
+      "bytes": 647722,
+      "fit_identity": "9b8f93f41775d262518285e0953dcc85076c4de8089d886308180226cc795900",
+      "fit": 8501,
+      "rows": "95c846dfd69d694eaae575067641d4467459ed8fbfe39b4b824d5f31e9fe1eb2",
+      "sources": "f58e4ec9dcd6b2e9c9be7616acb1303ea2f5af779544b0e47194c8d3c5574175",
+      "labels": "a2511fa086504419e996e60eac4f88963ebf6d53f77423ee3aaec07d8eefb799",
+      "fold": "51d4b805a698ce5f2658ff50c4141bbb1b99488add3598caa5d77337de264415"
+    },
+    "1": {
+      "file": "client_1.npz",
+      "sha256": "cc539a06b2b7cf3d4194b5794ac1d9ab6e18ff3d954eae754958d98ff1378c9a",
+      "bias_f64": "8c0cc94cda902e888f282f2be86d47666c6b6a9b8a444aa4793e7e4350f30ec9",
+      "bytes": 517889,
+      "fit_identity": "d446e6230deb5d6af0a9d37771edd35fac3fd5b8b724f3097d5761daf420239b",
+      "fit": 8500,
+      "rows": "b704a2787da90d097a6f6dc21c9fab5033192a1c3d6e0b64094a2fc75901a53d",
+      "sources": "61b04333cc3fc792abb497f9feaf663679888b4de4bbbae455bf60f72bedab78",
+      "labels": "fdbe241fb9bbb6f21f98702f35577cbdb79b6dbf9f2d691f3e07d3c19e28bf64",
+      "fold": "40d000026446d2fe270c026693ed2340f88378db60e1c48454ade8ac6468cbc3"
+    },
+    "2": {
+      "file": "client_2.npz",
+      "sha256": "ddd84253f9525129b492b4992981a9af6ab4f8574e8e987938ef5926dfd4c264",
+      "bias_f64": "d18508735603a17355013dd54a7db0519a0c1132de642a9e755b981478280822",
+      "bytes": 646405,
+      "fit_identity": "5fd31bf4441ffe24cd25205073e133f0bb0a210137366987a5f6a53b900ccd39",
+      "fit": 8496,
+      "rows": "91fd10f2d46120a0b674f5c929a31f5fc5f7668ae909cfd7b912821cea8a5b75",
+      "sources": "3f0aa1b77096b4fbc36964a71d7639ab78b0c91585026774cc0be8551bf26dc6",
+      "labels": "cc7dc0cf5c2ddfce11f903b145c4fb2101d8d1119448f81b8e659e7e6020c3ed",
+      "fold": "d0984e68823370c59dec33c8f24d39b00d382a197099de5e96b54a80b47bc4e2"
+    },
+    "3": {
+      "file": "client_3.npz",
+      "sha256": "f6c03df6121aff8dda758fc44bf26c11e97e718c33f01b3e0073a5f78d09cf05",
+      "bias_f64": "d573a016823fb1dedddee6932b54fa954c4959c1af30d292ab968254f19c11b2",
+      "bytes": 698143,
+      "fit_identity": "fef975fd518e9b52195788629208f07ee0178115d5e1531d39e6c39bbe6d3672",
+      "fit": 8498,
+      "rows": "cf873a0c42ebb5eb1944e8c23b241eb00b7888a92695aa9ddc7b0718065613e6",
+      "sources": "34e0b861301b38eb727d123f270bb88026ae12ef8a33173595767acdb6da4a5c",
+      "labels": "d6f3a9992b6c76d253103b64caa7d817e12c7be41d1a7d2c90c018a2610d86d6",
+      "fold": "834b3f0f19559e1608f0597b63e1bdf623e808191278d275563750b769315330"
+    }
+  }
+}

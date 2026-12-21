@@ -2,9 +2,9 @@
 
 Updated: 2026-12-21
 
-## 第三章 V0.12｜P1 已结案，等待联合评审
+## 第三章 V0.12｜γ=0 缓存验收完成，判据待审
 
-[三臂准备报告](../research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](../experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [机器提案](../../experiments/tf_saci/v012_next_s1.json) · [CPU 核验](../../deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。P1 为 UNRESOLVED，关闭 fit 追查，跳过 ΔS。CCRD 仍为主候选及固定对照。先审 γ=0 的本场景 A2 尺度及独立 CPU 拟合许可，偏置尚缺。两条 γ=0 与 JTT-5 三锁关闭，未授权训练、推理、推送或独立评价。以下为历史背景。
+[离线结果](../research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md) · [启动草卡](../experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [候选协议](../../experiments/tf_saci/v012_next_s1.json) · [机器证据](../../deliverables/cle_hfl_v012_next_20261221/G0_NUMERICAL_AUDIT.json) · [包回执](../../deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json)。本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。禁止重复拟合。待审 G(0)、差中差、效用防线和 Mixed 主终点。JTT-5 可单独申请。三臂均锁定，无新模型结果。P1 UNRESOLVED，不追加诊断。以下为历史背景。
 
 ### 12 月 20 日双外部基线技术 PASS
 

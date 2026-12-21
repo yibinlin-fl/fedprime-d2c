@@ -18,7 +18,7 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 P1 正式归档 UNRESOLVED。1,152 张有效冲突图，校正错类排名增量 +.002397，区间跨零。原始提高 / 不变 / 下降 363 / 381 / 408，平均接近零仍有双向变化。共享随机数与冲突选择限制参考对照，C0 双图退化无法直接归因于投影，自然语义消减未证实。关闭 fit 追加分析，不做 ΔS，不开发 RW-CCRD。类频均衡、自适应尺度、多尺度特征仅条件性保留。
 
-三臂仅完成 CPU 准备。γ=0 ERM 与 CCRD 共用新训练包，保留损坏，评价取固定 Map2 方向。优先审议 γ=0 Gate0 同定义 RMS 与 20 次 OOF 探针拟合许可，未授权、无正式侧车。获准后才可进一步准备配对及四臂差中差。JTT-5 复用原掩码，仅改第二阶段权重，单列完整成本。无新增 CVaR。所有候选阈值待审，三臂 GPU 锁关闭，独立确认封存，历史裁决不变。
+**12 月 21 日联合评审后。** 本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。[离线结果](docs/research/status/CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md) · [数值证据](deliverables/cle_hfl_v012_next_20261221/G0_NUMERICAL_AUDIT.json) · [偏置回执](deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json)。γ=0 Gate0 同定义参照已获本场景批准。四臂差中差须并列绝对 DSA 和 G(0)，仅作针对性支持。拟按 Protocol v2 分开强非劣、未决与严重损害，逐端 −3 pp 仅提示风险。竞争力拟以 Mixed 为唯一优效主终点。JTT-5 可单独申请强度敏感性对照，JTT-20 保留。三把 GPU 锁关闭，判据未冻结，未上传或推送，等待联合评审。
 
 **V0.12 主候选及固定对照为 M2，最终投稿算法未定，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 名称尚未查重，历史名称、算法与证据不改。按[联合评价 V1.0](docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md)并列报告概率、决策、错误转移、效用和成本，与[定位备忘](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)同步。保留全部历史判定。
 

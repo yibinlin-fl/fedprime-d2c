@@ -84,12 +84,18 @@
       ],
       "bias": {
         "file": "cle_v012_ccrd_g0_bias.tar.gz",
-        "sha256": null,
-        "clients": {},
-        "input_sha256": null,
-        "contract_sha256": null,
-        "scale_proposal": "Gate0 gamma00 phi_tex stored clipped bias RMS on all rows x10 per client. Approval pending. No gamma09 RMS.",
-        "flow": "4 clients x 5 shared-coordinate train-only OOF probes, l2=.01, support>=20, >=2 peers, unchanged graph projection, center, unsupported truth CE, match RMS with direction-preserving cap 3. Stop if infeasible."
+        "sha256": "4a8a41c4dc8ef25b6e4f93998cde6f404adc18294ca13b3d680b75f7915b5992",
+        "clients": {
+          "0": "546cc0e7d7b803546a251ec3d9602f5fa55745ee5228633e231f74653d089683",
+          "1": "cc539a06b2b7cf3d4194b5794ac1d9ab6e18ff3d954eae754958d98ff1378c9a",
+          "2": "ddd84253f9525129b492b4992981a9af6ab4f8574e8e987938ef5926dfd4c264",
+          "3": "f6c03df6121aff8dda758fc44bf26c11e97e718c33f01b3e0073a5f78d09cf05"
+        },
+        "input_sha256": "ea14477e8a70489e4ccc1c661b3904a4c39a6e13511ee623d29bdd5c35d2e1c1",
+        "contract_sha256": "a3fe014470955d65adfd0311a7179b8d34c8b55a17711ceac4f5a0010f9bd345",
+        "scale_proposal": "APPROVED: gamma00 Gate0 phi_tex per-client stored OOF RMS over all fit rows x10",
+        "flow": "4 clients x 5 shared-coordinate train-only OOF probes, l2=.01, support>=20, >=2 peers, unchanged graph projection, center, unsupported truth CE, match RMS with direction-preserving cap 3. Stop if infeasible.",
+        "bytes": 2480519
       }
     },
     "jtt5_s1": {
@@ -102,24 +108,67 @@
       "references": [
         "jtt5_s1 minus m0",
         "jtt5_s1 minus historical jtt_s1"
-      ]
+      ],
+      "role": "JTT strength sensitivity, not tuned replacement of JTT20",
+      "requires_gamma0": false,
+      "required_datasets": [
+        "SSA gamma09",
+        "S1 initialization",
+        "Internal Dev",
+        "M0 S1 R20 7657 error mask"
+      ],
+      "parent": "jtt_s1.json",
+      "cost": "stage 1 training + identification + fresh stage 2; separately report incremental cost"
     }
   },
   "decision_candidates": {
     "frozen": false,
     "units": "DSA probability, others percentage points. Fixed source resampling, unrounded. No automatic verdict.",
     "safety": {
-      "contrast": "ccrd-erm at gamma0",
-      "clean_corrupted_mixed_lower95_gt": -1,
-      "client_clean_mixed_point_floor": -3,
-      "stop_if": "any aggregate upper95 below -1 or confirmed client point below -3; otherwise uncertainty => HOLD"
+      "contrast": "CCRD minus strict ERM, gamma=0",
+      "metrics_pp": [
+        "clean",
+        "corrupted",
+        "mixed"
+      ],
+      "strong_ni": "all three lower95 > -1; intersect all endpoints. Safety claim additionally withheld on severe harm.",
+      "client_warning_only": "any client Clean or Mixed point < -3 pp; investigate even under aggregate NI; no automatic stop",
+      "tier2_extension_proposed": {
+        "reference": "same-gamma strict M0; Protocol v2 section 7, cross_client_phase3b_decision.severe",
+        "metrics": [
+          "clean",
+          "mixed"
+        ],
+        "pooled": "any endpoint with point < -2 pp AND its upper95 < 0",
+        "local": "any upper95 < -5 pp in any client for either endpoint",
+        "rule": "pooled OR local; equality does not trigger; no gamma=.9 DSA clause"
+      },
+      "priority": [
+        "technical hold",
+        "severe harm: recommend stop",
+        "strong aggregate NI with separate local alerts",
+        "unresolved: no noninferiority claim; flag confirmed deficit if upper95 < -1"
+      ]
     },
     "specificity": {
       "direction": "G(.9)-G(0), G=DSA_ERM-DSA_CCRD",
       "paired_same_draw": true,
       "point_min": 0.01,
       "lower95_gt": 0,
-      "negative_if": "upper95 <= 0; CHR transfer and Top1 reported separately"
+      "negative_if": "upper95 <= 0; CHR transfer and Top1 reported separately",
+      "report": [
+        "four absolute DSA and ci95",
+        "G(0) and paired ci95",
+        "G(.9) and paired ci95",
+        "paired DiD and ci95"
+      ],
+      "interpretation": "supporting interaction only. Inspect signed G(0), especially negative effects. Neither causal attribution nor safety proof.",
+      "matrix": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+      "bootstrap": {
+        "unit": "shared source image",
+        "draws": 2000,
+        "seed": 20261201
+      }
     },
     "competitiveness": {
       "contrast": "historical M2 minus JTT5",
@@ -138,8 +187,20 @@
       "utility_ni_lower95_gt": -1,
       "DSA_risk_upper95_lt": 0.01,
       "net_risk_upper95_pp_lt": 2,
-      "meaningful_gain": "at least one: +1 pp Mixed, -0.01 DSA or -2 pp net with paired interval excluding zero. Tail and complete method costs reported separately. No gate."
+      "meaningful_gain": "candidate single primary superiority endpoint: Mixed (M2 minus JTT5) point >= 1 pp and paired lower95 > 0. DSA and net improvements descriptive only.",
+      "claim": "For a combined competitive claim require primary gain plus all three utility and both risk NI constraints. No selection among endpoints or contrasts. Other CIs marginal, exploratory.",
+      "pareto": "joint dominance if no worse on DSA, net, clean, corrupted, mixed and full method core FLOPs, strict on >=1. Missing cost => undetermined. Separately show wall, exposure, bytes, offline and tails."
     },
     "hold": "technical issue, uncertainty or tradeoff requires review. No automatic follow-up; no pooled score."
-  }
+  },
+  "revision": "V012_POST_REVIEW_PROPOSAL_2",
+  "offline_ledger": {
+    "task": "gamma00 only, approved Gate0 phi_tex OOF reference",
+    "approved": 20,
+    "consumed": 20,
+    "remaining": 0,
+    "receipt": "deliverables/cle_hfl_v012_next_20261221/G0_BIAS_RECEIPT.json",
+    "receipt_sha": "d4ef68df4f7a81937f2a9876b4e4edededaa999056f7310d0f7e36850c85abed"
+  },
+  "authorization_scope": "independent lock per arm after protocol review; no GPU grant in this revision"
 }

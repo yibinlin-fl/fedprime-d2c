@@ -1,10 +1,14 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-20
+Updated: 2026-12-21
 
-## 第三章 V0.12｜双外部基线技术 PASS，待科学评审
+## 第三章 V0.12｜P1 已结案，等待联合评审
 
-先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[联合评价 V1.0](../research/status/CLE_HFL_EVALUATION_V1_ZH.md)、[正式报告](../research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md)及[核心统计](../../deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json)。M2（暂称 CCRD）相对 CVaR-DRO、JTT 的 Mixed 高 17.201、14.701 pp，但 DSA 和绑定错类净增也更高。共同参考正确时 M2 的 CHR 低于 CVaR、高于 JTT。两条授权已用完，作者确认已导出 Recovery，云端文件未独立核验。等作者、GPT 和 Gemini 评审，不新增实验。保留全部历史判定和 HOLD_DEV_PROVENANCE。以下早期安排仅供追溯。
+[三臂准备报告](../research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](../experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [机器提案](../../experiments/tf_saci/v012_next_s1.json) · [CPU 核验](../../deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。P1 为 UNRESOLVED，关闭 fit 追查，跳过 ΔS。CCRD 仍为主候选及固定对照。先审 γ=0 的本场景 A2 尺度及独立 CPU 拟合许可，偏置尚缺。两条 γ=0 与 JTT-5 三锁关闭，未授权训练、推理、推送或独立评价。以下为历史背景。
+
+### 12 月 20 日双外部基线技术 PASS
+
+先读[科研当前状态](../../RESEARCH_CURRENT_STATE.md)、[联合评价 V1.0](../research/status/CLE_HFL_EVALUATION_V1_ZH.md)、[正式报告](../research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md)及[核心统计](../../deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json)。M2（暂称 CCRD）相对 CVaR-DRO、JTT 的 Mixed 高 17.201、14.701 pp，但 DSA 和绑定错类净增也更高。共同参考正确时 M2 的 CHR 低于 CVaR、高于 JTT。两条授权已用完，作者确认已导出 Recovery，云端文件未独立核验。原任务结束，后续按页首权限执行。保留全部历史判定和 HOLD_DEV_PROVENANCE。以下早期安排仅供追溯。
 
 ### 作者长期论文工作流
 

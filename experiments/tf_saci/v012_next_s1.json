@@ -1,0 +1,145 @@
+{
+  "status": "PROPOSAL_NOT_FROZEN",
+  "base": "1930ddfc7d7d404ac4f405b10e794ba6f403d502",
+  "inherits": "jtt_s1.json (base schedule, public, split, seed, initialization, pairing template, cost, V1 evaluation); v012_next.policy applies overrides",
+  "probe_fit_authorized": false,
+  "gamma0": {
+    "name": "cle_v012_g0_train.tar.gz",
+    "sha256": "c2e200add95ffc48e05e187a3796db10ba2bf69337177d1aa78817c1ea941397",
+    "bytes": 281039942,
+    "manifest_sha256": "c5fd1116ba849b8fe6d465db28b40a37462b290f7f70feccaa64f3c0d815f64a",
+    "members": {
+      "splits/strict_cle_v2_factorial_seed0_split0.npz": "49cbb6cf3b3359e029de0ceddee079f2de4a4db4e5e04084d093c65cb7c24537",
+      "public/cifar-100-python.tar.gz": "85cd44d02ba6437773c5bbd22e183051d648de2e7d6b014e1ef29b855ba677a7",
+      "private/client_0/train_images.npy": "d5fb71f538a1c44ea7f3393971dda4a364665e7453bde90acf290e134dab90fc",
+      "private/client_0/train_labels.npy": "02fa74e0df9be3a79e366bc040092959a4c0474e51d85c2cc5dabedf7cc58b83",
+      "private/client_0/train_source_indices.npy": "89b0b6cb0e9a1176aaa2e8efbdc1d47025a5053a5fd6dbcd9f51878caaf7c3a4",
+      "private/client_1/train_images.npy": "2727811747d096eabc03d77cd04855d01d5325639d69112e77d41a1da7323ec5",
+      "private/client_1/train_labels.npy": "757b840dceb3a8d3f835e7969833795837c0a5968b23b2140e277dc44d008ca8",
+      "private/client_1/train_source_indices.npy": "c00a1542ae768a5a09541f87d34186e7e755dc48120983f59eb7b3840fb1262d",
+      "private/client_2/train_images.npy": "49dbd79e66c3454aac114144f36a6139c04ef43ed97a44dd9670370f27eb2750",
+      "private/client_2/train_labels.npy": "376e5591cbcb4e6dd5c43092c03cdc6cd4f5f0df7a8ef88df9832dc992885d64",
+      "private/client_2/train_source_indices.npy": "0120e42889715e3d37c59b0be4c8f798537b9ee20e46525d1e2fde482df9a018",
+      "private/client_3/train_images.npy": "4e91b137bca93d0065f0d4e37ba0fe8bdc3fdfe40470b38431b131784a689b46",
+      "private/client_3/train_labels.npy": "b527b26f6d7fbb3acad27f0ab78e00fa8aabaa892b7db62c18b69df1e3f86393",
+      "private/client_3/train_source_indices.npy": "c23b8ee9c645c8a371dd40268962c6fb4bbf8631a7525a573d30da9b70db5a3e"
+    },
+    "refs": {
+      "0": {
+        "features": "a8eb540a6805d637ab7c8dd6bbfea04733c1772337c5e89a0304c0accf140d54",
+        "gate0_phi_tex": "f5ffdb718b8b01652430689812ff05b2d04bfa2252f53544976c7bdbf6e08d26",
+        "rms": 0.6869803847266434,
+        "fold_i8": "51d4b805a698ce5f2658ff50c4141bbb1b99488add3598caa5d77337de264415"
+      },
+      "1": {
+        "features": "27b158910cf1c766234d8c74fd86cad4ef0fc7668017ca505a5337f9a250a963",
+        "gate0_phi_tex": "84a561f0df4514ca76c7fd19a5bf19fbd1a0a09aa645964d9b8f9cec6a5835d7",
+        "rms": 0.6424028622846558,
+        "fold_i8": "40d000026446d2fe270c026693ed2340f88378db60e1c48454ade8ac6468cbc3"
+      },
+      "2": {
+        "features": "68c27ad1831e0bbb772443d824f97a25bc06c30ed78a801856404f40ad65cc6a",
+        "gate0_phi_tex": "5103f15d2a09b924fe049e67324e91bb443b5039467be2f720db7328a0a570a4",
+        "rms": 0.7446294827944292,
+        "fold_i8": "d0984e68823370c59dec33c8f24d39b00d382a197099de5e96b54a80b47bc4e2"
+      },
+      "3": {
+        "features": "6227ba4109de208fcd0c2771f60db5ebc60e070070a8e2b305bfa2ea2567e949",
+        "gate0_phi_tex": "d2071925c9666119b266ad06d148dbaeeea64bc4812ae6eb9670d0fa64d48626",
+        "rms": 0.683928817634672,
+        "fold_i8": "834b3f0f19559e1608f0597b63e1bdf623e808191278d275563750b769315330"
+      }
+    },
+    "pixel_traces": {
+      "audit_trace_c0.jsonl": "b188d0ea9129cd6a97112ec3d5f301407febe71f1281aa7528ab2925a047f11a",
+      "audit_trace_c1.jsonl": "44887751bdcaf678cb1a4e5a62da98c3fcef4bbd92b36b362c13a82d43c3c36e",
+      "audit_trace_c2.jsonl": "3453be313158a5289418f5ee986ce9ed5bc78eaf5c80eb1292d763391253c6db",
+      "audit_trace_c3.jsonl": "d7ecb3fc31a780bd140168d386229b89490c3c4e193b30ed5b0aea4088dcbed4",
+      "local_batch_trace.jsonl": "4d8f4edddef606dbdc05c9b84b2bd36f1d37450a164c138c1d64fd853fd04940"
+    },
+    "semantics": "no artificial binding; corruption retained. Map2 diagnostic at Dev only. No class-operator metadata in loaders."
+  },
+  "arms": {
+    "erm_g0_s1": {
+      "method": {
+        "name": "ce"
+      },
+      "objective": "mean CE",
+      "primary": "ccrd_g0_s1 minus erm_g0_s1",
+      "references": [
+        "m0 history gamma09"
+      ]
+    },
+    "ccrd_g0_s1": {
+      "method": {
+        "name": "ssa_poe_cached",
+        "strength": 0.5,
+        "poe_weight": 1
+      },
+      "objective": "M2 unmodified SSA PoE; no bias at inference",
+      "primary": "ccrd_g0_s1 minus erm_g0_s1",
+      "references": [
+        "m2 history gamma09",
+        "(m0-m2)09 minus (erm-ccrd)00"
+      ],
+      "bias": {
+        "file": "cle_v012_ccrd_g0_bias.tar.gz",
+        "sha256": null,
+        "clients": {},
+        "input_sha256": null,
+        "contract_sha256": null,
+        "scale_proposal": "Gate0 gamma00 phi_tex stored clipped bias RMS on all rows x10 per client. Approval pending. No gamma09 RMS.",
+        "flow": "4 clients x 5 shared-coordinate train-only OOF probes, l2=.01, support>=20, >=2 peers, unchanged graph projection, center, unsupported truth CE, match RMS with direction-preserving cap 3. Stop if infeasible."
+      }
+    },
+    "jtt5_s1": {
+      "method": {
+        "name": "jtt_batch_weighted",
+        "upweight": 5
+      },
+      "objective": "sum(CE*(1+4*fixed_fit_error))/sum(1+4*fixed_fit_error); fresh Seed 1 and Adam; no resampling",
+      "primary": "m2 minus jtt5_s1",
+      "references": [
+        "jtt5_s1 minus m0",
+        "jtt5_s1 minus historical jtt_s1"
+      ]
+    }
+  },
+  "decision_candidates": {
+    "frozen": false,
+    "units": "DSA probability, others percentage points. Fixed source resampling, unrounded. No automatic verdict.",
+    "safety": {
+      "contrast": "ccrd-erm at gamma0",
+      "clean_corrupted_mixed_lower95_gt": -1,
+      "client_clean_mixed_point_floor": -3,
+      "stop_if": "any aggregate upper95 below -1 or confirmed client point below -3; otherwise uncertainty => HOLD"
+    },
+    "specificity": {
+      "direction": "G(.9)-G(0), G=DSA_ERM-DSA_CCRD",
+      "paired_same_draw": true,
+      "point_min": 0.01,
+      "lower95_gt": 0,
+      "negative_if": "upper95 <= 0; CHR transfer and Top1 reported separately"
+    },
+    "competitiveness": {
+      "contrast": "historical M2 minus JTT5",
+      "five_cases": {
+        "type": "descriptive, no pass gate",
+        "blocks": "orient both primary blocks for benefit to left. Each + if all >=0 with one >0, - if reversed, otherwise 0. Unrounded.",
+        "cases": {
+          "++": "joint gain",
+          "-+": "utility gain at response cost",
+          "+-": "response gain at utility cost",
+          "--": "dominated",
+          "other": "unclear or mixed"
+        },
+        "qualification": "show marginal paired intervals and resource costs separately; no composite score or simultaneous inference"
+      },
+      "utility_ni_lower95_gt": -1,
+      "DSA_risk_upper95_lt": 0.01,
+      "net_risk_upper95_pp_lt": 2,
+      "meaningful_gain": "at least one: +1 pp Mixed, -0.01 DSA or -2 pp net with paired interval excluding zero. Tail and complete method costs reported separately. No gate."
+    },
+    "hold": "technical issue, uncertainty or tradeoff requires review. No automatic follow-up; no pooled score."
+  }
+}

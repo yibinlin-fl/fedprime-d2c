@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-20，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-21，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -14,11 +14,17 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**V0.12 初稿主要方法为 M2，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 名称尚未查重，历史名称、算法与证据不改。按[联合评价 V1.0](docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md)并列报告概率、决策、错误转移、效用和成本，与[定位备忘](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)同步。保留全部历史判定。
+**2026-12-21 联合决策与待审项。** 独立投稿质量、原创性和实际竞争力优先，12 月底初稿为弹性目标。[三臂准备报告](docs/research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](docs/experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [协议提案](experiments/tf_saci/v012_next_s1.json) · [CPU 核验](deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。本节新记录优先于下文旧计划。
+
+P1 正式归档 UNRESOLVED。1,152 张有效冲突图，校正错类排名增量 +.002397，区间跨零。原始提高 / 不变 / 下降 363 / 381 / 408，平均接近零仍有双向变化。共享随机数与冲突选择限制参考对照，C0 双图退化无法直接归因于投影，自然语义消减未证实。关闭 fit 追加分析，不做 ΔS，不开发 RW-CCRD。类频均衡、自适应尺度、多尺度特征仅条件性保留。
+
+三臂仅完成 CPU 准备。γ=0 ERM 与 CCRD 共用新训练包，保留损坏，评价取固定 Map2 方向。优先审议 γ=0 Gate0 同定义 RMS 与 20 次 OOF 探针拟合许可，未授权、无正式侧车。获准后才可进一步准备配对及四臂差中差。JTT-5 复用原掩码，仅改第二阶段权重，单列完整成本。无新增 CVaR。所有候选阈值待审，三臂 GPU 锁关闭，独立确认封存，历史裁决不变。
+
+**V0.12 主候选及固定对照为 M2，最终投稿算法未定，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 名称尚未查重，历史名称、算法与证据不改。按[联合评价 V1.0](docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md)并列报告概率、决策、错误转移、效用和成本，与[定位备忘](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)同步。保留全部历史判定。
 
 **2026-12-20 双外部基线技术验收 PASS。** [正式报告](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_RESULTS_2026_12_20_ZH.md) · [核心统计](deliverables/cle_hfl_v012_external_results_20261220/EXTERNAL_S1_RESULTS.json) · [事前设计](docs/research/status/CLE_HFL_V012_EXTERNAL_S1_PREP_ZH.md) · [准备凭证](deliverables/cle_hfl_v012_external_20261219/CPU_EVIDENCE.json)。正式执行 `b4e75fd5c8d8300afb6a5fc95cece8be67c518d2`。CVaR-DRO 批内 top-13/64，JTT 复用 M0 S1 第 20 轮 7,657/33,995 错例掩码，重置后 20 倍批内归一化加权。各完成 40 轮主训练和 124,000 张次推理。四组比较共享原 2,000 次源图抽样。CPU 保护退出记录保留，逐类 Mixed 键名兼容处理后已从预测独立核对。
 
-M2 对 CVaR-DRO / JTT 的 Mixed 高 17.201 / 14.701 pp，但 DSA 高 .070390 / .058167，绑定错类净增高 .560 / 5.159 pp。两项主比较均为 −+。共同正确参考下的 CHR 差为 −2.426 / +1.709 pp。描述性比较不新增科学 PASS 或 STOP。待作者、GPT 与 Gemini 评审，停止自动实验。
+M2 对 CVaR-DRO / JTT 的 Mixed 高 17.201 / 14.701 pp，但 DSA 高 .070390 / .058167，绑定错类净增高 .560 / 5.159 pp。两项主比较均为 −+。共同正确参考下的 CHR 差为 −2.426 / +1.709 pp。描述性比较不新增科学 PASS 或 STOP。该轮已结束，后续权限见本节首条。
 
 作者确认两项 Recovery 已云端归档。按启动卡登记 chujiu / `cle-cvar-dro-s1-export` 与 suying / `cle-jtt-s1-export`。两臂 STATUS 的包大小和指纹见核心统计，实际归档名称、资源 ID、链接、权限、期限及云端字节一致性待核。两项授权已用完，不自动复用执行锁。
 

@@ -1,6 +1,10 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-20
+Updated: 2026-12-21
+
+## 第三章 V0.12｜P1 归档与候选验证
+
+[三臂准备报告](research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [机器提案](../experiments/tf_saci/v012_next_s1.json) · [CPU 证据](../deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。三臂均未获执行许可。
 
 ## 第三章 V0.12｜联合评价与外部对照
 

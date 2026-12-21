@@ -1,8 +1,12 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-20，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-21，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
-**V0.12 初稿主方法为 M2，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
+[12 月 21 日联合讨论与候选验证](CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md)。P1 为 UNRESOLVED。校正增量 +.002397 跨零，1,152 张中原始排名提高、不变、下降各 363、381、408。共享随机数和冲突筛选限制解释，不能归因于图投影或断言自然语义消减。结束 fit 机制追查，不做 ΔS 或 RW-CCRD。类频均衡、自适应尺度和多尺度特征仅条件性保留。
+
+γ=0 安全性拟使用场景内 A2 同定义尺度，禁止混用 γ=.9 缓存。拟在同一抽样内比较两场景 M0−M2 的 DSA 差。JTT-5 为单独外部参照。新阈值、离线拟合及训练均未批准。见[候选机器协议](../../../experiments/tf_saci/v012_next_s1.json)。
+
+**V0.12 主候选及固定对照为 M2，最终投稿算法未定，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
 
 统一采用[联合评价 V1.0](CLE_HFL_EVALUATION_V1_ZH.md)。同源定向概率响应 DSA 与绑定错类 Top-1 净增、A/N、B/A、CHR、DHS、非绑定错误转移、分类效用和尾部风险联合解释。低 DSA 单独不能说明完整因果依赖。参考正确集合随模型而变，另报共同正确覆盖。保留 HOLD_DEV_PROVENANCE。
 

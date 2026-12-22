@@ -4,7 +4,9 @@ Updated: 2026-12-22
 
 ## 第三章 V0.12｜三臂训练已完成，待作者提交一次独立补推理
 
-三臂训练版 `c6e2671820456296c1aee4123b0ee624fd841982`，原训练授权已用完。ERM 回收四件待验收。CCRD γ=0、JTT-5 在推理子进程 GPU 检查失败，保留原 TECHNICAL_HOLD。作者确认两份 Recovery 已导出，chujiu 可访问。[归档及执行边界](../../RESEARCH_CURRENT_STATE.md) · [输入指纹](../../experiments/tf_saci/v012_recovery_dev.json) · [独立入口](../../scripts/openi_v012_recovery_dev.py)。只用 chujiu 主进程核验归档并评 8 个 R40，禁止重训和重复 ERM。新卡与补件在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev` 下的 OPENI_RECOVERY_ZH.md 与 returns，保留各臂原始回执，禁止改用旧训练卡。未作新科学判定。
+三臂训练版 `c6e2671820456296c1aee4123b0ee624fd841982`，原训练授权已用完。ERM 回收四件待验收。CCRD γ=0、JTT-5 在推理子进程 GPU 检查失败，保留原 TECHNICAL_HOLD。作者后续确认导出缓慢且有失败，chujiu 可收藏访问，两包导出完成情况待核。确认两包文件可用后再提交。[归档及执行边界](../../RESEARCH_CURRENT_STATE.md) · [输入指纹](../../experiments/tf_saci/v012_recovery_dev.json) · [独立入口](../../scripts/openi_v012_recovery_dev.py)。只用 chujiu 主进程核验归档并评 8 个 R40，禁止重训和重复 ERM。新卡与补件在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev` 下的 OPENI_RECOVERY_ZH.md 与 returns，保留各臂原始回执，禁止改用旧训练卡。未作新科学判定。
+
+**后续训练默认要求**是先回传 Recovery，释放训练资源，在原训练进程内直接推理。出卡前核对调用链，运行时核对 PID 和 GPU UUID，参见[项目长期规范](../experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md#训练后同进程推理)。本次独立补推理是异常恢复。
 
 ### 原三臂授权记录（已执行）
 

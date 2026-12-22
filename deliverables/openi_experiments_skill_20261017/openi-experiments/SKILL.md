@@ -37,7 +37,7 @@ description: "为任意研究项目在OpenI/启智社区准备和接收实验：
 2. 对照真实argparse填写全部参数，区分下划线/连字符、字符串布尔值与空参数。
    确认镜像提供c2net、dataset/output挂载与项目依赖，不偷偷升级研究协议。
 3. 确定run_id和产物合同：输入/config/Git/环境、训练记录、checkpoint、分析、manifest与status。
-   在昂贵分析前打包并上传含checkpoint的恢复包，不能等整个多臂任务结束才上传。
+   每个单元先保存并回传含 checkpoint 的 Recovery。训练后需 GPU 推理时，释放训练资源，在原训练进程内复用同一 CUDA 设备直接推理。核对实际调用链，避免沿用另起推理进程的旧模板。详见[同进程交接](references/entry-and-results.md#训练后同进程推理)。
 4. 按改动做聚焦验证：参数解析、输入审计、成功输出及故障路径。smoke只验证执行，benchmark
    只验证成本。文档更新或恢复上下文不自动启动训练。
 5. 正式任务按账号逐任务给出[三部分启动卡](references/launch-card.md)，提前列全输入数据集、训练任务和 Recovery 云端归档数据集的网页值。未完成核验则标待验证，不宣称可启动。对缺少授权的外部动作，在具体

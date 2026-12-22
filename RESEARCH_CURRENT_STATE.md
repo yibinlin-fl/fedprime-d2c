@@ -16,7 +16,7 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 **2026-12-22｜V0.12 仅补推理。** 原训练版 `c6e2671820456296c1aee4123b0ee624fd841982` 三臂均完成 40 轮。三份 STATUS 的九项配对、计算计数、训练回执摘要及各 12 份权重检查记录与冻结合同相符。yundan 的 ERM 已收四件，保留预测待 CPU 验收。chujiu 的 CCRD γ=0 与 suying 的 JTT-5 在 Recovery 回传后的推理子进程未通过 CUDA 可用性或可见设备数检查，根因未定。保留原 HOLD 和日志，均为 TECHNICAL_HOLD，尚无新科学结论。
 
-作者确认两份私有归档已导出，chujiu 可通过收藏访问。分别为 chujiu / CLE-HFL-零绑定CCRD归档S1（`cle-v012-ccrd-g0-s1-export`）、suying / CLE-HFL-JTT五倍归档S1（`cle-v012-jtt5-s1-export`）。实际 ID、链接、版本、精确归档时间、权限和期限待核。[归档指纹](experiments/tf_saci/v012_recovery_dev.json)来自原训练 STATUS，云端副本须在挂载后逐包验证。只允许作者用 chujiu 提交一次[独立补推理](scripts/openi_v012_recovery_dev.py)，挂两包及 suying 内部 Dev1000，V100S 主进程只评 8 个第 40 轮模型。允许新分配的 GPU UUID 不同，其余环境合同不变。原三条训练授权已用完，禁止重训、重复推理 ERM 或自动重试。原始文件与补件分开，后者在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev\returns`。另行核验新旧证据链后才能进行冻结统计，历史裁决及 HOLD_DEV_PROVENANCE 不变。
+作者更正，两份 Recovery 的导出缓慢且出现失败，chujiu 可通过收藏访问数据集。两份归档文件均待确认，完整性待验。分别为 chujiu / CLE-HFL-零绑定CCRD归档S1（`cle-v012-ccrd-g0-s1-export`）、suying / CLE-HFL-JTT五倍归档S1（`cle-v012-jtt5-s1-export`）。实际 ID、链接、版本、精确归档时间、权限和期限待核。[归档指纹](experiments/tf_saci/v012_recovery_dev.json)来自原训练 STATUS，云端副本须在挂载后逐包验证。待两包均确认可挂载后，只允许作者用 chujiu 提交一次[独立补推理](scripts/openi_v012_recovery_dev.py)，挂两包及 suying 内部 Dev1000，V100S 主进程只评 8 个第 40 轮模型。允许新分配的 GPU UUID 不同，其余环境合同不变。原三条训练授权已用完，禁止重训、重复推理 ERM 或自动重试。原始文件与补件分开，后者在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev\returns`。另行核验新旧证据链后才能进行冻结统计，历史裁决及 HOLD_DEV_PROVENANCE 不变。
 
 **2026-12-21 正式执行授权（历史）。** V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](experiments/tf_saci/v012_next_s1.json) LF SHA-256 `2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5`。γ=0 同场景安全性按区间执行，逐端 −3 pp 仅预警，严重损害复用 Protocol v2 效用条款。DiD 仅支持性解释。JTT-5 为强度敏感性对照，Mixed 为唯一优效主终点。拟合授权已耗尽。保留历史 STOP/HOLD、P1 UNRESOLVED 与 HOLD_DEV_PROVENANCE。
 
@@ -134,7 +134,8 @@ Phase 3A 科学评审已结束。上列历史结果不因 Protocol v2 改写。
 ### 长期科研工作流（2026-12-12 起）
 
 - `C:/Users/asus/Desktop/FedPRIME-D2C/` 仅新增源码、Git 与 Worktree、论文、协议、记忆、轻量报告和索引。固定资产根 `D:/ResearchProjects/FedPRIME-D2C/`，跨 Worktree 用绝对路径共享数据、备份、上传包、回收、预测、Bootstrap、中间文件、解压缓存和大日志。每实验独立目录，发卡前先建回收目录并在聊天给绝对路径。不得重复复制、提交大文件或自行迁移历史资产。
-- 每臂在同一个 OpenI 任务内先训练，保存协议 checkpoint 与 recovery，再做冻结 GPU 推理。已有训练集与固定 Dev 经授权搜索、收藏、挂载并验版本，避免重复上传。Dev 只评价，禁止参与训练、教师路由、调参或选轮。默认仅在 D 盘回收预测、日志、STATUS 及必要回执，本地 CPU 统计。不再开发本地散热监控。
+- 自 2026-12-22 起，后续 OpenI 单卡训练先保存并回传 Recovery，释放训练资源，在原训练进程内复用同一 GPU 直接推理，不另起 GPU 子进程。出卡前核查调用链、时间余量和失败回传，执行时记录并核对两阶段 PID、设备 UUID 和 CUDA 检查实值。见[同进程交接规范](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md#训练后同进程推理)。V0.12 的独立补推理仅用于已中断任务。
+- 已有训练集与固定 Dev 经授权搜索、收藏、挂载并验版本，避免重复上传。Dev 只评价，禁止参与训练、教师路由、调参或选轮。默认仅在 D 盘回收预测、日志、STATUS 及必要回执，本地 CPU 统计。不再开发本地散热监控。
 - 每账号每任务预给输入、训练、Recovery 归档三张完整表。先核同身份归档，需新建时在数据集管理先建空目标，再回已完成任务导出，核实际文件、权限、指纹和期限。归档期限另核，不强制本地双备份。仅遇持续失败、过期风险、政策变化、访问或完整性问题或作者明确要求时考虑 D 盘备份。
 - 按[操作规范及云端索引](docs/experiments/guides/OPENI_EXPERIMENT_OPERATIONS_HANDOFF_ZH.md)记录实际证据。阶段结束或异常中止立即原位更新本文件的版本、状态、证据、阻断点和授权边界。
 

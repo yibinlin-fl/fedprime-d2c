@@ -1,8 +1,12 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 
-## 第三章 V0.12｜三臂正式授权
+## 第三章 V0.12｜仅补 CCRD γ=0、JTT-5 内部 Dev 推理
+
+[当前状态与归档](../RESEARCH_CURRENT_STATE.md) · [原回执指纹](../experiments/tf_saci/v012_recovery_dev.json) · [一次性独立入口](../scripts/openi_v012_recovery_dev.py)。不得重提原训练。
+
+### 三臂正式授权（历史）
 
 [冻结协议](../experiments/tf_saci/v012_next_s1.json) · [当前交接](handoffs/latest.md)。正式卡与提交凭证在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221`，下列准备卡仅追溯。
 

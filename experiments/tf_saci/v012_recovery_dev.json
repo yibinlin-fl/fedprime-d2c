@@ -1,0 +1,39 @@
+{
+  "mode": "recover_s1",
+  "training_commit": "c6e2671820456296c1aee4123b0ee624fd841982",
+  "protocol_lf_sha256": "2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5",
+  "dev_bytes": 80937382,
+  "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+  "models": {
+    "ccrd_g0_s1": {
+      "file": "cle_ccrd_g0_s1_recovery_outputs.tar.gz",
+      "sha256": "fc5895539b8a35a4dcd2a64e6e04da8f2c557c2bc7402daba62d10409bcedced",
+      "bytes": 272420301,
+      "status_sha256": "54376872883b804e564b5a8c89b05588366a70482587f56010fa5345b945aa6c",
+      "hold_sha256": "226b637a14e76de4520cfdf9f6bbda36dc89850816e16e1fe29c2af590b8307b",
+      "source_lock_sha256": "3e32fcf049bbb02a271102d2b6b3a78b02dd9c7d16f59be1cbee5c962664f2a6",
+      "training_complete_sha256": "bb1536dfe935e0d1e628a5bfa06fda0c0c5520d91ad726a436a6e825a36279ca",
+      "endpoints": {
+        "client_0.pt": "f5379929f54251c8bb57d27efb7682712a4c835ff9d30c63a0988720e6c93050",
+        "client_1.pt": "cd99a6f435aebdf29cf3c513371650bb562309ded7bfdef15aa23ff067dbc4f9",
+        "client_2.pt": "d87a7413b7d96c1c89a72dfaecb215e6b1f5e3e679aaadcd01d2f15fe9c9bf4b",
+        "client_3.pt": "b4bb8fce532338c4a34a36753cfd64997c2b30d0a8b0a1472604a2c3a1e5f558"
+      }
+    },
+    "jtt5_s1": {
+      "file": "cle_jtt5_s1_recovery_outputs.tar.gz",
+      "sha256": "0c7dc31caadc635a765e052cbf9d03b08b56d6be5bbcd898d25ac16312dadd9a",
+      "bytes": 272387791,
+      "status_sha256": "1ee25de9a6aa588468fd24bc1555a096075826d83d14847e4a5ef55ab9f35325",
+      "hold_sha256": "226b637a14e76de4520cfdf9f6bbda36dc89850816e16e1fe29c2af590b8307b",
+      "source_lock_sha256": "3f34638d2a8ade589d7efa634b8ac54be53a7c651b3aff726f47fccf0c996210",
+      "training_complete_sha256": "4ec446427f0fc8a74d2eb3b5542f0642de3042ec7ac2e3938a206bf44221f3db",
+      "endpoints": {
+        "client_0.pt": "2e75e097787ae7893e147520618e8ad0068487f01eb59583ec8578d671ecbeae",
+        "client_1.pt": "944e8cd8b788fc8a6c5575905f5b35567509b49ad2f0c71c58fb241c834577ad",
+        "client_2.pt": "d8e048d677ed2816857d0c58b11570e3d912f1646bfcc176705db2caa0ea1c7f",
+        "client_3.pt": "05c0926e278f810e8b47d2887630b90b2ba7836a14f3aa5bc7fb0b754f09c9ca"
+      }
+    }
+  }
+}

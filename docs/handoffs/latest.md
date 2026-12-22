@@ -1,8 +1,12 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 
-## 第三章 V0.12｜正式授权，待作者提交
+## 第三章 V0.12｜三臂训练已完成，待作者提交一次独立补推理
+
+三臂训练版 `c6e2671820456296c1aee4123b0ee624fd841982`，原训练授权已用完。ERM 回收四件待验收。CCRD γ=0、JTT-5 在推理子进程 GPU 检查失败，保留原 TECHNICAL_HOLD。作者确认两份 Recovery 已导出，chujiu 可访问。[归档及执行边界](../../RESEARCH_CURRENT_STATE.md) · [输入指纹](../../experiments/tf_saci/v012_recovery_dev.json) · [独立入口](../../scripts/openi_v012_recovery_dev.py)。只用 chujiu 主进程核验归档并评 8 个 R40，禁止重训和重复 ERM。新卡与补件在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev` 下的 OPENI_RECOVERY_ZH.md 与 returns，保留各臂原始回执，禁止改用旧训练卡。未作新科学判定。
+
+### 原三臂授权记录（已执行）
 
 V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](../../experiments/tf_saci/v012_next_s1.json)。按各 arm 独立回收，保持封存。
 

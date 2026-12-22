@@ -1,6 +1,6 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-21，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-22，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
 ## 1. 研究目标与两章主线
 
@@ -14,7 +14,11 @@ DSA 衡量在同源干预比较中，换成某个与错误类别绑定的算子�
 
 ## 2. 当前阶段与唯一优先任务
 
-**2026-12-21 正式执行授权。** V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](experiments/tf_saci/v012_next_s1.json) LF SHA-256 `2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5`。γ=0 同场景安全性按区间执行，逐端 −3 pp 仅预警，严重损害复用 Protocol v2 效用条款。DiD 仅支持性解释。JTT-5 为强度敏感性对照，Mixed 为唯一优效主终点。拟合授权已耗尽。保留历史 STOP/HOLD、P1 UNRESOLVED 与 HOLD_DEV_PROVENANCE。
+**2026-12-22｜V0.12 仅补推理。** 原训练版 `c6e2671820456296c1aee4123b0ee624fd841982` 三臂均完成 40 轮。三份 STATUS 的九项配对、计算计数、训练回执摘要及各 12 份权重检查记录与冻结合同相符。yundan 的 ERM 已收四件，保留预测待 CPU 验收。chujiu 的 CCRD γ=0 与 suying 的 JTT-5 在 Recovery 回传后的推理子进程未通过 CUDA 可用性或可见设备数检查，根因未定。保留原 HOLD 和日志，均为 TECHNICAL_HOLD，尚无新科学结论。
+
+作者确认两份私有归档已导出，chujiu 可通过收藏访问。分别为 chujiu / CLE-HFL-零绑定CCRD归档S1（`cle-v012-ccrd-g0-s1-export`）、suying / CLE-HFL-JTT五倍归档S1（`cle-v012-jtt5-s1-export`）。实际 ID、链接、版本、精确归档时间、权限和期限待核。[归档指纹](experiments/tf_saci/v012_recovery_dev.json)来自原训练 STATUS，云端副本须在挂载后逐包验证。只允许作者用 chujiu 提交一次[独立补推理](scripts/openi_v012_recovery_dev.py)，挂两包及 suying 内部 Dev1000，V100S 主进程只评 8 个第 40 轮模型。允许新分配的 GPU UUID 不同，其余环境合同不变。原三条训练授权已用完，禁止重训、重复推理 ERM 或自动重试。原始文件与补件分开，后者在 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221\recovery_dev\returns`。另行核验新旧证据链后才能进行冻结统计，历史裁决及 HOLD_DEV_PROVENANCE 不变。
+
+**2026-12-21 正式执行授权（历史）。** V012_POST_REVIEW_PROPOSAL_2 已获联合 GO，按原界值冻结。作者只授权 yundan 的 erm_g0_s1、chujiu 的 ccrd_g0_s1 和 suying 的 jtt5_s1 各一次，单任务 6 h，作者本人提交。只看 `D:\ResearchProjects\FedPRIME-D2C\cle_v012_next_20261221/OPENI_FORMAL_ZH.md` 和同目录 EXECUTION.json 核对提交与正式锁，禁止复用草卡、旧锁或自动重跑。未有新结果。 [冻结协议](experiments/tf_saci/v012_next_s1.json) LF SHA-256 `2b33576dda199bd49cd54480dad9366240aaf9f34e08e635a7c242a6278062d5`。γ=0 同场景安全性按区间执行，逐端 −3 pp 仅预警，严重损害复用 Protocol v2 效用条款。DiD 仅支持性解释。JTT-5 为强度敏感性对照，Mixed 为唯一优效主终点。拟合授权已耗尽。保留历史 STOP/HOLD、P1 UNRESOLVED 与 HOLD_DEV_PROVENANCE。
 
 **2026-12-21 评审前背景。** 独立投稿质量、原创性和实际竞争力优先，12 月底初稿为弹性目标。[三臂准备报告](docs/research/status/CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md) · [启动草卡](docs/experiments/current/CLE_HFL_V012_NEXT_OPENI_DRAFT_ZH.md) · [协议提案](experiments/tf_saci/v012_next_s1.json) · [CPU 核验](deliverables/cle_hfl_v012_next_20261221/CPU_EVIDENCE.json)。下文为评审前记录，执行授权以本节首条为准。
 

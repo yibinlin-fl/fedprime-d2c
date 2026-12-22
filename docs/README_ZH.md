@@ -2,9 +2,9 @@
 
 Updated: 2026-12-22
 
-## 第三章 V0.12｜仅补 CCRD γ=0、JTT-5 内部 Dev 推理
+## 第三章 V0.12｜三臂技术 PASS，待联合科研评审
 
-[当前状态与归档](../RESEARCH_CURRENT_STATE.md) · [原回执指纹](../experiments/tf_saci/v012_recovery_dev.json) · [一次性独立入口](../scripts/openi_v012_recovery_dev.py)。不得重提原训练。
+[正式报告](research/status/CLE_HFL_V012_NEXT_RESULTS_2026_12_22_ZH.md) · [核心统计](../deliverables/cle_hfl_v012_next_20261221/V012_RESULTS.json) · [当前状态与归档](../RESEARCH_CURRENT_STATE.md) · [冻结协议](../experiments/tf_saci/v012_next_s1.json)。三臂及补推理已结束，不得重提。
 
 ### 三臂正式授权（历史）
 

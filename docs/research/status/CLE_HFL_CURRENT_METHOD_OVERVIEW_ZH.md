@@ -1,10 +1,12 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-21，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-22，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+
+[三臂正式评价](CLE_HFL_V012_NEXT_RESULTS_2026_12_22_ZH.md) 已完成。γ=0 强非劣性 UNRESOLVED，未触发严重损害，C0 Mixed −2.587 pp。DiD +.053746 [.051771, .055668] 支持绑定相关差异，不能单独归因。γ=.9 CCRD 对 JTT-5 的 Mixed +5.111 pp，达到冻结综合竞争力条件，DSA 未显示优效，C3 定向响应更高。 该比较仅限固定 Seed 1 的 Internal Dev，仍保留 HOLD_DEV_PROVENANCE。
 
 [12 月 21 日联合讨论与候选验证](CLE_HFL_V012_NEXT_PREP_2026_12_21_ZH.md)。P1 为 UNRESOLVED。校正增量 +.002397 跨零，1,152 张中原始排名提高、不变、下降各 363、381、408。共享随机数和冲突筛选限制解释，不能归因于图投影或断言自然语义消减。结束 fit 机制追查，不做 ΔS 或 RW-CCRD。类频均衡、自适应尺度和多尺度特征仅条件性保留。
 
-[γ=0 数值核验及联合评审稿](CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md)。本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。采用本场景 Gate0 phi_tex OOF 的同定义逐端 RMS。沿用原估计器与私有 PoE，禁止跨 γ 使用偏置。固定 Map2 评价时并列四臂绝对 DSA、G(0)、G(.9) 及逐次配对差中差，不单凭差中差归因。JTT-5 仅为独立强度敏感性对照。候选判据待审，禁止训练。见[修订机器协议](../../../experiments/tf_saci/v012_next_s1.json)。
+[γ=0 数值核验及联合评审稿](CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md)。本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。采用本场景 Gate0 phi_tex OOF 的同定义逐端 RMS。沿用原估计器与私有 PoE，禁止跨 γ 使用偏置。固定 Map2 评价时并列四臂绝对 DSA、G(0)、G(.9) 及逐次配对差中差，不单凭差中差归因。JTT-5 仅为独立强度敏感性对照。判据已冻结，本轮授权已用完。见[正式机器协议](../../../experiments/tf_saci/v012_next_s1.json)。
 
 **V0.12 主候选及固定对照为 M2，最终投稿算法未定，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
 

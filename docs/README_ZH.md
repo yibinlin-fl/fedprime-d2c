@@ -1,6 +1,8 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-22
+Updated: 2026-12-23
+
+[LS-CCRD M2-25(P) Seed 1 正式结果](research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) · [机器统计](../deliverables/ls_ccrd_p_s1_20261223/LS_CCRD_P_S1_RESULTS.json)。技术 PASS，科学 UNRESOLVED，保留 M2-20。
 
 ## 第三章 V0.12｜三臂技术 PASS，待联合科研评审
 

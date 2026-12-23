@@ -1,6 +1,10 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-22
+Updated: 2026-12-23
+
+## LS-CCRD M2-25(P) Seed 1｜执行结束，等待联合评审
+
+[正式报告](../research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md)。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 保留 M2-20，不追加训练。执行 59efeb1 的原进程推理及 CPU 统计完成，单次授权用尽。云端归档导出和期限待核。
 
 ## 第三章 V0.12｜三臂技术 PASS，待联合科研评审
 

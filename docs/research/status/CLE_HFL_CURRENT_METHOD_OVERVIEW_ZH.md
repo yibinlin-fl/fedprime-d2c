@@ -1,6 +1,8 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-22，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-23，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+
+[LS-CCRD M2-25(P) Seed 1](CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) 在相同 20 维 A2 目标 RMS 下，仅用 25 维跨端探针构造 P 包，沿用 M2 训练和推理。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 不自动替换 M2-20，单臂结果不能识别特征与跨端机制的交互。
 
 [三臂正式评价](CLE_HFL_V012_NEXT_RESULTS_2026_12_22_ZH.md) 已完成。γ=0 强非劣性 UNRESOLVED，未触发严重损害，C0 Mixed −2.587 pp。DiD +.053746 [.051771, .055668] 支持绑定相关差异，不能单独归因。γ=.9 CCRD 对 JTT-5 的 Mixed +5.111 pp，达到冻结综合竞争力条件，DSA 未显示优效，C3 定向响应更高。 该比较仅限固定 Seed 1 的 Internal Dev，仍保留 HOLD_DEV_PROVENANCE。
 

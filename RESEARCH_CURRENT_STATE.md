@@ -2,11 +2,11 @@
 
 更新于 2026-12-23，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
-### LS-CCRD P 单臂探索｜联合评审 GO，待作者在 OpenI 提交一次
+### LS-CCRD M2-25(P) Seed 1｜完成，待联合评审
 
-作者仅授权 `ls_ccrd_p_s1`（Map2，γ=.9，Seed 1，40 轮）。[正式协议](experiments/ls_ccrd_p_s1/formal.json) 继承全部候选阈值。20 维 M2 永久冻结，25 维仅用原 A2 目标的 P 包，复用已拟合分数。CPU 回放与合成检验通过，尚无本臂训练结果。每端及总体核对 A/B/C、共同交集和有效抽数，合法零分母记 NA，缺关键证据暂停。主比较为新臂减 M2-20，另查严格 M0 防线及与 JTT-5 的直接配对。
+[正式结果](docs/research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) · [冻结协议](experiments/ls_ccrd_p_s1/formal.json) · [核心统计](deliverables/ls_ccrd_p_s1_20261223/LS_CCRD_P_S1_RESULTS.json)。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 保留 M2-20 为主候选。
 
-[独立入口](scripts/openi_ls_ccrd_p_s1.py) 先回传 Recovery，再在原 PID 和 GPU 上仅推理 R40。授权锁独立提交。执行身份、启动卡与 returns 位于 `D:\ResearchProjects\FedPRIME-D2C\ls_ccrd_p_s1_20261223`。不自动重跑或补推理。保留 P1 UNRESOLVED、γ=0 安全性未决、HOLD_DEV_PROVENANCE 及所有历史裁决。
+chujiu 的 tf-saci-ls-ccrd-p-s1 已按 59efeb158181fe7a0f6ea4c54c98d19cc6bab610 完成唯一一次训练。执行入口 scripts/openi_ls_ccrd_p_s1.py，种子 1、Map2、γ=.9、40 轮。九项配对、原进程同 GPU 推理、124,000 张次及 2,000 次共享源图配对统计已通过。历史授权额度已用完，禁止依据旧锁重提。回传与抽样证据在 D:\ResearchProjects\FedPRIME-D2C\ls_ccrd_p_s1_20261223\analysis\formal_59efeb1。云端 Recovery 回执已核，私有导出副本及期限待核。保留 P1、γ=0 安全性未决、全部 STOP/HOLD 和 HOLD_DEV_PROVENANCE。
 
 ## 1. 研究目标与两章主线
 

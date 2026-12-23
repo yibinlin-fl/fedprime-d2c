@@ -1,6 +1,12 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-22，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-23，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+
+### LS-CCRD P 单臂探索｜联合评审 GO，待作者在 OpenI 提交一次
+
+作者仅授权 `ls_ccrd_p_s1`（Map2，γ=.9，Seed 1，40 轮）。[正式协议](experiments/ls_ccrd_p_s1/formal.json) 继承全部候选阈值。20 维 M2 永久冻结，25 维仅用原 A2 目标的 P 包，复用已拟合分数。CPU 回放与合成检验通过，尚无本臂训练结果。每端及总体核对 A/B/C、共同交集和有效抽数，合法零分母记 NA，缺关键证据暂停。主比较为新臂减 M2-20，另查严格 M0 防线及与 JTT-5 的直接配对。
+
+[独立入口](scripts/openi_ls_ccrd_p_s1.py) 先回传 Recovery，再在原 PID 和 GPU 上仅推理 R40。授权锁独立提交。执行身份、启动卡与 returns 位于 `D:\ResearchProjects\FedPRIME-D2C\ls_ccrd_p_s1_20261223`。不自动重跑或补推理。保留 P1 UNRESOLVED、γ=0 安全性未决、HOLD_DEV_PROVENANCE 及所有历史裁决。
 
 ## 1. 研究目标与两章主线
 

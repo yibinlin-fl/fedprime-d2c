@@ -1,0 +1,90 @@
+{
+  "status": "FROZEN",
+  "left": "ls_ccrd_p_s1",
+  "right": "m2",
+  "priority": [
+    "TECHNICAL_HOLD",
+    "STOP",
+    "REVIEW",
+    "UNRESOLVED"
+  ],
+  "sole_primary": "dsa",
+  "unit": "DSA raw; utility and transition contrasts in pp",
+  "interval": "shared source paired two-sided percentile .025/.975; 2000 draws",
+  "promotion": {
+    "dsa": [
+      "<=",
+      -0.01,
+      "U<",
+      0
+    ],
+    "net_pp": [
+      "<=",
+      -1,
+      "U<",
+      0
+    ],
+    "CHR_pct": [
+      "<=",
+      -0.8,
+      "U<",
+      0
+    ],
+    "common_CHR_pct": [
+      "<",
+      0
+    ],
+    "mixed": [
+      ">=",
+      -0.5,
+      "L>",
+      -1.5
+    ],
+    "clean": [
+      ">=",
+      -0.8,
+      "L>",
+      -2
+    ],
+    "corrupted": [
+      ">=",
+      -0.5,
+      "L>",
+      -1
+    ]
+  },
+  "stop": {
+    "utilities": [
+      "clean",
+      "mixed"
+    ],
+    "m0": {
+      "pooled_lt": -2,
+      "paired_U_lt": 0,
+      "client_U_lt": -5
+    },
+    "m2": {
+      "pooled_lt": -1,
+      "paired_U_lt": 0,
+      "client_U_lt": -3
+    },
+    "dsa_gt": -0.005,
+    "dsa_U_ge": 0,
+    "net_or_CHR_L_gt": 0
+  },
+  "warning": {
+    "client_delta_lt": -2,
+    "C3_DSA_gt": 0.005,
+    "C3_L_gt": 0,
+    "brightness_fraction_gt": 0.75
+  },
+  "missing": "Counts and valid_draws must be strict integers. Invalid/missing evidence or a defined decision statistic with fewer than 2000 valid draws => TECHNICAL_HOLD. Verified zero denominator => NA (null point, null interval, 0 valid draws), no promotion. An observed STOP still takes precedence over legitimate NA, otherwise UNRESOLVED. Warnings are separate.",
+  "context": "P1 UNRESOLVED, gamma0 UNRESOLVED, HOLD_DEV_PROVENANCE; keep all historical STOP/HOLD. No automatic training.",
+  "counts": {
+    "per_client_N": 126000,
+    "overall_N": 504000,
+    "condition": "0 <= C <= B <= A <= N",
+    "reference_A": "[left.A,right.A] pooled and checked against client counts",
+    "common": "same K on both sides; max(0,A1+A2-N) <= K <= min(A1,A2) per source, client, pooled"
+  }
+}

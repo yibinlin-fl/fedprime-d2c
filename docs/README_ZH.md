@@ -1,6 +1,8 @@
 # FedPRIME-D2C 文档总索引
 
-Updated: 2026-12-23
+Updated: 2026-12-24
+
+[2026-12-24｜CCRD（M2-20）主方法、资产矩阵与投稿预算](research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md) · [长期定位](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [当前状态](../RESEARCH_CURRENT_STATE.md)。当前阶段为跨种子、分区与竞争力验证规划，实验待审。
 
 [LS-CCRD M2-25(P) Seed 1 正式结果](research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) · [机器统计](../deliverables/ls_ccrd_p_s1_20261223/LS_CCRD_P_S1_RESULTS.json)。技术 PASS，科学 UNRESOLVED，保留 M2-20。
 

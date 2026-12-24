@@ -1,6 +1,8 @@
 # CLE-HFL 当前方法总纲
 
-更新于 2026-12-23，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+更新于 2026-12-24，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
+
+**2026-12-24 联合结论。** 论文主方法采用原版 20 维 CCRD，保持冻结估计器、PoE 及主模型推理不变。25(P) 仅是特征扩展，维持 UNRESOLVED。撤回 OM-CCRD，暂停 WPD-CCRD 和其他新方法，关闭双噪声 80 图诊断。同行分差的数值分解未识别训练因果，不能据此断言已达到理论上限。[三层比较与证据边界](CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)取代下文历史候选顺序，不改原裁决。
 
 [LS-CCRD M2-25(P) Seed 1](CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) 在相同 20 维 A2 目标 RMS 下，仅用 25 维跨端探针构造 P 包，沿用 M2 训练和推理。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 不自动替换 M2-20，单臂结果不能识别特征与跨端机制的交互。
 
@@ -10,7 +12,7 @@
 
 [γ=0 数值核验及联合评审稿](CLE_HFL_V012_G0_AUDIT_2026_12_21_ZH.md)。本轮授权的 20 次 γ=0 CPU 探针拟合已完成并关闭。四端缓存通过数值审计，15 条 CE 回退。C3 五折可靠节点数已据实更正。实际放大约 2.01–2.37 倍，C3 限幅 8.61%，仅提示风险。采用本场景 Gate0 phi_tex OOF 的同定义逐端 RMS。沿用原估计器与私有 PoE，禁止跨 γ 使用偏置。固定 Map2 评价时并列四臂绝对 DSA、G(0)、G(.9) 及逐次配对差中差，不单凭差中差归因。JTT-5 仅为独立强度敏感性对照。判据已冻结，本轮授权已用完。见[正式机器协议](../../../experiments/tf_saci/v012_next_s1.json)。
 
-**V0.12 主候选及固定对照为 M2，最终投稿算法未定，暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
+**V0.12 当前论文主方法及固定对照为 M2-20，论文称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。** 尚未完成重名核查。保留 M2 源码、训练标识和缓存名称。V0.11 沿用 PEW+BER，PEW+BER 和 A8 保留历史保底地位。保留 Phase 3A STOP、Phase 3B INCONCLUSIVE_HOLD 和全部原判定。
 
 统一采用[联合评价 V1.0](CLE_HFL_EVALUATION_V1_ZH.md)。同源定向概率响应 DSA 与绑定错类 Top-1 净增、A/N、B/A、CHR、DHS、非绑定错误转移、分类效用和尾部风险联合解释。低 DSA 单独不能说明完整因果依赖。参考正确集合随模型而变，另报共同正确覆盖。保留 HOLD_DEV_PROVENANCE。
 

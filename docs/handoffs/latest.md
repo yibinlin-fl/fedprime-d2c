@@ -1,8 +1,14 @@
 # FedPRIME-D2C Session Handoff
 
-Updated: 2026-12-23
+Updated: 2026-12-24
 
-## LS-CCRD M2-25(P) Seed 1｜执行结束，等待联合评审
+## 2026-12-24｜CCRD 主方法已定，等待投稿矩阵评审
+
+[资产、证据与预算](../research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)。以 CCRD（M2-20）为当前论文主方法。25(P) 仅作扩展，UNRESOLVED。撤回 OM，暂停 WPD 和新增方法设计，关闭 80 图追查。保留全部历史判定及 HOLD_DEV_PROVENANCE。
+
+Phase 2B S0 的 M1/M2 与 Phase 3A S1 的 M0/M1/M2 已严格配对。先审 S0 M0 保留 R20 → 同种子识错 → JTT-5 复验，原 M2 直接复用。不得套用 S1 掩码。尚无执行授权。以下较早条目的待办按历史时点理解。
+
+## LS-CCRD M2-25(P) Seed 1｜执行结果归档
 
 [正式报告](../research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md)。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 保留 M2-20，不追加训练。执行 59efeb1 的原进程推理及 CPU 统计完成，单次授权用尽。云端归档导出和期限待核。
 

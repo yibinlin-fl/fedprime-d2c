@@ -1,8 +1,14 @@
 # CLE-HFL 科研当前状态
 
-更新于 2026-12-23，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
+更新于 2026-12-24，分支 `exp/tf-saci`。此文件是作者、GPT、Gemini 与 Codex 的共同交接入口。每个阶段完成或异常中止后原位更新，以冻结协议、原始回执和 Git 版本为事实依据。
 
-### LS-CCRD M2-25(P) Seed 1｜完成，待联合评审
+### 2026-12-24｜联合决策与投稿证据盘点
+
+**确定 CCRD（M2-20）为当前论文主方法。** M2-25(P) 作为特征扩展保留 UNRESOLVED。撤回 OM-CCRD，暂停 WPD-CCRD，关闭双噪声 80 张 fit 追加诊断，暂停新增方法设计。只在有实质反证或新信息来源时重议，不宣称理论天花板。优先投稿质量，保留全部历史 STOP/HOLD、P1 与 γ=0 安全性未决及 HOLD_DEV_PROVENANCE。
+
+[资产矩阵、原始证据与投稿计划](docs/research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md) · [长期定位](docs/research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md)。五个 Recovery 的权重及九项轨迹核对一致。S0 M1/M2 与 S1 M0/M1/M2 均可复用，历史 M0 S0 仅探索。第二种子首选复用 S0 M2 云端预测，缺严格 M0 R20，需另审两段训练及独立掩码。后续依次审 γ0、第二分区及确认集资格。无新增实验授权。下列历史记录的阶段性建议按当时条件保留。
+
+### LS-CCRD M2-25(P) Seed 1｜执行结果归档
 
 [正式结果](docs/research/status/CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) · [冻结协议](experiments/ls_ccrd_p_s1/formal.json) · [核心统计](deliverables/ls_ccrd_p_s1_20261223/LS_CCRD_P_S1_RESULTS.json)。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 保留 M2-20 为主候选。
 

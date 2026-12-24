@@ -2,6 +2,14 @@
 
 2026-12-16 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。[B3 正式结果](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)因弱对照判为 INCONCLUSIVE_HOLD，RQ3 的独立归因未解决。联合评审决定关闭 B3 归因支线，不补种子，不追溯改判。
 
+## 2026-12-24 · 当前论文定位
+
+联合评审确定 CCRD（M2-20）为论文主方法。保留 M2-25(P) 特征扩展 UNRESOLVED，撤回 OM-CCRD，暂停 WPD-CCRD 与新增设计，双噪声 80 图追加机制诊断结束。实质性反证或新信息可触发重议。优先独立投稿质量，不用初稿日期倒推结论。下文早期候选建议仅保留决策沿革。
+
+论文分三层回答。第一层报告固定 P0 两种子相对 M1 的增量，保留 S0 尾部反例及 S1 相对 M0 的 C1 STOP。第二层优先复验 JTT-5 的效用与定向风险，分开报告 JTT-20 和 CVaR。第三层明确区分 RAHFL 同轮与近核心算量两种权衡。跨分区、γ0 安全性和独立确认均有证据缺口。保留全部 STOP/HOLD、P1 UNRESOLVED 及 HOLD_DEV_PROVENANCE。
+
+[投稿矩阵与分阶段预算](CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)。S0 M2 可直接用，M0 未定位 R20，建议先审识错前缀与 JTT-5 两段训练。若需要严格 ERM 终点和第二组差中差，首段须跑足 40 轮并保留 R20。全套增强计划按主张取舍，未授权执行。
+
 ## 2026-12-20 · V0.12 初稿定位与证据边界
 
 暂留题目 *When Corruption Becomes a Label: Diagnosing and Mitigating Class–Corruption Shortcuts in Model-Heterogeneous Federated Learning*。主要方法 M2 暂称 CCRD（Cross-Client Residual Debiasing，跨客户端残差去偏方法）。发表前仍需重名核查，代码、缓存和版本继续沿用 M2。保留 V0.11 正文。

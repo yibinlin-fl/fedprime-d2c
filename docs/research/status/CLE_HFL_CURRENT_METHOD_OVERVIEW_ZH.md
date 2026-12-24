@@ -2,7 +2,7 @@
 
 更新于 2026-12-24，适用于 `exp/tf-saci`。供作者、GPT、Gemini、Codex 共用。进度和权限以[科研当前状态](../../../RESEARCH_CURRENT_STATE.md)为准，复算以[Phase 3B 协议与 CPU 验收](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md)、机器合同和指纹为准。
 
-**2026-12-24 联合结论。** 论文主方法采用原版 20 维 CCRD，保持冻结估计器、PoE 及主模型推理不变。25(P) 仅是特征扩展，维持 UNRESOLVED。撤回 OM-CCRD，暂停 WPD-CCRD 和其他新方法，关闭双噪声 80 图诊断。同行分差的数值分解未识别训练因果，不能据此断言已达到理论上限。[三层比较与证据边界](CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)取代下文历史候选顺序，不改原裁决。
+**2026-12-24 投稿矩阵评审后。** CCRD 为论文核心框架，20 维继续作为当前主方法和稳定对照，25(P) 是重点升级候选，最终特征版本未定。保持冻结估计器、PoE 及主模型推理不变。S1 维持 UNRESOLVED。[S0 独立复验准备](CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md)采用原 25 维包、20 维 A2 目标和 T0 随机流，只做 CPU 准备。撤回 OM-CCRD，暂停 WPD-CCRD 和其他新方法，关闭双噪声 80 图诊断。同行分差的数值分解未识别训练因果，不能据此断言已达到理论上限。[三层比较与证据边界](CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)取代下文历史候选顺序，不改原裁决。
 
 [LS-CCRD M2-25(P) Seed 1](CLE_HFL_LS_CCRD_P_S1_RESULTS_2026_12_23_ZH.md) 在相同 20 维 A2 目标 RMS 下，仅用 25 维跨端探针构造 P 包，沿用 M2 训练和推理。技术 PASS，科学 UNRESOLVED，未触发 STOP。相对 M2-20，DSA −0.007320、绑定错类 Top-1 净增 −0.878 pp，均未达到预定改善幅度。CHR −1.251 pp、Corrupted +1.460 pp，C2 Clean/Mixed 预警，WCCA −5.250 pp。 不自动替换 M2-20，单臂结果不能识别特征与跨端机制的交互。
 

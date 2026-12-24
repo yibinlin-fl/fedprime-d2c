@@ -2,11 +2,11 @@
 
 Updated: 2026-12-24
 
-## 2026-12-24｜CCRD 主方法已定，等待投稿矩阵评审
+## 2026-12-24｜M2-25(P) Seed 0 已准备，等待作者与 GPT 评审
 
-[资产、证据与预算](../research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)。以 CCRD（M2-20）为当前论文主方法。25(P) 仅作扩展，UNRESOLVED。撤回 OM，暂停 WPD 和新增方法设计，关闭 80 图追查。保留全部历史判定及 HOLD_DEV_PROVENANCE。
+[准备报告与草卡](../research/status/CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md) · [投稿矩阵](../research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md)。CCRD 为论文核心框架，M2-20 保持当前主方法与稳定对照，M2-25(P) 是重点升级候选，最终特征版本未定。S1 仍为 UNRESOLVED，保留全部历史 STOP/HOLD、P1 与 γ0 安全性未决、HOLD_DEV_PROVENANCE。暂停新估计器、损失及 80 图追加诊断。
 
-Phase 2B S0 的 M1/M2 与 Phase 3A S1 的 M0/M1/M2 已严格配对。先审 S0 M0 保留 R20 → 同种子识错 → JTT-5 复验，原 M2 直接复用。不得套用 S1 掩码。尚无执行授权。以下较早条目的待办按历史时点理解。
+P1 先审 25(P) S0。P2 为 S0 M0 完整 40 轮保留 R20 后做 JTT-5，P3 为无绑定及第二分区，P4 为通过独立性审查后单独授权的最终确认。 T0 七项 CPU 回放匹配，加载后张量及公共批次待云端实证。三包复用，不挂 S1 初始化。候选未冻结，GPU 锁关闭，未推送。以下旧待办按历史时点理解。
 
 ## LS-CCRD M2-25(P) Seed 1｜执行结果归档
 

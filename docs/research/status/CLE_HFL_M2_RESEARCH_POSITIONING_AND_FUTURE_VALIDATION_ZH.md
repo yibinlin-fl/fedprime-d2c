@@ -2,7 +2,13 @@
 
 2026-12-16 · 第三章长期研究备忘录。版本和权限见[当前状态](../../../RESEARCH_CURRENT_STATE.md)，数学实现见[方法总纲](CLE_HFL_CURRENT_METHOD_OVERVIEW_ZH.md)，启动前决策见[联合终审](CLE_HFL_CROSS_CLIENT_PHASE3B_PROTOCOL_ACCEPTANCE_ZH.md#joint-go)。本文把历史证据、解释及待批准的研究计划分开。[B3 正式结果](CLE_HFL_CROSS_CLIENT_PHASE3B_RESULTS_ZH.md)因弱对照判为 INCONCLUSIVE_HOLD，RQ3 的独立归因未解决。联合评审决定关闭 B3 归因支线，不补种子，不追溯改判。
 
-## 2026-12-24 · 当前论文定位
+## 2026-12-24 · 投稿矩阵评审补充
+
+CCRD 为论文核心框架，M2-20 保持当前主方法与稳定对照，M2-25(P) 是重点升级候选，最终特征版本未定。S1 仍为 UNRESOLVED，保留全部历史 STOP/HOLD、P1 与 γ0 安全性未决、HOLD_DEV_PROVENANCE。暂停新估计器、损失及 80 图追加诊断。
+
+[第二训练种子复验准备](CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md)。P1 先审 25(P) S0。P2 为 S0 M0 完整 40 轮保留 R20 后做 JTT-5，P3 为无绑定及第二分区，P4 为通过独立性审查后单独授权的最终确认。 两个种子均须报告，不择优。若 25(P) 晋级，须独立补足 γ0 安全性和新分区证据。原矩阵的可选 25(P) 行升为准备优先项，其他预算保留，不代表已授权。
+
+## 2026-12-24 · 投稿矩阵评审前定位
 
 联合评审确定 CCRD（M2-20）为论文主方法。保留 M2-25(P) 特征扩展 UNRESOLVED，撤回 OM-CCRD，暂停 WPD-CCRD 与新增设计，双噪声 80 图追加机制诊断结束。实质性反证或新信息可触发重议。优先独立投稿质量，不用初稿日期倒推结论。下文早期候选建议仅保留决策沿革。
 

@@ -6,7 +6,7 @@
 
 CCRD 为论文核心框架，M2-20 保持当前主方法与稳定对照，M2-25(P) 是重点升级候选，最终特征版本未定。S1 仍为 UNRESOLVED，保留全部历史 STOP/HOLD、P1 与 γ0 安全性未决、HOLD_DEV_PROVENANCE。暂停新估计器、损失及 80 图追加诊断。
 
-[独立 S0 准备与候选判据](docs/research/status/CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md)。P1 先审 25(P) S0。P2 为 S0 M0 完整 40 轮保留 R20 后做 JTT-5，P3 为无绑定及第二分区，P4 为通过独立性审查后单独授权的最终确认。 本轮仅本地准备，CPU_PREP_PASS。25 维偏置原包在同一 P0、γ=.9、同折及支持下复用，三份输入。T0 九项仍须正式同一性核验。S0 历史 M0 不能替代严格参照。机器协议为候选，授权锁关闭，无云端任务。
+[独立 S0 准备与候选判据](docs/research/status/CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md)。P1 先审 25(P) S0。P2 为 S0 M0 完整 40 轮保留 R20 后做 JTT-5，P3 为无绑定及第二分区，P4 为通过独立性审查后单独授权的最终确认。 本轮仅本地准备，CPU_PREP_PASS。25 维偏置原包在同一 P0、γ=.9、同折及支持下复用，三份输入。T0 九项仍须正式同一性核验。S0 历史 M0 不能替代严格参照。准备阶段结束。作者及 GPT 已通过评审，冻结提交 `945ec4cdae2b34c2c49c5563deb58096ac77c7ad`。[正式协议](experiments/ls_ccrd_p_s0/formal.json) LF SHA-256 `1e4cc7dedf44c92b55432f913406047ca511b2dc2274a058c323e3eb5e26cbcf`。仅授权作者手动提交一次 ls_ccrd_p_s0，预算上限 6 小时、36 积分，不自动重试。严格对照为 S0 M2-20，RAHFL 仅描述。任何关键身份、配对或算量验收不一致均 TECHNICAL_HOLD。执行版本和锁指纹见 D 盘 ls_ccrd_p_s0_20261224/OPENI_FORMAL_ZH.md。未代提交任务，不自动晋级。
 
 ### 2026-12-24｜联合决策与投稿证据盘点（顺序以上方为准）
 

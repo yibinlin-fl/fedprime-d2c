@@ -2,7 +2,7 @@
 
 Updated: 2026-12-24
 
-[当前 P1 · M2-25(P) S0 独立复验准备、CPU 验收和 OpenI 草卡](research/status/CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md) · [机器候选](../experiments/ls_ccrd_p_s0/candidate.json)。未冻结、未授权，以下矩阵保留原预算，顺序以本次评审补充为准。
+[当前 P1 · M2-25(P) S0 独立复验准备、CPU 验收和 OpenI 草卡](research/status/CLE_HFL_LS_CCRD_P_S0_PREP_2026_12_24_ZH.md) · [正式协议](../experiments/ls_ccrd_p_s0/formal.json) · [S0 单次授权](../experiments/ls_ccrd_p_s0/source_lock.json)。草卡仅保留准备记录，以下矩阵保留原预算，顺序以本次评审补充为准。
 
 [2026-12-24｜CCRD（M2-20）主方法、资产矩阵与投稿预算](research/status/CLE_HFL_SUBMISSION_ASSETS_2026_12_24_ZH.md) · [长期定位](research/status/CLE_HFL_M2_RESEARCH_POSITIONING_AND_FUTURE_VALIDATION_ZH.md) · [当前状态](../RESEARCH_CURRENT_STATE.md)。当前阶段为跨种子、分区与竞争力验证规划，实验待审。
 

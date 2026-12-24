@@ -1,7 +1,7 @@
 {
   "arm": "ls_ccrd_p_s0",
-  "launch_authorized": false,
-  "authorized_runs": 0,
+  "launch_authorized": true,
+  "authorized_runs": 1,
   "retry": false,
   "files": {
     "docs/research/status/CLE_HFL_EVALUATION_V1_ZH.md": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",

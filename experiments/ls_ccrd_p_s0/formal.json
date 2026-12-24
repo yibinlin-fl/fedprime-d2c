@@ -1,0 +1,457 @@
+{
+  "scenario": "Moderate CLE-v2 Map2",
+  "schedule": {
+    "pretrain_epochs": 0,
+    "rounds": 40,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "test_batch_size": 512,
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "max_grad_norm": 5.0,
+    "skip_nonfinite": false,
+    "local_log_interval": 50,
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "max_local_batches": 64,
+    "max_test_batches": null
+  },
+  "resources": {
+    "image": "ubuntu22.04-cuda11.8.0-py310-torch2.1.0-tf2.14.0",
+    "expected_torch": "2.1.0+cu118",
+    "expected_torchvision": "0.16.0+cu118",
+    "gpu_hours_limit": 6,
+    "training_cutoff_s": 18600,
+    "task_guard_s": 21000,
+    "failure_guard_s": 21540
+  },
+  "environment_except_uuid": {
+    "gpu_name": "Tesla V100S-PCIE-32GB",
+    "gpu_memory": 34072559616,
+    "compute_capability": [
+      7,
+      0
+    ],
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "python": "3.10.13",
+    "os": "22.04",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "pillow": "10.1.0",
+    "nvidia_driver": "570.124.06",
+    "python_packages_sha256": "aca50a5f59707843128e6b292bd7025e80f23ec149b39b6e6cf7a3cec589192b"
+  },
+  "method": {
+    "name": "ssa_poe_cached",
+    "strength": 0.5,
+    "poe_weight": 1
+  },
+  "cost": {
+    "shapes": [
+      {
+        "backbone": 253427712,
+        "full": 256054272,
+        "backbone_grad": 505085952,
+        "logits_grad": 505096192,
+        "width": 512
+      },
+      {
+        "backbone": 328925184,
+        "full": 331551744,
+        "backbone_grad": 656080896,
+        "logits_grad": 656091136,
+        "width": 512
+      },
+      {
+        "backbone": 39606080,
+        "full": 42530432,
+        "backbone_grad": 79138432,
+        "logits_grad": 79154432,
+        "width": 800
+      },
+      {
+        "backbone": 91142144,
+        "full": 94562816,
+        "backbone_grad": 181399552,
+        "logits_grad": 181425152,
+        "width": 1280
+      }
+    ],
+    "audit": [
+      1499,
+      1500,
+      1504,
+      1502
+    ],
+    "ledger_sha256": "35c03250c6dab67d05e7c71d0ba109950da9a67467b90358933b06e05119fbb8",
+    "unit": "core FLOP, 2 per MAC"
+  },
+  "cost_note": "Observed public steps; include offline feature, OOF, graph, A2, cap, serialization, I/O and payload separately. Same-round historical RAHFL is descriptive.",
+  "fit": {
+    "0": {
+      "rows": 8501,
+      "identity": "9b8f93f41775d262518285e0953dcc85076c4de8089d886308180226cc795900",
+      "fold": "51d4b805a698ce5f2658ff50c4141bbb1b99488add3598caa5d77337de264415",
+      "target": 0.9357944673761011
+    },
+    "1": {
+      "rows": 8500,
+      "identity": "d446e6230deb5d6af0a9d37771edd35fac3fd5b8b724f3097d5761daf420239b",
+      "fold": "40d000026446d2fe270c026693ed2340f88378db60e1c48454ade8ac6468cbc3",
+      "target": 0.9059964091171802
+    },
+    "2": {
+      "rows": 8496,
+      "identity": "5fd31bf4441ffe24cd25205073e133f0bb0a210137366987a5f6a53b900ccd39",
+      "fold": "d0984e68823370c59dec33c8f24d39b00d382a197099de5e96b54a80b47bc4e2",
+      "target": 1.149502972741574
+    },
+    "3": {
+      "rows": 8498,
+      "identity": "fef975fd518e9b52195788629208f07ee0178115d5e1531d39e6c39bbe6d3672",
+      "fold": "834b3f0f19559e1608f0597b63e1bdf623e808191278d275563750b769315330",
+      "target": 1.1255796181337063
+    }
+  },
+  "bias": {
+    "definition": {
+      "arm": "ls_ccrd_p_s1",
+      "anchor": "gamma09_A2_20_P",
+      "features": "phi_full",
+      "dimension": 25,
+      "projection": "M2",
+      "cap": 3,
+      "denominator": "all_fit_x_10",
+      "precision": "float64",
+      "post": "53680a418e896b7dde5495bfa7e1fac36fbb5898201a4b9bcaec429ccd48c505",
+      "implementation": "e90fe9db494b2ee7be282fb866b3eacea1439f838551b1d495b64c073368f90d"
+    },
+    "contract_sha256": "449ae581609508d48b25b0917864e9d074a4be75762655de2b144fae837f493b",
+    "input_sha256": "fd81bb396781a3f4a1e17cb2f62e97bed27b1613efb54ec22fad0e9dd0b1bbcb",
+    "clients": {
+      "0": "e3d75c983d7066646791e2ab8bf14d2396610eb39f49741f317f69272374acdf",
+      "1": "8bb03798fb241bcbd62f9425ecb99c59623dcb0fc0dcd6a22b7ab354283831e1",
+      "2": "28dc0e9a7efc4b6881594a39e9adef6f25147e7c7f60a7ee72d525305e6dfc9c",
+      "3": "2c87316dd33ab59e18d891c845d464b72eaabb9620d895a8edbb0eb678abab6a"
+    },
+    "file": "cle_ls_ccrd_p_s1_bias.tar.gz",
+    "sha256": "60cd0aad448b01cccf3779ff73c864d69c2292672ee87fd0823c8e8377653f95",
+    "bytes": 2458574
+  },
+  "expected_compute": {
+    "backbone_forwards": {
+      "public": 1280,
+      "routing": 960,
+      "private": 10240,
+      "other": 0
+    },
+    "private_exposure_by_client": [
+      163840,
+      163840,
+      163840,
+      163840
+    ],
+    "private_backwards_by_client": [
+      2560,
+      2560,
+      2560,
+      2560
+    ],
+    "backward_evidence": "Completed a checked loss/backward receipt for every client and round"
+  },
+  "evaluation_v1": "cd88471740e65cffdcc6bc0cda798f4f05186145be7a1e3ffd6322f601b9e40f",
+  "delivery": {
+    "recovery_first": true,
+    "same_pid_uuid": true,
+    "retry": false,
+    "training_cutoff": 18600,
+    "recovery_cutoff": 19800,
+    "final_guard": 21000,
+    "hold_guard": 21540
+  },
+  "status": "FROZEN",
+  "arm": "ls_ccrd_p_s0",
+  "base": "6572fef24b7ea34bb18fa135b52515ce6e4907c8",
+  "training": {
+    "partition_seed": 0,
+    "training_seed": 0,
+    "binding_seed": 2,
+    "gamma": 0.9,
+    "alpha": 1,
+    "rho": 0.5,
+    "rounds": 40,
+    "clients": 4,
+    "architectures": [
+      "ResNet10",
+      "ResNet12",
+      "ShuffleNet",
+      "Mobilenetv2"
+    ],
+    "pretrain_epochs": 0,
+    "local_epochs": 1,
+    "private_batch_size": 64,
+    "private_batches_per_client_round": 64,
+    "public_dataset": "CIFAR-100",
+    "public_members": 5000,
+    "public_membership_seed": 0,
+    "public_membership_sha256": "f714aa338b22ebc63b653c3b2c422581518ab1bdd5339c9fe6eadff0ce1b57ed",
+    "public_batch_size": 128,
+    "public_batches_per_round": 4,
+    "audit_batch_size": 256,
+    "communication": "asymhfl_val",
+    "fit_loader_seed": 20260909,
+    "paired_local_rng": "round_client_epoch_reset_v1",
+    "optimizer": {
+      "name": "adam",
+      "lr": 0.001,
+      "weight_decay": 0
+    },
+    "max_grad_norm": 5,
+    "checkpoint_rounds": [
+      20,
+      30,
+      40
+    ],
+    "train_manifest_sha256": "f3661a5f339158ed8a575471be56ef1e4b5e1e07cf50ca409d2fa79ff2321ae1",
+    "input_archive_sha256": "226946dd70d5c0d71a6d1a135fe3b8c0267cab8e4775b2e77f6e80313b905351",
+    "initialization": "initial_states in Gate1; no separate package"
+  },
+  "evaluation": {
+    "provenance": "HOLD_DEV_PROVENANCE",
+    "batch": 64,
+    "deterministic": true,
+    "tf32": false,
+    "fp32": true,
+    "model_views": [
+      1000,
+      15000,
+      15000
+    ],
+    "total": 124000,
+    "dev_sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec",
+    "bootstrap": {
+      "unit": "shared source image",
+      "draws": 2000,
+      "seed": 20261201
+    },
+    "interval": [
+      0.025,
+      0.975
+    ],
+    "source_ids": "a9bcf1818d541a03001bc18bcc3ff96ac33a89ab8e1ee937646162be9bc4cc6e",
+    "row_order": {
+      "clean": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0",
+      "corrupted": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069",
+      "grid": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+    },
+    "primary": "dsa",
+    "history_round": 40,
+    "metrics": [
+      "dsa",
+      "clean",
+      "corrupted",
+      "mixed",
+      "operator_grid",
+      "wcca",
+      "cfg"
+    ],
+    "matrix_hash_u16_le": "9c3745b6885c526e08473ce618f4d500519bde60f88d5b979ce72bbe8e049904",
+    "primary_vector": {
+      "endpoint": "dsa",
+      "support": [
+        "net_pp",
+        "CHR_pct",
+        "common_CHR_pct",
+        "mixed",
+        "clean",
+        "corrupted"
+      ]
+    },
+    "supplementary": [
+      "operator_grid",
+      "wcca",
+      "cfg",
+      "A",
+      "B",
+      "C",
+      "B/A",
+      "CHR",
+      "DHS",
+      "(B-C)/A",
+      "A/N",
+      "confidence",
+      "entropy_nat",
+      "positive_pct",
+      "median",
+      "p95",
+      "common_correct",
+      "per_client"
+    ],
+    "paired": "percentile only; rates from draw counts; DSA raw; utility and rates in pp; fixed weights",
+    "primary_comparison": [
+      "ls_ccrd_p_s0",
+      "m2"
+    ],
+    "secondary_descriptive_only": [
+      "ls_ccrd_p_s0",
+      "cle_v2_moderate_rahfl_fidelity_trainseed0"
+    ],
+    "history_run_sha256": "6be69d0e4f3fd58431cca277bfc2e2c2f0586f0d44397fa305497bdb6e6c96ef",
+    "history_outputs": {
+      "cle_v2_moderate_rahfl_fidelity_trainseed0": {
+        "client_0.npz": "6977a80f26d3591d1a5063c6fe153fce3be5b871aa26dbdd2ff9d49c2459861e",
+        "client_1.npz": "412323ce88bc858594306a4f42cd237af8514e72c5739b8b077c3e91dfbb310c",
+        "client_2.npz": "30bc4559b3e417a4b75f5e51c9d52d2817ec76d798c42d74af730ba839b15d94",
+        "client_3.npz": "384982ed62b46d33cec36fa6f8f2c9be036bb45c5919018d87863ba3c3ebe482"
+      },
+      "m2": {
+        "client_0.npz": "04486784db4d68f6ddfa05dace402808c9f52194543f23d154e912d0e2193bc8",
+        "client_1.npz": "a98274873b96b32624d5fe8ad5a2680702cde34eb778c03e5770692b4470b68f",
+        "client_2.npz": "4bc962f842b2d99059b67e4034b9cfde72035a2b92e3df15de339b4d4d0dd8d3",
+        "client_3.npz": "4d905d7c4bbbce2760cb38eb6b2e67ebe3ca7c47d40c6f7a980ec6f8ee33b058"
+      }
+    },
+    "history_endpoints": {
+      "cle_v2_moderate_rahfl_fidelity_trainseed0": {
+        "client_0.pt": "1b677ddfdb9a7da06d1728ac5175f85582b131d81c00505244812f385823f0cd",
+        "client_1.pt": "5c16c5a7409d544e64d576104c67c9cb6decc7c59d92c0ef5e6223f6cd3cd97e",
+        "client_2.pt": "3d03f657e2ece28d7dda6a70413bd70555507edff62e38a2b4a5d629256920bf",
+        "client_3.pt": "00e2cd527605b6d7f5e99e26101fbf3411cbe79559235eaa29322883b295aa3a"
+      },
+      "m2": {
+        "client_0.pt": "aaa30b2b8cd4be76e7ab6d99da4c5ca1aa637c5dc1a4d9cd37df48af07c47fff",
+        "client_1.pt": "eeac07650b0bb8750a7631ca333ade4b5818703fa2fdbdb908da244a9c97a554",
+        "client_2.pt": "5c12337c00cb2b74489faae8965506da0d64b703ecb414c39d6a457e1bf8c3fc",
+        "client_3.pt": "4bfafc27e3b45605b1f4b6da64deb8d048f4c2a399deec8aaf8b144dfc029fb7"
+      }
+    },
+    "draws_file_sha256": "3ba626f099a77d1e4c2c28b56845666631c9f7c624b3b35e1c62b848230176bd",
+    "phase2b_draws_sha256": "4f24a562b5c0ac4b0155462c892bf7ec56f325b460c236b02eb58bc89975aa36",
+    "risks": [
+      "all 40 directional cells",
+      "C2 gaussian_noise -> 9",
+      "C3 gaussian_noise -> 4",
+      "C3 shot_noise -> 2",
+      "horse x shot_noise and horse x gaussian_noise: fixed counts plus paired transitions",
+      "per-client utility, DSA, net, CHR, DHS; worst class x operator reselected within draw"
+    ]
+  },
+  "rules": {
+    "status": "FROZEN",
+    "sole_primary": "dsa",
+    "direction_only": "delta DSA < 0; report upper < 0 separately and net/CHR signs; never promote on sign alone",
+    "priority": [
+      "TECHNICAL_HOLD",
+      "STOP",
+      "REVIEW",
+      "UNRESOLVED"
+    ],
+    "effect_and_utility": {
+      "dsa": [
+        "<=",
+        -0.01,
+        "U<",
+        0
+      ],
+      "net_pp": [
+        "<=",
+        -1,
+        "U<",
+        0
+      ],
+      "CHR_pct": [
+        "<=",
+        -0.8,
+        "U<",
+        0
+      ],
+      "common_CHR_pct": [
+        "<",
+        0
+      ],
+      "mixed": [
+        ">=",
+        -0.5,
+        "L>",
+        -1.5
+      ],
+      "clean": [
+        ">=",
+        -0.8,
+        "L>",
+        -2
+      ],
+      "corrupted": [
+        ">=",
+        -0.5,
+        "L>",
+        -1
+      ]
+    },
+    "stop": {
+      "utilities": [
+        "clean",
+        "mixed"
+      ],
+      "m2": {
+        "pooled_lt": -1,
+        "paired_U_lt": 0,
+        "client_U_lt": -3
+      },
+      "dsa_gt": -0.005,
+      "dsa_U_ge": 0,
+      "net_or_CHR_L_gt": 0
+    },
+    "warning": {
+      "client_delta_lt": -2,
+      "C3_DSA_gt": 0.005,
+      "C3_L_gt": 0,
+      "brightness_fraction_gt": 0.75
+    },
+    "missing": "Counts and valid_draws must be strict integers. Invalid/missing evidence or a defined decision statistic with fewer than 2000 valid draws => TECHNICAL_HOLD. Verified zero denominator => NA (null point, null interval, 0 valid draws), no promotion. An observed STOP still takes precedence over legitimate NA, otherwise UNRESOLVED. Warnings are separate.",
+    "counts": {
+      "per_client_N": 126000,
+      "overall_N": 504000,
+      "condition": "0 <= C <= B <= A <= N",
+      "reference_A": "[left.A,right.A] pooled and checked against client counts",
+      "common": "same K on both sides; max(0,A1+A2-N) <= K <= min(A1,A2) per source, client, pooled"
+    },
+    "tail": "flag WCCA decrease or CFG increase, fixed horse x shot decline or named noise DSA increase; report paired CI and exact counts, no automatic promotion",
+    "reference": "S0 M0 exploratory only; no M0 guard or full Seed 1 gate equivalence",
+    "across_seeds": "report S0 and S1 separately including unfavorable results; no pooling for selection; REVIEW is not promotion. Preserve Seed 1 UNRESOLVED. Separate gamma0 and partition evidence required.",
+    "cross_seed_reporting": "List both per-seed estimates and paired intervals, concordance in DSA, net and CHR separately. No post hoc selection. No S1 reclassification.",
+    "tail_reporting": "Report WCCA/CFG and fixed slice denominators. Any warning requires manual review; none is an automatic selection rule.",
+    "safety": "Independent gamma0 M0 and 25(P) with same-scenario 20D A2 and new partition checks required if promoted."
+  },
+  "pairing": {
+    "LOADED_INITIALIZATION.json": "6ba6efa55322e0886990e7bac772646f5c7987ef675c83dacfe2870a2585fd26",
+    "local_batch_trace.jsonl": "5aeb50e9d1bbfc3f7f6c3081218f16aa10140148579ef4d0fc420cae19a53db7",
+    "exposure_trace.jsonl": "08f86564dd521f3f8a5ce3302a0f4def5e0d288d44bfdbbc0f08408bcbe9119b",
+    "public_trace.jsonl": "03ee0de6ac75a27b3f53d2e3c740b784cb7c35342b6b99958d2a08f270b04a62",
+    "phase2a_private_backward.jsonl": "07ac00fe7784a1efa76a46e1b12cd500c35f5ab4eecccc5d36e0190b20d60bc8",
+    "audit_trace_c0.jsonl": "55d192b020583c0176f8686684baa640c1ddbcb6cf5af38ba806038574778b90",
+    "audit_trace_c1.jsonl": "7842ce8ca7a0bd03fc9ddc9a1602b71d063bdc9062462fc906238ee0d924e563",
+    "audit_trace_c2.jsonl": "f5b910263576550dc503d9ad5ba8c28936eacec272a86c8b96500964d6448004",
+    "audit_trace_c3.jsonl": "0c3428d9410945f18bb234c186d7a15bf7324f03eec826e34ab2e16db17032dd"
+  },
+  "initial_tensors": {
+    "0": "b786ac4f904ed222ebfcec14cf5c2cb4b1be5410598cd851ad429c4cfef4403b",
+    "1": "7aa2a80ceed71debba331523eab9ec0d1299c5893dbcbc3006dadf37ae517262",
+    "2": "b3d2720df76247df27f243307fbc406b07c737f67e92e034a0ceada5fe97e5ed",
+    "3": "460640b3733dbd70af830f463cc1045d0281ebe03635cc2e972c5b460daf7676"
+  },
+  "phase2b_acceptance": "681ef4d689b8cc5231ba2976a3762c3be76ef5364a8aa5ad235a29ba0f60cc30",
+  "s1_lf": "a2d1ec3a112e076ee4fb56aa85634f277c5dc715efae04df22319922f124ebcc",
+  "historical_m2": "17c571e875d0a151373e12fec853c16629bf5f1d54710b205511c6290bad3cdb",
+  "bias_origin_arm": "ls_ccrd_p_s1",
+  "authorization": "One author-submitted ls_ccrd_p_s0 run only, subject to the separate source lock. No retry.",
+  "reviewed_candidate_lf": "5411102c2d97aa511fc6912499dedc56e4d2c1445bab719f2d70198adeecb043",
+  "reviewed_commit": "77f768bbfb9e5d1fe482705d7d6c776edb8aba07"
+}

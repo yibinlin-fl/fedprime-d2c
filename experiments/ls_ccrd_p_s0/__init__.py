@@ -6,11 +6,19 @@ HERE = Path(__file__).resolve().parent
 ARM = 'ls_ccrd_p_s0'
 PREFIX = 'cle_' + ARM
 LOCK = HERE / 'source_lock.json'
-SPEC = HERE / 'candidate.json'
+CANDIDATE = HERE / 'candidate.json'
+SPEC = HERE / 'formal.json'
 
 
 def contract():
     p = read(SPEC)
+    reviewed = read(CANDIDATE)
+    require(lf(CANDIDATE) == p['reviewed_candidate_lf'], 'reviewed S0 candidate')
+    reviewed['status'] = 'FROZEN'
+    reviewed['rules']['status'] = 'FROZEN'
+    require({k: v for k, v in reviewed.items() if k != 'authorization'} ==
+            {k: v for k, v in p.items() if k not in
+             ('authorization', 'reviewed_candidate_lf', 'reviewed_commit')}, 'reviewed contract drift')
     frozen = read(T/'cross_client_phase2b_protocol.json')['frozen']
     conf = p['training']
     old = ROOT/'experiments/ls_ccrd_p_s1/formal.json'

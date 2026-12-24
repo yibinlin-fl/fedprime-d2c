@@ -57,8 +57,9 @@
     "experiments/tf_saci/cross_client_phase2b_protocol.json": "e2f3b6c0a4c0cbdf9ac73568f824fb0c6f25805c5ab6915f42192da75d62faea",
     "scripts/openi_ls_ccrd_p_s0.py": "647641bd40ca072d1f09897b90f2bcbf1c13b2cc8cc7411b934398aae86b7188",
     "experiments/ls_ccrd_p_s0/candidate.json": "5411102c2d97aa511fc6912499dedc56e4d2c1445bab719f2d70198adeecb043",
-    "experiments/ls_ccrd_p_s0/__init__.py": "6326bb03743e4015e056211d1db5060c614e1d0ac44fa2d6e9009af89117961b",
+    "experiments/ls_ccrd_p_s0/__init__.py": "459c638355c4fff46a4fbabb40935a0f6c8987aa0a6fa3b4490683398215506f",
     "experiments/ls_ccrd_p_s0/checks.py": "6ad8bce6690b597bd8b17aa1df24509c7efda8764ee3be7232e944b7d35f1d78",
-    "experiments/ls_ccrd_p_s0/train.py": "3448bb4c74c27204860284ef63f8cd80426769e1d18df578316eca8be773c7b9"
+    "experiments/ls_ccrd_p_s0/train.py": "3448bb4c74c27204860284ef63f8cd80426769e1d18df578316eca8be773c7b9",
+    "experiments/ls_ccrd_p_s0/formal.json": "1e4cc7dedf44c92b55432f913406047ca511b2dc2274a058c323e3eb5e26cbcf"
   }
 }

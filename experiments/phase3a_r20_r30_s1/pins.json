@@ -1,0 +1,195 @@
+{
+  "scenario": "cle_hfl_v2_moderate_alpha10_rho05_map2_seed0_split0_gamma09",
+  "training_seed": 1,
+  "partition_seed": 0,
+  "binding_seed": 2,
+  "rounds": [
+    20,
+    30
+  ],
+  "arms": [
+    "m0",
+    "m2"
+  ],
+  "r40_code_sha256": "b388a6836c1ab45fef28330b07d82777ed169c008e470a557f81bdaba60ca566",
+  "acceptance_sha256": "1393bac8436e3daf8738bd0456d3cb32099f885277f04e9f709ca263d5571652",
+  "environment_sha256": "fb2206eb5d755d65d4194c3e96a092a63790fd8bb0c67a1684c7e33f329a98e3",
+  "alignment": {
+    "clean": {
+      "count": 1000,
+      "row_to_source_cell_sha256": "702746827e553786bb026ac120cb58745fef3d3f554c33891809001cc37639f0"
+    },
+    "corrupted": {
+      "count": 15000,
+      "row_to_source_cell_sha256": "b74ddcbda2d8c479e64709cbd3200e19057f6187ca13fb7b81c1f15e15b0f069"
+    },
+    "grid": {
+      "count": 15000,
+      "row_to_source_cell_sha256": "a3cc965c1eef08b6495a3fde2d483e45558ff95d9c94ab13f100dbf7ba3438f6"
+    }
+  },
+  "dev": {
+    "file": "phase3a_internal_dev.tar.gz",
+    "bytes": 80937382,
+    "sha256": "f7c5f47c00c53c9a0347fe2a31edf91eaa8641e2c4d32a92b3cfc9731c64aebb",
+    "manifest_sha256": "2e96b59bef4c85e3226a4bd9c8700e908ee3b95487c9312ea9c578d7c1c0b0ec"
+  },
+  "archives": {
+    "m0": {
+      "file": "tf_saci_phase3a_m0_s1_recovery_outputs.tar.gz",
+      "bytes": 272419477,
+      "sha256": "20001f393139c0af031d254cb942707572edad83eea3ba0d6f226adafdebf251"
+    },
+    "m2": {
+      "file": "tf_saci_phase3a_m2_s1_recovery_outputs.tar.gz",
+      "bytes": 272406173,
+      "sha256": "c54233e13db0df8c657d6ecdff81a21cc441191554b28b1134ff1aa07af07f5f"
+    }
+  },
+  "rows": [
+    {
+      "arm": "m0",
+      "round": 20,
+      "client": 0,
+      "architecture": "ResNet10",
+      "member": "outputs/m0/checkpoints/round_020/client_0.pt",
+      "sha256": "6701fa142a92f7dfbacd4553b850685f1e8914dbed791573cc88b6531a2c359b",
+      "output": "r20/m0/client_0.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 20,
+      "client": 1,
+      "architecture": "ResNet12",
+      "member": "outputs/m0/checkpoints/round_020/client_1.pt",
+      "sha256": "2475f66426c27799a9ea67df5e52ddb5be4f421894057435f98f48e407fad667",
+      "output": "r20/m0/client_1.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 20,
+      "client": 2,
+      "architecture": "ShuffleNet",
+      "member": "outputs/m0/checkpoints/round_020/client_2.pt",
+      "sha256": "c24511335480cd7040a72097c5c987e2d9f5611440d2b9e339330cd2667ac0eb",
+      "output": "r20/m0/client_2.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 20,
+      "client": 3,
+      "architecture": "Mobilenetv2",
+      "member": "outputs/m0/checkpoints/round_020/client_3.pt",
+      "sha256": "77644093d920c6d940a713797d2d692ee36996a751e7b1dacf901329dce664f7",
+      "output": "r20/m0/client_3.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 30,
+      "client": 0,
+      "architecture": "ResNet10",
+      "member": "outputs/m0/checkpoints/round_030/client_0.pt",
+      "sha256": "831945c76c5e00a583638a25d7ba099d51c040892305c5249f192c3ff4b767ea",
+      "output": "r30/m0/client_0.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 30,
+      "client": 1,
+      "architecture": "ResNet12",
+      "member": "outputs/m0/checkpoints/round_030/client_1.pt",
+      "sha256": "b38ef08e7e2b2ef390dba6ffc4a0e8cdd7dc809154be2c5a43da5c500bb37fa2",
+      "output": "r30/m0/client_1.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 30,
+      "client": 2,
+      "architecture": "ShuffleNet",
+      "member": "outputs/m0/checkpoints/round_030/client_2.pt",
+      "sha256": "f591cf465283c05c7470ee6d8eadbbc0cf75ccefda4dbfd7a5631d5a7ae63d79",
+      "output": "r30/m0/client_2.npz"
+    },
+    {
+      "arm": "m0",
+      "round": 30,
+      "client": 3,
+      "architecture": "Mobilenetv2",
+      "member": "outputs/m0/checkpoints/round_030/client_3.pt",
+      "sha256": "662a67e0d7dafec08a06688d8e2016b37e1c9a4e7560b274de521532c16dc63b",
+      "output": "r30/m0/client_3.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 20,
+      "client": 0,
+      "architecture": "ResNet10",
+      "member": "outputs/m2/checkpoints/round_020/client_0.pt",
+      "sha256": "6565e46bbd1594ecd16a207d16fa3a8c7a66b56759bac7cade82fc9a31df7267",
+      "output": "r20/m2/client_0.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 20,
+      "client": 1,
+      "architecture": "ResNet12",
+      "member": "outputs/m2/checkpoints/round_020/client_1.pt",
+      "sha256": "35b5df765f4f7070900736e8812435730498d6e47b7bd5818e51450d64dbe8be",
+      "output": "r20/m2/client_1.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 20,
+      "client": 2,
+      "architecture": "ShuffleNet",
+      "member": "outputs/m2/checkpoints/round_020/client_2.pt",
+      "sha256": "7e90d8f5973275e0adef05b1616439bd48cdd6bd11f8a3815b1a1fd707a621f4",
+      "output": "r20/m2/client_2.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 20,
+      "client": 3,
+      "architecture": "Mobilenetv2",
+      "member": "outputs/m2/checkpoints/round_020/client_3.pt",
+      "sha256": "84db9a7e36131b9b589e5de760c1fc05f85d67bf49ce3bd138b41828e3b37e25",
+      "output": "r20/m2/client_3.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 30,
+      "client": 0,
+      "architecture": "ResNet10",
+      "member": "outputs/m2/checkpoints/round_030/client_0.pt",
+      "sha256": "bcf615c03a25a5c130c5afd9ee04430dfede85809b0a6a5999bae3792e25547e",
+      "output": "r30/m2/client_0.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 30,
+      "client": 1,
+      "architecture": "ResNet12",
+      "member": "outputs/m2/checkpoints/round_030/client_1.pt",
+      "sha256": "8c108b6bac4743ea1e95eeef1bd48c92bf5dd047a8082e4b724f9a2b4e9ce1d4",
+      "output": "r30/m2/client_1.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 30,
+      "client": 2,
+      "architecture": "ShuffleNet",
+      "member": "outputs/m2/checkpoints/round_030/client_2.pt",
+      "sha256": "1912b5ea8959c7efda29cf8d35e6a889a1c36de67a0b8bc32410b25c3dbab40c",
+      "output": "r30/m2/client_2.npz"
+    },
+    {
+      "arm": "m2",
+      "round": 30,
+      "client": 3,
+      "architecture": "Mobilenetv2",
+      "member": "outputs/m2/checkpoints/round_030/client_3.pt",
+      "sha256": "93f7410818681b01da386095d4641ad3df1faefeb4e2a810eb10fe5f983e2035",
+      "output": "r30/m2/client_3.npz"
+    }
+  ]
+}

@@ -26,22 +26,42 @@ def select(src,dst,expected,*,only_i0=False):
     require(not todo,'missing member')
 
 def inventory(roots,p):
+    """Select pinned archives, never consume generated mount metadata or loose data."""
+    from scripts.openi_tf_saci_stage5a_entry import locate
     identity(p)
-    found={}
+    roots=tuple(roots)
     expected={x['filename']:k for k,x in p['inputs'].items()}
     require(len(expected)==len(p['inputs']),'duplicate filename')
+    found={}
+    for name,k in expected.items():
+        # Use the same unique resolved archive as E01 and the later Dev reader.
+        try:
+            path=locate(roots,name)
+        except ValueError as exc:
+            raise ValueError(f"{p['arm']} {k}: {exc}. Mount the original archive, not just extracted files.") from exc
+        require(any(path.is_relative_to(root.resolve()) for root in roots),
+                f"{k}: resolved target outside dataset mount: {name}")
+        x=p['inputs'][k]
+        size=path.stat().st_size
+        require(size==x['bytes'],f"{k}: {name} expected {x['bytes']} bytes, got {size}")
+        require(sha(path)==x['sha256'],f"{k}: SHA-256 mismatch for {name}")
+        found[k]=path
+
+    # Reject unintended training sidecars. Ignore platform files and extracted
+    # copies: only the verified archives above can reach select() or Dev.
     for root in roots:
         for q in root.rglob('*'):
-            if q.is_dir():continue
-            require(q.is_file() and not q.is_symlink() and q.name in expected
-                    and q.resolve().is_relative_to(root.resolve()),'extra or unpacked input')
-            k=expected[q.name]
-            require(k not in found,'duplicate input')
-            found[k]=q
-    require(set(found)==set(p['inputs']),'missing input')
-    for k,path in found.items():
-        x=p['inputs'][k]
-        require(path.stat().st_size==x['bytes'] and sha(path)==x['sha256'],'archive '+k)
+            if q.name in expected or q.is_dir():
+                continue
+            name=q.name.lower()
+            if name.endswith(('.tar.gz','.tgz','.tar','.zip','.tar.xz','.tar.bz2')):
+                if name=='cifar-100-python.tar.gz' and q.parent.name=='public':
+                    continue
+                if q.resolve() not in found.values():
+                    raise ValueError(f"unexpected mounted archive: {q.name!r}")
+            if name.endswith('.u8') or (p['arm']==ERM and name in {f'client_{i}.npz' for i in range(4)}):
+                raise ValueError(f"unexpected training sidecar: {q.name!r}")
+    print(f"[{p['arm']}] verified {len(found)} pinned input archives",flush=True)
     return found
 
 def stage(roots,root,p):

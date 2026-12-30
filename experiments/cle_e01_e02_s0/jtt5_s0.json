@@ -1,0 +1,66 @@
+{
+  "arm": "jtt5_s0",
+  "method": {
+    "name": "jtt_batch_weighted",
+    "upweight": 5
+  },
+  "fit": {
+    "0": {
+      "mask": "654ee6c75a4d396c5abd160c849cba5001a7905f7fdf1d73c0e2560e43d9bcd9",
+      "errors": 2632
+    },
+    "1": {
+      "mask": "9e3dea29ab07b5f7169e3467a8e76e11edf65ed03d0d970b6bc580ff0f036ee4",
+      "errors": 1515
+    },
+    "2": {
+      "mask": "6a38856efe02ace3aabb7a68943f220468baebf6b7e658e0e91dc5fdfece7918",
+      "errors": 1607
+    },
+    "3": {
+      "mask": "a5ec54d03f1582ecf215fcf18d243150c9bbf57b3e5affc995fb540871ef92b2",
+      "errors": 2581
+    }
+  },
+  "identification": {
+    "arm": "erm_s0",
+    "round": 20,
+    "training_seed": 0,
+    "file": "cle_jtt5_s0_erm_r20_mask.tar.gz",
+    "sha256": "507fb082bfb59ebce6609af1a5592168761104ca99f1ecbbc8f54b066cb6aec3",
+    "bytes": 4871,
+    "checkpoints": {
+      "client_0.pt": "1196075878ba1e16c53c6bc0b7e25367fe776411e4e062edf3d7329bdc0e044f",
+      "client_1.pt": "ab4f71c4fcd1b74342221f23e71e0923b9ab0c3c603628be88813cfd1c3b994b",
+      "client_2.pt": "4ca9c68523c8d07033558b647276de1a44b715007eeec63c1aea2d2ba80b8078",
+      "client_3.pt": "dd3375fdd425e3abe457b0d8d38cb3354f37432ed537b5923949e2d97f518a17"
+    },
+    "archive": "46a8c37005935ef3f194186f1efdd1f512ea0494cd615cbcb9efcdc0723e3dfb",
+    "fit_only": true,
+    "batch": 64,
+    "reset": "T0 fresh Adam and RNG",
+    "split": "49cbb6cf3b3359e029de0ceddee079f2de4a4db4e5e04084d093c65cb7c24537",
+    "source_lock": "ce9fece9d522843b15b4a90041462475e0841ada1351b19f70c228492d78dec8",
+    "training_complete": "ef9caa492690db152d2c16cf2a2b040c27f3fd35603a168a88f5efdaf4d4104c",
+    "acceptance": "5aafdc988785b5ffffc660c80f5388e36abd8b1fe09b00d968f3bbb92f67687f",
+    "public_steps": [
+      80,
+      12,
+      68,
+      80
+    ],
+    "torch": "2.8.0+cu126",
+    "precision": "FP32 CPU, argmax first",
+    "training": false
+  },
+  "auxiliary": {
+    "stage1_core": 442300173139968,
+    "identification_core": 12319681101824
+  },
+  "expected_error_exposures": [
+    50775,
+    29208,
+    30963,
+    49649
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "jtt5_s0",
+  "launch_authorized": true,
+  "authorized_runs": 1,
+  "retry": false,
+  "normalization": "SHA-256, CRLF to LF",
+  "files": {
+    "experiments/cle_e01_e02_s0/openi_jtt5.py": "41ca6d54bac912ad552417ed3efd64340cd0941b8c62bac2523c5a9c7a8cf0d4",
+    "experiments/cle_e01_e02_s0/jtt5_s0.json": "2ddd7b337b7e58946cdffed3e8f7b2a92ca825e8b51aa9187953c9369497d84d",
+    "experiments/cle_e01_e02_s0/erm_s0_lock.json": "ce9fece9d522843b15b4a90041462475e0841ada1351b19f70c228492d78dec8"
+  }
+}
